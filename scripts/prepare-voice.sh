@@ -34,15 +34,15 @@ models() {
 }
 
 library() {
-    local target
+    local target flags=""
     case "$1" in
         arm64-v8a) target=aarch64-linux-android ;;
-        armeabi-v7a) target=armv7-linux-androideabi ;;
+        armeabi-v7a) target=armv7-linux-androideabi; flags="-C target-feature=+neon" ;; # all kernels need NEON
         x86_64) target=x86_64-linux-android ;;
         *) echo "Unknown ABI: $1" >&2; exit 1 ;;
     esac
     rustup target add "$target"
-    cargo build --manifest-path "$src/Cargo.toml" --release --features c-api --target "$target"
+    RUSTFLAGS="$flags" cargo build --manifest-path "$src/Cargo.toml" --release --features c-api --target "$target"
     mkdir -p "$out/$1"
     cp "$src/target/$target/release/libtinyasr.a" "$out/$1/"
 }

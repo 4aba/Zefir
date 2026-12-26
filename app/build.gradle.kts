@@ -114,7 +114,8 @@ android {
         }
     }
 
-    testBuildType = "debugNoMinify" // tests on a device, see src/androidTest
+    // Gradle makes tests for one build type only: unit tests by default, "-Pdevice" for src/androidTest
+    testBuildType = if (providers.gradleProperty("device").isPresent) "debugNoMinify" else "runTests"
 
     testOptions {
         unitTests {

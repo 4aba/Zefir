@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-only
 # Installs the test build on the connected device or emulator and runs src/androidTest there.
-# Before: ./gradlew assembleDebugNoMinify assembleDebugNoMinifyAndroidTest -Pabi=x86_64
+# Before: ./gradlew assembleDebugNoMinify assembleDebugNoMinifyAndroidTest -Pdevice -Pabi=x86_64
 set -uo pipefail
 out=device-tests
 mkdir -p "$out"
