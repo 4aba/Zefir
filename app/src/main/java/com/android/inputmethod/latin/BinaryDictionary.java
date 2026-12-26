@@ -7,13 +7,12 @@
 package com.android.inputmethod.latin;
 
 import android.text.TextUtils;
-
-import androidx.annotation.Nullable;
 import helium314.keyboard.latin.utils.ChecksumCalculator;
 import helium314.keyboard.latin.utils.Log;
 import android.util.SparseArray;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import helium314.keyboard.latin.dictionary.Dictionary;
 import helium314.keyboard.latin.NgramContext;
