@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
-    <string name="use_contacts_dict">"Шукаць імёны кантактаў"</string>
     <string name="vibrate_on_keypress">"Вібрацыя пры націску клавіш"</string>
     <string name="sound_on_keypress">"Гук пры націску"</string>
     <string name="popup_on_keypress">"Па націску на клавішы ўсплывае акно"</string>
@@ -19,7 +18,6 @@
     <string name="show_language_switch_key">Клавіша змены мовы</string>
     <string name="abbreviation_unit_milliseconds">%s мс.</string>
     <string name="settings_system_default">"Стандартныя сістэмныя"</string>
-    <string name="use_contacts_dict_summary">Падказваць выпраўленні на аснове імёнаў са спісу кантактаў</string>
     <string name="use_personalized_dicts">"Персанальныя прапановы"</string>
     <string name="use_double_space_period">"Падвойны iнтэрвал"</string>
     <string name="use_double_space_period_summary">"Падвойнае нацiсканне на клавішу прабелу ўстаўляе кропку з наступным прабелам"</string>
@@ -44,7 +42,6 @@
     <string name="gesture_preview_trail">"Паказаць след жэста"</string>
     <string name="gesture_floating_preview_text">"Дынамічны плаваючы прагляд"</string>
     <string name="gesture_space_aware">"Жэст фразы"</string>
-    <string name="gesture_space_aware_summary">Ўвядзіце прабелы паміж жэстамі, праводзячы па клавішы прабелу</string>
     <string name="subtype_en_GB">"Англійская (Вялікабрытанія)"</string>
     <string name="subtype_en_US">"Англійская (ЗША)"</string>
     <string name="subtype_es_US">"Іспанская (ЗША)"</string>
@@ -99,12 +96,12 @@
     <string name="settings_category_miscellaneous">Рознае</string>
     <string name="settings_no_limit">Без абмежаванняў</string>
     <string name="abbreviation_unit_minutes">%s хв.</string>
-    <string name="android_spell_checker_settings">Налады праверкі правапісу HeliBoard</string>
+    <string name="android_spell_checker_settings">Налады праверкі правапісу OpenKlava</string>
     <string name="show_emoji_key">Клавіша эмодзі</string>
-    <string name="ime_settings">Налады HeliBoard</string>
+    <string name="ime_settings">Налады OpenKlava</string>
     <string name="settings_category_input">Ўвод</string>
     <string name="settings_category_additional_keys">Дадатковыя клавішы</string>
-    <string name="spell_checker_service_name">Праверка правапісу HeliBoard</string>
+    <string name="spell_checker_service_name">Праверка правапісу OpenKlava</string>
     <string name="enable_clipboard_history">Ўключыць гісторыю буфера абмену</string>
     <string name="enable_clipboard_history_summary">Калі выключана, клавіша буфера абмену будзе ўстаўляць змесціва буфера абмену, калі яно ёсць</string>
     <string name="clipboard_history_retention_time">Час захоўвання гісторыі буфера абмену</string>
@@ -116,8 +113,6 @@
     <string name="button_backup">Рэзервовае капіраванне</string>
     <string name="button_restore">Аднаўленне</string>
     <string name="secondary_locale">Шматмоўны набор тэксту</string>
-    <string name="load_gesture_library">Загрузіць бібліятэку ўводу жэстамі</string>
-    <string name="load_gesture_library_summary">Падайце ўбудаваную бібліятэку для ўключэння ўводу жэстамі</string>
     <string name="incognito">Прымусовы рэжым інкогніта</string>
     <string name="more_keys_strip_description">Больш клавіш</string>
     <string name="theme_navbar">Колер панэлі навігацыі</string>
@@ -182,10 +177,6 @@
     <string name="voice" tools:keep="@string/voice">Галасавы ўвод</string>
     <string name="add_to_personal_dictionary">Дадаць словы ў асабісты слоўнік</string>
     <string name="language_and_layouts_title">Мовы і раскладкі</string>
-    <string name="load_gesture_library_message">Вам спатрэбіцца бібліятэка для «%s». Несумяшчальныя бібліятэкі могуць выйсці з ладу пры выкарыстанні жэставага ўводу.
-\n
-\nПапярэджанне: загрузка знешняга кода можа пагражаць бяспецы. Выкарыстоўвайце толькі бібліятэку з крыніцы, якой давяраеце.</string>
-    <string name="load_gesture_library_button_delete">Выдаліць бібліятэку</string>
     <string name="checksum_mismatch_message">Невядомы файл бібліятэкі. Вы ўпэўненыя, што атрымалі яго з надзейнай крыніцы, і гэта для «%s»?</string>
     <string name="show_popup_keys_normal">Паказаць варыянты, вызначаныя ў мовах клавіятуры</string>
     <string name="show_popup_keys_more">Дадаць распаўсюджаныя варыянты</string>
@@ -195,7 +186,6 @@
     <string name="prefs_always_show_suggestions_summary">Ігнараваць запыты іншых праграм на адключэнне прапаноў (можа выклікаць праблемы)</string>
     <string name="switch_language">Змена мовы</string>
     <string name="disable_personalized_dicts_message">Папярэджанне: Адключэнне гэтай налады прывядзе да выдалення атрыманых дадзеных</string>
-    <string name="load_gesture_library_button_load">Загрузіць бібліятэку</string>
     <string name="show_popup_keys_title">Паказаць больш літар з дыякрытычнымі знакамі пры ўтрыманні</string>
     <string name="more_autocorrect_summary">Аўтавыпраўленне, нават калі гэта відавочна не запытана ў полі ўводу</string>
     <string name="language_switch_key_switch_both">Змена абодвух</string>

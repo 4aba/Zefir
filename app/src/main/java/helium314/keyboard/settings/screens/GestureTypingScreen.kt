@@ -12,7 +12,6 @@ import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
-import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.getActivity
 import helium314.keyboard.latin.utils.prefs
@@ -44,8 +43,6 @@ fun GestureTypingScreen(
             Settings.PREF_GESTURE_FLOATING_PREVIEW_TEXT else null,
         if (gestureEnabled && gestureFloatingPreviewEnabled)
             Settings.PREF_GESTURE_FLOATING_PREVIEW_DYNAMIC else null,
-        if (gestureEnabled)
-            Settings.PREF_GESTURE_SPACE_AWARE else null,
         if (gestureEnabled)
             Settings.PREF_GESTURE_FAST_TYPING_COOLDOWN else null,
         if (gestureEnabled &&
@@ -85,9 +82,6 @@ fun createGestureTypingSettings(context: Context) = listOf(
             KeyboardSwitcher.getInstance().setThemeNeedsReload()
         }
     },
-    Setting(context, Settings.PREF_GESTURE_SPACE_AWARE, R.string.gesture_space_aware, R.string.gesture_space_aware_summary) {
-        SwitchPreference(it, Defaults.PREF_GESTURE_SPACE_AWARE)
-    },
     Setting(context, Settings.PREF_GESTURE_FAST_TYPING_COOLDOWN, R.string.gesture_fast_typing_cooldown) { def ->
         SliderPreference(
             name = def.title,
@@ -115,7 +109,6 @@ fun createGestureTypingSettings(context: Context) = listOf(
 @Preview
 @Composable
 private fun Preview() {
-    JniUtils.sHaveGestureLib = true
     initPreview(LocalContext.current)
     Theme(previewDark) {
         Surface {

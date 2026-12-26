@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="use_contacts_dict">"Cari nama kenalan"</string>
     <string name="vibrate_on_keypress">"Getar pada tekanan kekunci"</string>
     <string name="sound_on_keypress">"Bunyi pada tekanan kekunci"</string>
     <string name="popup_on_keypress">"Pop timbul pada tekanan kunci"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"Kekunci tukar bahasa"</string>
     <string name="abbreviation_unit_milliseconds">"%sms"</string>
     <string name="settings_system_default">"Tetapan asal sistem"</string>
-    <string name="use_contacts_dict_summary">"Menggunakan nama daripada Kenalan untuk cadangan dan pembetulan"</string>
     <string name="use_personalized_dicts">"Cadangan diperibadikan"</string>
     <string name="use_double_space_period">"Titik ruang berganda"</string>
     <string name="use_double_space_period_summary">"Mengetik 2X pada bar ruang memasukkan titik diikuti dengan ruang"</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"Tunjukkan jejak gerak isyarat"</string>
     <string name="gesture_floating_preview_text">"Pratonton terapung dinamik"</string>
     <string name="gesture_space_aware">"Gerak isyarat frasa"</string>
-    <string name="gesture_space_aware_summary">"Luncur ke kekunci ruang untuk masukkan ruang semasa gerak isyarat"</string>
     <string name="subtype_en_GB">"Bahasa Inggeris (UK)"</string>
     <string name="subtype_en_US">"Bahasa Inggeris (Australia)"</string>
     <string name="subtype_es_US">"Bahasa Sepanyol (AS)"</string>
@@ -104,9 +101,9 @@
     <string name="label_search_key">"Carian"</string>
     <string name="label_pause_key">"Jeda"</string>
     <string name="label_wait_key">"Tggu"</string>
-    <string name="spell_checker_service_name">Pemeriksa Ejaan HeliBoard</string>
-    <string name="ime_settings">Tetapan HeliBoard</string>
-    <string name="android_spell_checker_settings">Tetapan Pemeriksa Ejaan HeliBoard</string>
+    <string name="spell_checker_service_name">Pemeriksa Ejaan OpenKlava</string>
+    <string name="ime_settings">Tetapan OpenKlava</string>
+    <string name="android_spell_checker_settings">Tetapan Pemeriksa Ejaan OpenKlava</string>
     <string name="vibrate_in_dnd_mode">Getar dalam mod Jangan Kacau</string>
     <string name="suggest_emojis">Cadangkan emoji</string>
     <string name="suggest_emojis_summary">Gunakan kamus emoji dalam cadangan normal</string>
@@ -140,13 +137,8 @@
     <string name="timestamp_format_title">Format kekunci cap masa</string>
     <string name="secondary_locale">Penaipan pelbagai bahasa</string>
     <string name="locales_with_dict">Bahasa dengan kamus</string>
-    <string name="load_gesture_library">Muatkan pustaka penaipan gerak isyarat</string>
-    <string name="load_gesture_library_summary">Sediakan pustaka asli untuk mendayakan penaipan gerak isyarat</string>
     <string name="delete_swipe">Padam sapuan</string>
-    <string name="load_gesture_library_message">Anda memerlukan pustaka untuk \'%s\'. Pustaka yang tidak serasi mungkin akan ranap ketika menggunakan penaipan gerak isyarat. \n\nAmaran: kod luaran mungkin mempunyai risiko keselamatan. Hanya gunakan pustaka dari sumber yang anda percayai.</string>
     <string name="checksum_mismatch_message">Fail pustaka tidak diketahui. Adakah anda pasti anda mendapatinya dari sumber yang dipercayai dan ianya untuk \'%s\'?</string>
-    <string name="load_gesture_library_button_load">Muatkan pustaka</string>
-    <string name="load_gesture_library_button_delete">Padam pustaka</string>
     <string name="autospace_after_punctuation">Masukkan ruang selepas tanda baca</string>
     <string name="autospace_after_punctuation_summary">Masukkan ruang secara automatik selepas tanda baca ketika menaip perkataan baru</string>
     <string name="autospace_after_suggestion">Masukkan ruang selepas memilih cadangan</string>

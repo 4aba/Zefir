@@ -43,17 +43,7 @@ class App : Application() {
         if (BuildConfig.DEBUG) // do this on every debug apk start because we may work on adding a new toolbar key
             upgradeToolbarPrefs(prefs())
         transferOldPinnedClips(this) // todo: remove in a few months, maybe end 2026
-        app = this
         Defaults.initDynamicDefaults(this)
     }
 
-    companion object {
-        // used so JniUtils can access application once
-        private var app: App? = null
-        fun getApp(): App? {
-            val application = app
-            app = null
-            return application
-        }
-    }
 }

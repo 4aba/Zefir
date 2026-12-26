@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="use_contacts_dict">"رابطوں میں سے نام ڈھونڈیں"</string>
     <string name="vibrate_on_keypress">"کلید دبانے پر وائبریٹ کریں"</string>
     <string name="sound_on_keypress">"کلید دبانے پر آواز"</string>
     <string name="popup_on_keypress">"کلید دبانے پر پاپ اپ"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"زبان سوئچ کرنے کی کلید"</string>
     <string name="abbreviation_unit_milliseconds">"%sملی سیکنڈ"</string>
     <string name="settings_system_default">"سسٹم ڈیفالٹ"</string>
-    <string name="use_contacts_dict_summary">"تجاویز اور اصلاحات کیلئے رابطوں سے ناموں کی تجویز کریں"</string>
     <string name="use_personalized_dicts">"ذاتی نوعیت کی تجاویز"</string>
     <string name="use_double_space_period">"ڈبل اسپیس پیریڈ"</string>
     <string name="use_double_space_period_summary">"سپیس بار دو بار تھپتھپانے سے سپیس کے بعد پیریڈ داخل ہوجاتا ہے۔"</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"اشارہ ٹریل دکھائیں"</string>
     <string name="gesture_floating_preview_text">"ڈائنیمک فلوٹنگ پیش منظر"</string>
     <string name="gesture_space_aware">"جملہ کا اشارہ"</string>
-    <string name="gesture_space_aware_summary">"اسپیس کلید کو گلائیڈ کر کے اشاروں کے درمیان خالی جگہیں درج کریں"</string>
     <string name="subtype_en_GB">"انگریزی (برطانیہ)"</string>
     <string name="subtype_en_US">"انگریزی (امریکہ)"</string>
     <string name="subtype_es_US">"ہسپانوی (امریکہ)"</string>

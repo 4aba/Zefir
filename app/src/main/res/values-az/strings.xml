@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="use_contacts_dict">"Kontakt adlarına baxın"</string>
     <string name="vibrate_on_keypress">"Vibrasiyalı klikləmə"</string>
     <string name="sound_on_keypress">"Klikləmə səsi"</string>
     <string name="popup_on_keypress">Klikləmədə ani pəncərə</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"Dil keçidi düyməsi"</string>
     <string name="abbreviation_unit_milliseconds">"%s millisaniyə"</string>
     <string name="settings_system_default">"Sistem defoltu"</string>
-    <string name="use_contacts_dict_summary">Təklif və düzəlişlər üçün Kontaktlardakı adlardan istifadə edin</string>
     <string name="use_personalized_dicts">"Fərdiləşmiş təkliflər"</string>
     <string name="use_double_space_period">İkili boşluqla nöqtə əlavəsi</string>
     <string name="use_double_space_period_summary">Boşluq çubuğunda iki klik boşluqdan sonra nöqtə işarəsi daxil edir</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"Jest izini göstər"</string>
     <string name="gesture_floating_preview_text">"Dinamik üzmə önizləməsi"</string>
     <string name="gesture_space_aware">"Jest bildirin"</string>
-    <string name="gesture_space_aware_summary">"Jest zamanı boşluq düyməsinə toxunmaqla boşluq daxil edin"</string>
     <string name="subtype_en_GB">"İngilis (BK)"</string>
     <string name="subtype_en_US">"İngilis (ABŞ)"</string>
     <string name="subtype_es_US">"İspan (ABŞ)"</string>
@@ -92,11 +89,11 @@
     <string name="user_dict_settings_all_languages">"Bütün dillər üçün"</string>
     <string name="user_dict_settings_more_languages">"Digər dillər…"</string>
     <string name="settings_category_clipboard_history">Mübadilə buferi tarixçəsi</string>
-    <string name="spell_checker_service_name">HeliBoard Yazı Yoxlayıcısı</string>
-    <string name="android_spell_checker_settings">HeliBoard Yazı Yoxlayıcısı Parametrləri</string>
+    <string name="spell_checker_service_name">OpenKlava Yazı Yoxlayıcısı</string>
+    <string name="android_spell_checker_settings">OpenKlava Yazı Yoxlayıcısı Parametrləri</string>
     <string name="select_input_method">"Daxiletmə metodunu seçin"</string>
     <string name="settings_screen_appearance">"Görünüş"</string>
-    <string name="ime_settings">HeliBoard Tənzimləmələri</string>
+    <string name="ime_settings">OpenKlava Tənzimləmələri</string>
     <string name="settings_category_input">Giriş</string>
     <string name="settings_category_additional_keys">Əlavə Düymələr</string>
     <string name="undo">"Ləğv edin"</string>
@@ -157,9 +154,6 @@
     <string name="backup_restored">Nüsxə bərpa edildi</string>
     <string name="secondary_locale">Çoxdilli yazma</string>
     <string name="locales_with_dict">Lüğəti olan dillər</string>
-    <string name="load_gesture_library">Hərəkətlə yazma kitabxanasını yüklə</string>
-    <string name="load_gesture_library_button_load">Kitabxananı yüklə</string>
-    <string name="load_gesture_library_button_delete">Kitabxananı sil</string>
     <string name="autospace_after_punctuation">Durğu işarəsindən sonra avtomatik boşluq</string>
     <string name="autospace_after_punctuation_summary">Yeni söz yazarkən durğu işarəsindən sonra avtomatik boşluq daxil edir</string>
     <string name="autospace_after_suggestion">Təklifi götürdükdən sonra avtomatik boşluq</string>

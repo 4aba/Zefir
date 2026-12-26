@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
-    <string name="use_contacts_dict">"查詢聯絡人姓名"</string>
     <string name="vibrate_on_keypress">"按鍵時震動"</string>
     <string name="sound_on_keypress">"按鍵聲音"</string>
     <string name="popup_on_keypress">"按鍵時顯示大型字體"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"語言切換鍵"</string>
     <string name="abbreviation_unit_milliseconds">"%s 毫秒"</string>
     <string name="settings_system_default">"系統預設"</string>
-    <string name="use_contacts_dict_summary">"根據「聯絡人」名稱提供建議與修正"</string>
     <string name="use_personalized_dicts">"個人化建議"</string>
     <string name="use_double_space_period">"輕觸兩下空格鍵即插入句號"</string>
     <string name="use_double_space_period_summary">"輕觸兩下空格鍵可插入句號另加一個空格"</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"顯示手勢軌跡"</string>
     <string name="gesture_floating_preview_text">"動態浮動預覽"</string>
     <string name="gesture_space_aware">"詞組手勢"</string>
-    <string name="gesture_space_aware_summary">"手勢輸入時，滑過空格鍵即可輸入空格"</string>
     <string name="subtype_en_GB">"英文 (英國)"</string>
     <string name="subtype_en_US">"英文 (美國)"</string>
     <string name="subtype_es_US">"西班牙文 (美國)"</string>
@@ -107,7 +104,7 @@
     <string name="dictionary_settings_category">字典</string>
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">紫羅蘭</string>
     <string name="settings_screen_appearance">外觀</string>
-    <string name="ime_settings">HeliBoard 設定</string>
+    <string name="ime_settings">OpenKlava 設定</string>
     <string name="settings_category_suggestions">建議</string>
     <string name="settings_category_experimental">實驗功能</string>
     <string name="settings_category_miscellaneous">雜項</string>

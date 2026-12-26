@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_settings">Mga Setting ng HeliBoard</string>
+    <string name="ime_settings">Mga Setting ng OpenKlava</string>
     <string name="vibrate_on_keypress">Mag-vibrate sa keypress</string>
     <string name="sound_on_keypress">Tunog sa keypress</string>
     <string name="popup_on_keypress">Mag-popup sa keypress</string>
@@ -46,12 +46,10 @@
     <string name="auto_correction_threshold_mode_off">Off</string>
     <string name="auto_correction_threshold_mode_modest">Mababang-loob</string>
     <string name="auto_correction_threshold_mode_aggressive">Agresibo</string>
-    <string name="spell_checker_service_name">Spell Checker ng HeliBoard</string>
+    <string name="spell_checker_service_name">Spell Checker ng OpenKlava</string>
     <string name="android_spell_checker_settings">Mga Setting ng Spell Checker ng Heliboard</string>
-    <string name="use_contacts_dict">Hanapin ang mga pangalan ng contact</string>
     <string name="settings_category_suggestions">Mga mungkahi</string>
     <string name="abbreviation_unit_milliseconds">%s ms</string>
-    <string name="use_contacts_dict_summary">Gamitin ang pangalan mula sa Mga Contact para sa mungkahi at pagtatama</string>
     <string name="add_to_personal_dictionary">Idagdag ang mga salita sa personal na diksyunaryo</string>
     <string name="use_double_space_period_summary">Naglalagay ng tuldok na may puwang ang pag-double tap sa spacebar</string>
     <string name="prefs_block_potentially_offensive_summary">Huwag magmungkahi ng mga maaring nakakapanakit na salita</string>
@@ -68,7 +66,6 @@
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Erakutsi / ezkutatu tresna-barra</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Zero zabalerako juntagailua</string>
     <string name="customize_toolbar_key_codes">Pertsonalizatu tresna-barrako tekla-kodeak</string>
-    <string name="gesture_space_aware_summary">Maglagay ng mga space sa pag-gesture sa pamamagitan ng pag-glide sa space key</string>
     <string name="gesture_fast_typing_cooldown">Cooldown ng mabilis na pag-type</string>
     <string name="delete_swipe">Delete na pag-swipe</string>
     <string name="gesture_floating_preview_dynamic_summary">Ilipat ang preview habang may gesture</string>

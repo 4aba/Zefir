@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="use_contacts_dict">"კონტაქტებში ძებნა"</string>
     <string name="vibrate_on_keypress">"ვიბრაცია კლავიშზე დაჭერისას"</string>
     <string name="sound_on_keypress">"ხმა კლავიშზე დაჭერისას"</string>
     <string name="popup_on_keypress">"გადიდება ღილაკზე დაჭერისას"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"ენის გადართვის კლავიში"</string>
     <string name="abbreviation_unit_milliseconds">"%sმწმ"</string>
     <string name="settings_system_default">"სისტემის ნაგულისხმევი"</string>
-    <string name="use_contacts_dict_summary">"კონტაქტებიდან სახელების გამოყენება შეთავაზებებისთვის და კორექციისთვის"</string>
     <string name="use_personalized_dicts">"პერსონალიზებული შეთავაზებები"</string>
     <string name="use_double_space_period">"წერტილი ორმაგი შორისით"</string>
     <string name="use_double_space_period_summary">"შორისზე ორჯერ შეხება დაწერს წერტილს და შორისის სიმბოლოს"</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"ჟესტიკულაციის კუდის ჩვენება"</string>
     <string name="gesture_floating_preview_text">"დინამიურად მოლივლივე გადახედვა"</string>
     <string name="gesture_space_aware">"ფრაზის ჟესტი"</string>
-    <string name="gesture_space_aware_summary">"შეიყვანეთ შორისები ჟესტიკულაციისას შორისის კლავიშზე გასრიალებით"</string>
     <string name="subtype_en_GB">"ინგლისური (გართ. სამ.)"</string>
     <string name="subtype_en_US">"ინგლისური (აშშ)"</string>
     <string name="subtype_es_US">"ესპანური (აშშ)"</string>
@@ -112,11 +109,11 @@
     <string name="prefs_long_press_keyboard_to_change_lang_summary">გამოტოვების ღილაკზე დიდხანს დაწოლა შეყვანის მეთოდის მენიუს გაჩვენებთ</string>
     <string name="show_hints">ღილაკის მინიშნებების ჩვენება</string>
     <string name="show_hints_summary">დიდხანს-დაწოლის მინიშენების ჩვენება</string>
-    <string name="spell_checker_service_name">HeliBoard-ის მართლწერის შემოწმება</string>
-    <string name="android_spell_checker_settings">HeliBoard-ის მართლწერის შემოწმების მორგება</string>
+    <string name="spell_checker_service_name">OpenKlava-ის მართლწერის შემოწმება</string>
+    <string name="android_spell_checker_settings">OpenKlava-ის მართლწერის შემოწმების მორგება</string>
     <string name="show_emoji_key">ემოჯის ღილაკი</string>
     <string name="delete_swipe">ჟესტით წაშლა</string>
-    <string name="ime_settings">HeliBoard-ის მორგება</string>
+    <string name="ime_settings">OpenKlava-ის მორგება</string>
     <string name="settings_category_input">შეყვანა</string>
     <string name="settings_category_additional_keys">დამატებითი ღილაკები</string>
     <string name="settings_category_suggestions">მინიშნებები</string>

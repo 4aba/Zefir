@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="use_contacts_dict">"Iskanje imen stikov"</string>
     <string name="vibrate_on_keypress">"Vibriranje ob pritisku tipke"</string>
     <string name="sound_on_keypress">"Zvok ob pritisku tipke"</string>
     <string name="popup_on_keypress">"Povečaj črko ob pritisku"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"Tipka za preklop med jeziki"</string>
     <string name="abbreviation_unit_milliseconds">"%s ms"</string>
     <string name="settings_system_default">"Sistemsko privzeto"</string>
-    <string name="use_contacts_dict_summary">"Uporaba imen iz stikov za predloge in popravke"</string>
     <string name="use_personalized_dicts">"Prilagojeni predlogi"</string>
     <string name="use_double_space_period">"Dva presl. za vnos pike"</string>
     <string name="use_double_space_period_summary">"Z dvojnim dotikom preslednice vstavite piko in za njo presledek"</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"Prikaži pot poteze"</string>
     <string name="gesture_floating_preview_text">"Dinamični plavajoči predogled"</string>
     <string name="gesture_space_aware">"Vnos besed s potezami"</string>
-    <string name="gesture_space_aware_summary">"Vnos presledkov pri vnašanju s potezami z drsenjem po preslednici"</string>
     <string name="subtype_en_GB">"angleščina (Združeno kraljestvo)"</string>
     <string name="subtype_en_US">"angleščina (ZDA)"</string>
     <string name="subtype_es_US">"španščina (ZDA)"</string>
@@ -109,12 +106,12 @@
     <string name="clipboard_history_retention_time">Čas shranjevanja zgodovine</string>
     <string name="enable_clipboard_history_summary">Onemogočite, da boste s tipko odložišča lahko prilepili vsebino</string>
     <string name="more_keys_strip_description">Več tipk</string>
-    <string name="android_spell_checker_settings">Nastavitve pregledovalnika črkovanja HeliBoard</string>
+    <string name="android_spell_checker_settings">Nastavitve pregledovalnika črkovanja OpenKlava</string>
     <string name="day_night_mode">Samodejni dnevni/nočni način</string>
     <string name="prefs_keyboard_height_scale">Spremeni višino tipkovnice</string>
     <string name="settings_category_experimental">Poskusne možnosti</string>
-    <string name="spell_checker_service_name">Pregledovalnik črkovanja HeliBoard</string>
-    <string name="ime_settings">Nastavitve HeliBoard</string>
+    <string name="spell_checker_service_name">Pregledovalnik črkovanja OpenKlava</string>
+    <string name="ime_settings">Nastavitve OpenKlava</string>
     <string name="settings_category_additional_keys">Dodatne tipke</string>
     <string name="settings_category_input">Vnos</string>
     <string name="autospace_after_punctuation">Samodejni presledek za ločilom</string>

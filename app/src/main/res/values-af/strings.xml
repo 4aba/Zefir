@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources>
-    <string name="use_contacts_dict">"Soek kontakname op"</string>
     <string name="vibrate_on_keypress">"Vibreer met sleuteldruk"</string>
     <string name="sound_on_keypress">"Klank met sleuteldruk"</string>
     <string name="popup_on_keypress">"Opspring met sleuteldruk"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"Taal-wisselsleutel"</string>
     <string name="abbreviation_unit_milliseconds">%sms</string>
     <string name="settings_system_default">"Stelsel se verstek"</string>
-    <string name="use_contacts_dict_summary">"Gebruik name van kontakte vir voorstelle en korreksies"</string>
     <string name="use_personalized_dicts">"Gepersonaliseerde voorstelle"</string>
     <string name="use_double_space_period">"Dubbelspasie-punt"</string>
     <string name="use_double_space_period_summary">"Dubbeltik op spasiebalk voeg \'n punt in, gevolg deur \'n spasie"</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"Wys gebaarspoor"</string>
     <string name="gesture_floating_preview_text">"Dinamiese sweefvoorskou"</string>
     <string name="gesture_space_aware">"Frasegebaar"</string>
-    <string name="gesture_space_aware_summary">"Voer spasies tydens gebare in deur na die spasiesleutel te gly"</string>
     <string name="subtype_en_GB">"Engels (VK)"</string>
     <string name="subtype_en_US">"Engels (VS)"</string>
     <string name="subtype_es_US">"Spaans (VS)"</string>
@@ -101,8 +98,8 @@
     <string name="enable_clipboard_history_summary">Indien gedeaktiveerd, sal knipbord sleutel plak as dit inhoud het</string>
     <string name="clipboard_history_retention_time">Geskiedenis behou tyd</string>
     <string name="key_borders">Sleutelgrense</string>
-    <string name="spell_checker_service_name">HeliBoard Spell Checker</string>
-    <string name="android_spell_checker_settings">HeliBoard Spell Checker Settings</string>
+    <string name="spell_checker_service_name">OpenKlava Spell Checker</string>
+    <string name="android_spell_checker_settings">OpenKlava Spell Checker Settings</string>
     <string name="number_row">Nommers ry</string>
     <string name="number_row_summary">Wys altyd die nommers ry</string>
     <string name="show_hints">Wys sleutel wenke</string>
@@ -119,7 +116,7 @@
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Lang-druk van spasiebalk sal toevoer metode seleksie skerm wys</string>
     <string name="autospace_after_punctuation">Outo-spasie na leestekens</string>
     <string name="autospace_after_punctuation_summary">Plaas \'n spasie na \'n leesteken sodra \'n nuwe woord getik word</string>
-    <string name="ime_settings">HeliBoard Instellings</string>
+    <string name="ime_settings">OpenKlava Instellings</string>
     <string name="settings_category_input">Invoer</string>
     <string name="settings_category_additional_keys">Bykomende Sleutels</string>
     <string name="settings_category_correction">Regstellings</string>

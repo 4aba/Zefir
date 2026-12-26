@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="use_contacts_dict">"Meklēt kontaktp. vārdus"</string>
     <string name="vibrate_on_keypress">"Vibrēt, nospiežot taustiņu"</string>
     <string name="sound_on_keypress">"Skaņa, nospiežot taustiņu"</string>
     <string name="popup_on_keypress">"Parādās, nospiežot taustiņu"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"Valodas pārslēgšanas taustiņš"</string>
     <string name="abbreviation_unit_milliseconds">"%s ms"</string>
     <string name="settings_system_default">"Sistēmas noklusējums"</string>
-    <string name="use_contacts_dict_summary">"Izmantot kontaktpersonu vārdus kā ieteikumus un labojumus"</string>
     <string name="use_personalized_dicts">"Personalizēti ieteikumi"</string>
     <string name="use_double_space_period">"Dubultpiesk. = punkts"</string>
     <string name="use_double_space_period_summary">Divreiz piesitot atstarpes taustiņu, ievada punktu un atstarpi pēc tā</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"Rādīt žesta pēdas"</string>
     <string name="gesture_floating_preview_text">"Dinamisk. peldošais priekšsk."</string>
     <string name="gesture_space_aware">"Frāzes žests"</string>
-    <string name="gesture_space_aware_summary">"Lai ievietotu atstarpi, velciet uz atstarpes taustiņu."</string>
     <string name="subtype_en_GB">"Angļu valoda (Lielbritānija)"</string>
     <string name="subtype_en_US">"Angļu valoda (ASV)"</string>
     <string name="subtype_es_US">"Spāņu (ASV)"</string>
@@ -103,9 +100,9 @@
     <string name="label_search_key">"Meklēt"</string>
     <string name="label_pause_key">"Pauze"</string>
     <string name="label_wait_key">"Gaidīt"</string>
-    <string name="spell_checker_service_name">HeliBoard pareizrakstības pārbaudītājs</string>
-    <string name="ime_settings">HeliBoard iestatījumi</string>
-    <string name="android_spell_checker_settings">HeliBoard pareizrakstības pārbaudītāja iestatījumi</string>
+    <string name="spell_checker_service_name">OpenKlava pareizrakstības pārbaudītājs</string>
+    <string name="ime_settings">OpenKlava iestatījumi</string>
+    <string name="android_spell_checker_settings">OpenKlava pareizrakstības pārbaudītāja iestatījumi</string>
     <string name="settings_category_suggestions">Ieteikumi</string>
     <string name="settings_category_input">Ievade</string>
     <string name="settings_category_additional_keys">Papildus taustiņi</string>

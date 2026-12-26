@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
-    <string name="use_contacts_dict">"Cari nama kontak"</string>
     <string name="vibrate_on_keypress">Bergetar saat tombol ditekan</string>
     <string name="sound_on_keypress">"Berbunyi jika tombol ditekan"</string>
     <string name="popup_on_keypress">"Muncul saat tombol ditekan"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"Tombol pengalih bahasa"</string>
     <string name="abbreviation_unit_milliseconds">%s md</string>
     <string name="settings_system_default">Sistem bawaan</string>
-    <string name="use_contacts_dict_summary">"Menggunakan nama dari Kontak untuk saran dan koreksi"</string>
     <string name="use_personalized_dicts">"Saran hasil personalisasi"</string>
     <string name="use_double_space_period">"Titik spasi ganda"</string>
     <string name="use_double_space_period_summary">"Mengetuk tombol spasi dua kali akan memasukkan titik diikuti satu spasi"</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"Tampilkan jejak gestur"</string>
     <string name="gesture_floating_preview_text">"Pratinjau mengambang dinamis"</string>
     <string name="gesture_space_aware">"Gesture frasa"</string>
-    <string name="gesture_space_aware_summary">"Masukkan spasi dalam isyarat dengan meluncur ke tombol spasi"</string>
     <string name="subtype_en_GB">"Inggris (Inggris)"</string>
     <string name="subtype_en_US">"Inggris (AS)"</string>
     <string name="subtype_es_US">"Spanyol (AS)"</string>
@@ -101,13 +98,13 @@
     <string name="show_hints">Tampilkan petunjuk tombol</string>
     <string name="number_row_summary">Selalu tampilkan baris angka</string>
     <string name="abbreviation_unit_minutes">%s mnt</string>
-    <string name="spell_checker_service_name">Pemeriksa Ejaan HeliBoard</string>
-    <string name="android_spell_checker_settings">Pengaturan Pemeriksa Ejaan HeliBoard</string>
+    <string name="spell_checker_service_name">Pemeriksa Ejaan OpenKlava</string>
+    <string name="android_spell_checker_settings">Pengaturan Pemeriksa Ejaan OpenKlava</string>
     <string name="number_row">Baris angka</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Ubah metode masukan dengan tombol spasi</string>
     <string name="incognito">Paksa mode privat</string>
     <string name="show_emoji_key">Tombol emoji</string>
-    <string name="ime_settings">Pengaturan HeliBoard</string>
+    <string name="ime_settings">Pengaturan OpenKlava</string>
     <string name="settings_category_input">Masukan</string>
     <string name="settings_category_additional_keys">Tombol tambahan</string>
     <string name="settings_category_suggestions">Saran</string>
@@ -150,11 +147,7 @@
     <string name="button_restore">Pulihkan</string>
     <string name="down" tools:keep="@string/down">Bawah</string>
     <string name="secondary_locale">Pengetikan multibahasa</string>
-    <string name="load_gesture_library">Muat pustaka pengetikan gestur</string>
-    <string name="load_gesture_library_summary">Tambahkan pustaka asli untuk mengaktifkan pengetikan dengan gestur</string>
     <string name="checksum_mismatch_message">Berkas pustaka yang tak dikenal. Apakah Anda yakin telah mendapatkan pustaka ini dari sumber tepercaya dan untuk \'%s\'?</string>
-    <string name="load_gesture_library_button_load">Muat pustaka</string>
-    <string name="load_gesture_library_button_delete">Hapus pustaka</string>
     <string name="show_popup_keys_title">Tampilkan lebih banyak huruf dengan diakritik pada layar sembulan</string>
     <string name="show_popup_keys_normal">Tampilkan varian yang ditentukan dalam bahasa keyboard</string>
     <string name="show_popup_keys_more">Tambahkan varian umum</string>
@@ -195,9 +188,6 @@
     <string name="button_title_add_custom_layout">Tambahkan tata letak kustom</string>
     <string name="split_spacer_scale">Jarak pisah</string>
     <string name="prefs_always_show_suggestions_summary">Abaikan permintaan aplikasi lain untuk menonaktifkan saran (dapat menimbulkan masalah)</string>
-    <string name="load_gesture_library_message">Anda membutuhkan pustaka untuk \'%s\'. Pustaka yang tidak cocok mungkin bisa mengeluarkan Anda dari aplikasi secara tiba-tiba saat menggunakan pengetikan gestur.
-\n
-\nPeringatan: memuat kode eksternal dapat menimbulkan resiko keamanan. Gunakan pustaka yang hanya Anda percaya.</string>
     <string name="url_detection_summary">Mencoba untuk mendeteksi URL dan sejenisnya sebagai kata tunggal</string>
     <string name="show_popup_hints">Tampilkan petunjuk fungsional</string>
     <string name="message_add_custom_layout">Pilih file dalam format yang kompatibel. Informasi tentang format tersedia %s.</string>
@@ -443,8 +433,6 @@
     <string name="prefs_key_gap_scale">Skala jarak tombol</string>
     <string name="prefs_bottom_row_scale">Skala baris bawah</string>
     <string name="prefs_hint_font_scale">Skala fon petunjuk tombol</string>
-    <string name="about_community_links">Tautan komunitas</string>
-    <string name="about_community_links_description">Tema, editor tata letak, diskusi, …</string>
     <string name="toolbar_only_with_hw_keyboard">Tampilkan hanya bilah alat saat menggunakan papan tik fisik</string>
     <string name="toolbar_only_with_hw_keyboard_summary">Anda tetap perlu mengaktifkan tampilan papan tik maya di pengaturan sistem</string>
     <string name="landscape">Lanskap</string>

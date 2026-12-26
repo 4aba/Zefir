@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
-    <string name="use_contacts_dict">"Nombres de contactos"</string>
     <string name="vibrate_on_keypress">"Vibrar al presionar teclas"</string>
     <string name="sound_on_keypress">"Sonido al presionar teclas"</string>
     <string name="popup_on_keypress">"Ampliar al presionar teclas"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">"Tecla de selección de idioma"</string>
     <string name="abbreviation_unit_milliseconds">"%s ms"</string>
     <string name="settings_system_default">"Predeterminado/a"</string>
-    <string name="use_contacts_dict_summary">Usar nombres de los contactos para sugerencias y correcciones</string>
     <string name="use_personalized_dicts">"Sugerenc. personalizadas"</string>
     <string name="use_double_space_period">"Punto y doble espacio"</string>
     <string name="use_double_space_period_summary">"Tocar dos veces la barra espaciadora inserta un punto y espacio."</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">"Mostrar recorrido de gesto"</string>
     <string name="gesture_floating_preview_text">"Vista previa dinámica flotante"</string>
     <string name="gesture_space_aware">"Frase gestual"</string>
-    <string name="gesture_space_aware_summary">"Desliza el dedo hasta la tecla de espacio para ingresar espacios."</string>
     <string name="subtype_en_GB">"Inglés (Reino Unido)"</string>
     <string name="subtype_en_US">"Inglés (EE.UU.)"</string>
     <string name="subtype_es_US">"Español (EE.UU.)"</string>
@@ -94,8 +91,8 @@
     <string name="enable_clipboard_history">Habilitar historial del portapapeles</string>
     <string name="clipboard_history_retention_time">Tiempo para mantener el historial</string>
     <string name="abbreviation_unit_minutes">%smin.</string>
-    <string name="spell_checker_service_name">Corrector ortográfico de HeliBoard</string>
-    <string name="android_spell_checker_settings">Ajustes del corrector ortográfico de HeliBoard</string>
+    <string name="spell_checker_service_name">Corrector ortográfico de OpenKlava</string>
+    <string name="android_spell_checker_settings">Ajustes del corrector ortográfico de OpenKlava</string>
     <string name="prefs_keyboard_height_scale">Escala de altura del teclado</string>
     <string name="show_emoji_key">Tecla de emoji</string>
     <string name="enable_clipboard_history_summary">Si está deshabilitada, la tecla del portapapeles pegará el contenido del portapapeles si lo hay</string>
@@ -120,7 +117,7 @@
     <string name="key_borders">Bordes de teclas</string>
     <string name="day_night_mode_summary">Seguir la configuración del sistema</string>
     <string name="day_night_mode">Modo claro/oscuro automático</string>
-    <string name="ime_settings">Ajustes de HeliBoard</string>
+    <string name="ime_settings">Ajustes de OpenKlava</string>
     <string name="settings_category_input">Entrada</string>
     <string name="settings_category_additional_keys">Teclas adicionales</string>
     <string name="settings_category_correction">Correcciones</string>
@@ -166,17 +163,10 @@
     <string name="show_vertical_space_swipe">Gesto vertical en la barra espaciadora</string>
     <string name="action_none">Ninguna</string>
     <string name="space_swipe_move_cursor_entry">Mover cursor</string>
-    <string name="load_gesture_library">Cargar biblioteca de escritura gestual</string>
-    <string name="load_gesture_library_summary">Proporcionar una biblioteca nativa para permitir la escritura gestual</string>
     <string name="switch_language">Intercambiar idioma</string>
     <string name="button_restore">Restaurar</string>
     <string name="secondary_locale">Escritura multilingüe</string>
-    <string name="load_gesture_library_message">Necesitarás la biblioteca para \'%s\'. Las bibliotecas incompatibles pueden bloquearse al utilizar la escritura gestual.
-\n
-\nAdvertencia: cargar código externo puede ser un riesgo para la seguridad. Utiliza únicamente una biblioteca de una fuente en la que confíes.</string>
     <string name="checksum_mismatch_message">Archivo de biblioteca desconocido. ¿Está seguro de que lo ha obtenido de una fuente de confianza y que es para \'%s\'?</string>
-    <string name="load_gesture_library_button_load">Cargar librería</string>
-    <string name="load_gesture_library_button_delete">Eliminar librería</string>
     <string name="show_popup_keys_title">Mostrar más letras con diacríticos en la ventana emergente</string>
     <string name="show_popup_keys_normal">Mostrar las variantes definidas en los idiomas del teclado</string>
     <string name="show_popup_keys_more">Añadir variantes comunes</string>

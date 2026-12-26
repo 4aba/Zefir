@@ -4,7 +4,6 @@
     modified
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 --><resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="use_contacts_dict">ဖုန်းစာအုပ်ထဲမှ အမည်များကိုရှာရန်</string>
     <string name="vibrate_on_keypress">ခလုတ်နှိပ်သည်နှင့် တုန်ခါ၍ တုန့်ပြန်ပါ</string>
     <string name="sound_on_keypress">ခလုတ်နှိပ်လျှင် အသံမြည်ပါ</string>
     <string name="popup_on_keypress">"ခလုတ်နှိပ်လိုက်သည်နှင့် ပေါ်လာရန်"</string>
@@ -18,7 +17,6 @@
     <string name="show_language_switch_key">ဘာသာစကားပြောင်းခလုတ်</string>
     <string name="abbreviation_unit_milliseconds">%s မီလီစက္ကန့်</string>
     <string name="settings_system_default">မူလစနစ်အတိုင်း</string>
-    <string name="use_contacts_dict_summary">အကြံပြုချက်များနှင့် သတ်ပုံပြင်ဆင်ချက်များအတွက် ဖုန်းစာအုပ်မှအမည်များကို အသုံးပြုမည်</string>
     <string name="use_personalized_dicts">ကိုယ်ရေးကိုယ်တာအချက်အလက်များကို အကြံပြုချက်များအတွက် အသုံးပြုမည်</string>
     <string name="use_double_space_period">စာလုံးခြားခလုတ်ကိုနှစ်ခါနှိပ်ပါက ပုဒ်ကြီးချမည်</string>
     <string name="use_double_space_period_summary">စာလုံးခြားခလုတ်ကိုနှစ်ခါနှိပ်ပါက ပုဒ်ကြီးချပြီးနောက် စာလုံးခြားတစ်နေရာယူမည်</string>
@@ -43,7 +41,6 @@
     <string name="gesture_preview_trail">ပွတ်ဆွဲရာ၌ စွတ်ကြောင်းကိုပြရန်</string>
     <string name="gesture_floating_preview_text">အကြံပြုဝေါဟာရရုပ်ကြွပုံကို လက်ချောင်းပေါ်တွင်ပြသရန်</string>
     <string name="gesture_space_aware">ဝေါဟာရအမြောက်အများကို တစ်ဆက်တည်း ပွတ်ဆွဲ၍ ရေးမည်</string>
-    <string name="gesture_space_aware_summary">စာရေးစဉ် စာလုံးခြားခလုတ်ထံ ပွတ်ဆွဲ၍ ဝေါဟာရများအကြား နေရာလွတ်ထည့်သွင်းမည်</string>
     <string name="subtype_en_GB">"အင်္ဂလိပ်(ယူကေ)"</string>
     <string name="subtype_en_US">"အင်္ဂလိပ် (ယူအက်စ်)"</string>
     <string name="subtype_es_US">"စပိန် (ယူအက်စ်)"</string>
@@ -171,8 +168,6 @@
     <string name="more_colors">အခြားအရောင်များကိုကြည့်မည်</string>
     <string name="all_colors">အရောင်အားလုံးကိုကြည့်မည်</string>
     <string name="about_github_link">GitHub တွင်ကြည့်ပါ</string>
-    <string name="about_wiki_link">ဝီကီသို့သွားမည်</string>
-    <string name="about_wiki_link_description">ယင်းဝီကီစာမျက်နှာကို မည်သည့် GitHub အသုံးပြုသူမဆို ပိုမိုကောင်းမွန်အောင် မွမ်းမံခွင့်ရှိသည်!</string>
     <string name="save_log">အဖြစ်အပျက်မှတ်တမ်းများကိုသိမ်းမည်</string>
     <string name="license">လွတ်လပ်သောရင်းမြစ်လိုင်စင်</string>
     <string name="gnu_gpl">ဂျီအန်ယူ အများပြည်သူအသုံးပြုခွင့်လိုင်စင် မူ ၃.၀</string>
@@ -185,12 +180,7 @@
     <string name="timestamp_format_title">အချိန်မှတ်ခလုတ်၏ လုပ်ငန်းဆောင်တာဆောင်ရွက်မှုပုံစံ</string>
     <string name="secondary_locale">ဘာသာစကားမျိုးစုံ စာရိုက်ခြင်း</string>
     <string name="locales_with_dict">အဘိဓာန်ပါဝင်သော ဘာသာစကားများ</string>
-    <string name="load_gesture_library">ပြင်ပမှ ပွတ်ဆွဲစာရေးခြင်း အထွေထွေစနစ်ကို ထည့်သွင်းခြင်း</string>
-    <string name="load_gesture_library_summary">ပြင်ပမှ ပွတ်ဆွဲစာရေးခြင်း သီးသန့်စနစ်ကို ထည့်သွင်းပါ</string>
-    <string name="load_gesture_library_message">သင်က ဤအထွေထွေစနစ်ကို \'%s\' အတွက် လိုအပ်ပါသည်။ ကိုက်ညီမှုမရှိသောအထွေထွေစနစ်များကြောင့် ပွတ်ဆွဲစာရေးနေစဉ် ချွတ်ယွင်းမှုများ ပေါ်ပေါက်နိုင်သည်။\n\nသတိ - ပြင်ပမှ အထွေထွေစနစ်များထည့်သွင်းခြင်းသည် လုံခြုံရေးအန္တရာယ်ရှိနိုင်သည်။ ထို့ကြောင့် သင်ယုံကြည်သည့် ရင်းမြစ်ထောက်ပံ့သူထံမှ အထွေထွေစနစ်ကိုသာ ထည့်သွင်းအသုံးပြုရန် တိုက်တွန်းသည်။</string>
     <string name="checksum_mismatch_message">ဤထွေထွေစနစ်၏ အမျိုးအမည်ကို မစစ်ဆေးနိုင်ပါ။ ထိုဖိုင်ကို ယုံကြည်ရသောရင်းမြစ်ထောက်ပံ့သူထံမှ \'%s\' အတွက် အသုံးပြုရန် သင်ရယူခဲ့သည်မှာ သေချာပါသလား?</string>
-    <string name="load_gesture_library_button_load">အထွေထွေစနစ်ကို ထည့်သွင်းမည်</string>
-    <string name="load_gesture_library_button_delete">အထွေထွေစနစ်ကို ပယ်ဖျက်မည်</string>
     <string name="autospace_after_punctuation">ပုဒ်ဖြတ်ပုဒ်ရပ်ပြီးနောက် အလိုအလျောက်စာလုံးခြား တစ်နေရာစာထည့်သွင်းမည်</string>
     <string name="autospace_after_punctuation_summary">ဝေါဟာရအသစ်ရိုက်နှိပ်ပြီး ပုဒ်ဖြတ်ပုဒ်ရပ်ချပြီးနောက် အလိုအလျောက်စာလုံးခြားထည့်သွင်းမည်</string>
     <string name="autospace_after_suggestion">အကြံပြုချက်ကိုရွေးချယ်ပြီးနောက် အလိုအလျောက်စာလုံးခြားထည့်မည်</string>
