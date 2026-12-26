@@ -111,6 +111,7 @@ android {
         jniLibs {
             // shrinks APK by 3 MB, zipped size unchanged
             useLegacyPackaging = true
+            excludes += "lib/x86/**" // libraries bring it, but the keyboard has no 32-bit x86 version
         }
     }
 
