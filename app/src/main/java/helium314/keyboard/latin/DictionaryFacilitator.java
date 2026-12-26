@@ -138,6 +138,9 @@ public interface DictionaryFacilitator {
             final SettingsValuesForSuggestion settingsValuesForSuggestion, final int sessionId,
             final int inputStyle);
 
+    /** reads the words in background, so glide typing can start without a delay */
+    default void prepareGlideTyping(@NonNull final Keyboard keyboard) { }
+
     boolean isValidSpellingWord(final String word);
 
     boolean isValidSuggestionWord(final String word);

@@ -184,6 +184,19 @@ public abstract class Dictionary {
         return null;
     }
 
+    /** Receives the words of a dictionary one by one. */
+    public interface WordVisitor {
+        void visit(String word, int frequency);
+    }
+
+    /**
+     * Goes through all words, this may take seconds.
+     * @return false if some words were left out, because the dictionary is closed or changing
+     */
+    public boolean visitWords(final WordVisitor visitor) {
+        return true;
+    }
+
     /**
      * Not a true dictionary. A placeholder used to indicate suggestions that don't come from any
      * real dictionary.

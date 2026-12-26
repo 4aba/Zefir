@@ -427,6 +427,24 @@ public final class BinaryDictionary extends Dictionary {
                 getWordProperty(word, isBeginningOfSentence[0]), nextToken);
     }
 
+    /**
+     * Visits up to count words.
+     * @param token 0 to start, then the previous result
+     * @return where to continue, or 0 if there are no more words
+     */
+    public int visitWords(final int token, final int count, final WordVisitor visitor) {
+        final int[] codePoints = new int[DICTIONARY_MAX_WORD_LENGTH];
+        final boolean[] isBeginningOfSentence = new boolean[1];
+        int next = token;
+        for (int i = 0; i < count; i++) {
+            next = getNextWordNative(mNativeDict, next, codePoints, isBeginningOfSentence);
+            final String word = StringUtils.getStringFromNullTerminatedCodePointArray(codePoints);
+            if (!isBeginningOfSentence[0] && !word.isEmpty()) visitor.visit(word, getFrequency(word));
+            if (next == 0) break;
+        }
+        return next;
+    }
+
     // Add a unigram entry to binary dictionary with unigram attributes in native code.
     public boolean addUnigramEntry(final String word, final int probability,
             final String shortcutTarget, final int shortcutProbability,

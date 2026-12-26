@@ -9,6 +9,8 @@ import android.Manifest
 import android.content.Context
 import android.provider.UserDictionary
 import android.util.LruCache
+import helium314.keyboard.latin.glide.GlideKeys
+import helium314.keyboard.latin.glide.GlideTyping
 import helium314.keyboard.keyboard.Keyboard
 import helium314.keyboard.keyboard.emoji.SupportedEmojis
 import helium314.keyboard.latin.DictionaryFacilitator.DictionaryInitializationListener
@@ -486,6 +488,8 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         composedData: ComposedData, ngramContext: NgramContext, keyboard: Keyboard,
         settingsValuesForSuggestion: SettingsValuesForSuggestion, sessionId: Int, inputStyle: Int
     ): SuggestionResults {
+        if (composedData.mIsBatchMode)
+            return getGlideSuggestions(composedData, ngramContext, keyboard, inputStyle)
         val proximityInfoHandle = keyboard.proximityInfo.nativeProximityInfo
         val weightOfLangModelVsSpatialModel = floatArrayOf(Dictionary.NOT_A_WEIGHT_OF_LANG_MODEL_VS_SPATIAL_MODEL)
 
@@ -514,6 +518,33 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         includeAtLeastTwoWordSuggestions(suggestionResults, suggestionsArray, composedData.mTypedWord)
 
         return suggestionResults
+    }
+
+    override fun prepareGlideTyping(keyboard: Keyboard) = prepareGlideTyping(GlideTyping.keysOf(keyboard))
+
+    private fun prepareGlideTyping(keys: GlideKeys) {
+        dictionaryGroups.forEach { group ->
+            val personal = GLIDE_PERSONAL_DICTIONARIES.mapNotNull { group.getSubDict(it) }
+            group.glideTyping.prepare(keys, group.getDict(Dictionary.TYPE_MAIN), personal)
+        }
+    }
+
+    private fun getGlideSuggestions(
+        composedData: ComposedData, ngramContext: NgramContext, keyboard: Keyboard, inputStyle: Int
+    ): SuggestionResults {
+        val keys = GlideTyping.keysOf(keyboard)
+        prepareGlideTyping(keys)
+        val results = SuggestionResults(SuggestedWords.MAX_SUGGESTIONS, ngramContext.isBeginningOfSentenceContext, false)
+        dictionaryGroups.forEach { group ->
+            val dictionary = group.getDict(Dictionary.TYPE_MAIN) ?: return@forEach
+            val suggestions = group.glideTyping.getSuggestions(
+                keys, composedData.mInputPointers, group.getWeightForLocale(dictionaryGroups, true),
+                dictionary, inputStyle == SuggestedWords.INPUT_STYLE_TAIL_BATCH
+            ).filterNot { isBlacklisted(it.word) }
+            results.addAll(suggestions)
+            results.mRawSuggestions?.addAll(suggestions)
+        }
+        return results
     }
 
     private fun getSuggestions(
@@ -619,6 +650,8 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         private val TAG = DictionaryFacilitatorImpl::class.java.simpleName
 
         // HACK: This threshold is being used when adding a capitalized entry in the User History dictionary.
+        private val GLIDE_PERSONAL_DICTIONARIES = listOf(Dictionary.TYPE_USER, Dictionary.TYPE_APPS, Dictionary.TYPE_USER_HISTORY)
+
         private const val CAPITALIZED_FORM_MAX_PROBABILITY_FOR_INSERT = 140
 
         private fun createSubDict(
@@ -707,6 +740,8 @@ private class DictionaryGroup(
     context: Context? = null
 ) {
     private val subDicts: ConcurrentHashMap<String, ExpandableBinaryDictionary> = ConcurrentHashMap(subDicts)
+
+    val glideTyping = GlideTyping(locale)
 
     /** Removes a word from all dictionaries in this group. If the word is in a read-only dictionary, it is blacklisted. */
     fun removeWord(word: String) {

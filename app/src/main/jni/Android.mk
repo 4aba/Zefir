@@ -96,6 +96,26 @@ LOCAL_LDFLAGS += -ldl
 LOCAL_LDFLAGS += -Wl,--build-id=none
 
 include $(BUILD_SHARED_LIBRARY)
+#################### Voice typing, scripts/prepare-voice.sh builds the TinyASR library
+TINYASR_DIR := $(LOCAL_PATH)/../../../../third_party/tinyasr
+ifneq ($(wildcard $(TINYASR_DIR)/$(TARGET_ARCH_ABI)/libtinyasr.a),)
+include $(CLEAR_VARS)
+LOCAL_MODULE := tinyasr
+LOCAL_SRC_FILES := ../../../../third_party/tinyasr/$(TARGET_ARCH_ABI)/libtinyasr.a
+LOCAL_EXPORT_C_INCLUDES := $(TINYASR_DIR)/include
+include $(PREBUILT_STATIC_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := openklava_voice
+LOCAL_SRC_FILES := voice/openklava_voice.c
+LOCAL_CFLAGS += -std=c11 -Wall -Wextra -Werror
+LOCAL_STATIC_LIBRARIES := tinyasr
+LOCAL_LDLIBS := -lm -ldl -llog
+LOCAL_LDFLAGS += -Wl,--build-id=none -Wl,--gc-sections -Wl,--exclude-libs,ALL
+include $(BUILD_SHARED_LIBRARY)
+else
+$(warning Voice typing is left out for $(TARGET_ARCH_ABI): run scripts/prepare-voice.sh)
+endif
 #################### Clean up the tmp vars
 include $(LOCAL_PATH)/CleanupNativeFileList.mk
 

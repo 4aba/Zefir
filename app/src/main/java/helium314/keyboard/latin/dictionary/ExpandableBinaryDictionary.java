@@ -57,6 +57,8 @@ abstract public class ExpandableBinaryDictionary extends Dictionary {
 
     private static final int TIMEOUT_FOR_READ_OPS_IN_MILLISECONDS = 100;
 
+    private static final int MAX_VISITED_WORDS = 20000;
+
     /**
      * The maximum length of a word in this dictionary.
      */
@@ -404,6 +406,20 @@ abstract public class ExpandableBinaryDictionary extends Dictionary {
             }
         }
         return false;
+    }
+
+    @Override
+    public boolean visitWords(final WordVisitor visitor) {
+        reloadDictionaryIfRequired();
+        mLock.readLock().lock();
+        try {
+            // everything at once, because the words may change when the lock is released
+            if (mBinaryDictionary == null || !mBinaryDictionary.isValidDictionary()) return false;
+            mBinaryDictionary.visitWords(0, MAX_VISITED_WORDS, visitor);
+            return true;
+        } finally {
+            mLock.readLock().unlock();
+        }
     }
 
     protected boolean isInDictionaryLocked(final String word) {

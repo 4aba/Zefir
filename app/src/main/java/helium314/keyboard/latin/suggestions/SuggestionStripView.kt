@@ -56,6 +56,7 @@ import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.removeFirst
 import helium314.keyboard.latin.utils.removePinnedKey
 import helium314.keyboard.latin.utils.setToolbarButtonsActivatedStateOnPrefChange
+import helium314.keyboard.latin.voice.VoiceStateView
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
 import kotlin.math.min
@@ -182,6 +183,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     private lateinit var listener: Listener
     private var suggestedWords = SuggestedWords.getEmptyInstance()
     private var startIndexOfMoreSuggestions = 0
+    private var voiceStateView: VoiceStateView? = null
+    private var voiceKeyBackground: Drawable? = null
     private var isExternalSuggestionVisible = false // Required to disable the more suggestions if other suggestions are visible
     private val layoutHelper = SuggestionStripLayoutHelper(context, attrs, defStyle, wordViews, dividerViews, debugInfoViews)
     private val moreSuggestionsView = moreSuggestionsContainer.findViewById<MoreSuggestionsView>(R.id.more_suggestions_view).apply {
@@ -276,6 +279,28 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
 
         if (Settings.getValues().mAutoHideToolbar) setToolbarVisibility(false)
+    }
+
+    /** Shows that the keyboard is listening, until [hideVoiceState] is called. */
+    fun showVoiceState(text: String, level: Float) {
+        val view = voiceStateView ?: VoiceStateView(context).also {
+            setToolbarVisibility(false)
+            setExternalSuggestionView(it, false)
+            it.layoutParams = LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+            pinnedKeys.findViewWithTag<View>(ToolbarKey.VOICE)?.let { key ->
+                voiceKeyBackground = key.background
+                key.background = enabledToolKeyBackground
+            }
+            voiceStateView = it
+        }
+        view.show(text, level)
+    }
+
+    fun hideVoiceState() {
+        if (voiceStateView == null) return
+        voiceStateView = null
+        pinnedKeys.findViewWithTag<View>(ToolbarKey.VOICE)?.background = voiceKeyBackground
+        clear()
     }
 
     fun setMoreSuggestionsHeight(remainingHeight: Int) {

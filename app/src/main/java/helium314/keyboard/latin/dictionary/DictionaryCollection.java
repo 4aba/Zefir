@@ -90,6 +90,15 @@ public final class DictionaryCollection extends Dictionary {
     }
 
     @Override
+    public boolean visitWords(final WordVisitor visitor) {
+        for (final Dictionary dictionary : mDictionaries) {
+            // the collection may contain emojis and other additions
+            if (TYPE_MAIN.equals(dictionary.mDictType) && !dictionary.visitWords(visitor)) return false;
+        }
+        return true;
+    }
+
+    @Override
     public boolean isInitialized() {
         return !mDictionaries.isEmpty();
     }

@@ -1,4 +1,5 @@
 import com.android.build.api.variant.ApplicationVariant
+import com.android.build.api.variant.FilterConfiguration
 
 plugins {
     id("com.android.application")
@@ -6,30 +7,51 @@ plugins {
     kotlin("plugin.compose") version "2.4.0"
 }
 
+// for a quick build of one APK: ./gradlew assembleDebug -Pabi=arm64-v8a
+val abis = providers.gradleProperty("abi").orNull?.split(",")?.toTypedArray() ?: arrayOf("arm64-v8a", "armeabi-v7a", "x86_64")
+
 android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "helium314.keyboard"
+        applicationId = "io.github.dezfix.openklava"
         minSdk = 21
         targetSdk = 37
-        versionCode = 4201
-        versionName = "4.2"
-        ndk {
-            abiFilters.clear()
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
-        }
+        versionCode = 10000
+        versionName = "1.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+    }
+
+    // one APK for every processor and a universal one
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include(*abis)
+            isUniversalApk = true
+        }
+    }
+
+    androidResources {
+        // these files are mapped into memory right from the APK
+        noCompress += listOf("tzf", "onnx")
+    }
+
+    // The key is not in the repository: without it the release build is not signed.
+    val keystore = System.getenv("OPENKLAVA_KEYSTORE")
+    if (keystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("OPENKLAVA_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("OPENKLAVA_KEY_ALIAS")
+            keyPassword = System.getenv("OPENKLAVA_KEYSTORE_PASSWORD")
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = false
-            isDebuggable = false
-            isJniDebuggable = false
-        }
-        create("nouserlib") { // same as release, but does not allow the user to provide a library
+            if (keystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = false
             isDebuggable = false
@@ -57,8 +79,6 @@ android {
 
         androidComponents.onVariants { variant: ApplicationVariant ->
             if (variant.buildType == "debug") {
-                // got a little too big for GitHub after some dependency upgrades, so we remove the largest dictionary
-                variant.androidResources.ignoreAssetsPatterns = listOf("main_ro.dict")
                 variant.proguardFiles = emptyList()
                 //noinspection ProguardAndroidTxtUsage we intentionally use the "normal" file here
                 variant.proguardFiles.add(project.layout.buildDirectory.file(project.buildFile.parent + "/dontoptimize.pro"))
@@ -66,7 +86,9 @@ android {
             }
             variant.outputs.forEach { output ->
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
-                    output.outputFileName = "HeliBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
+                    val abi = output.filters.firstOrNull { it.filterType == FilterConfiguration.FilterType.ABI }?.identifier ?: "universal"
+                    val suffix = if (variant.buildType == "release") "" else "-${variant.buildType}"
+                    output.outputFileName = "OpenKlava-${defaultConfig.versionName}-$abi$suffix.apk"
                 }
             }
         }
@@ -91,6 +113,8 @@ android {
             useLegacyPackaging = true
         }
     }
+
+    testBuildType = "debugNoMinify" // tests on a device, see src/androidTest
 
     testOptions {
         unitTests {
@@ -144,4 +168,6 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.16.1")
     testImplementation("androidx.test:runner:1.7.0")
     testImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
 }

@@ -33,6 +33,7 @@ fun MainSettingsScreen(
     onClickPreferences: () -> Unit,
     onClickToolbar: () -> Unit,
     onClickGestureTyping: () -> Unit,
+    onClickVoice: () -> Unit,
     onClickAdvanced: () -> Unit,
     onClickAppearance: () -> Unit,
     onClickLanguage: () -> Unit,
@@ -75,6 +76,11 @@ fun MainSettingsScreen(
                     name = stringResource(R.string.settings_screen_gesture),
                     onClick = onClickGestureTyping,
                     icon = R.drawable.ic_settings_gesture
+                ) { NextScreenIcon() }
+                Preference(
+                    name = stringResource(R.string.settings_screen_voice),
+                    onClick = onClickVoice,
+                    icon = R.drawable.sym_keyboard_voice_rounded
                 ) { NextScreenIcon() }
                 Preference(
                     name = stringResource(R.string.settings_screen_correction),

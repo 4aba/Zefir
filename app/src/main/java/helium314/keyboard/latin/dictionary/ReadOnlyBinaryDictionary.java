@@ -121,6 +121,22 @@ public final class ReadOnlyBinaryDictionary extends Dictionary {
         return null;
     }
 
+    // The lock is released regularly, so closing the dictionary doesn't have to wait.
+    @Override
+    public boolean visitWords(final WordVisitor visitor) {
+        int token = 0;
+        do {
+            mLock.readLock().lock();
+            try {
+                if (!mBinaryDictionary.isValidDictionary()) return false;
+                token = mBinaryDictionary.visitWords(token, 500, visitor);
+            } finally {
+                mLock.readLock().unlock();
+            }
+        } while (token != 0);
+        return true;
+    }
+
     @Override
     public void close() {
         mLock.writeLock().lock();
