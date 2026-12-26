@@ -7,6 +7,10 @@ out=device-tests
 mkdir -p "$out"
 adb install -r -g "$(ls app/build/outputs/apk/debugNoMinify/*universal*.apk | head -1)"
 adb install -r "$(ls app/build/outputs/apk/androidTest/debugNoMinify/*.apk | head -1)"
+# The keyboard restarts itself after the message that the phone has started, so let it arrive before the tests.
+adb shell ime enable io.github.dezfix.openklava.debug/helium314.keyboard.latin.LatinIME
+adb shell ime set io.github.dezfix.openklava.debug/helium314.keyboard.latin.LatinIME
+adb shell timeout 90 am wait-for-broadcast-idle || true
 adb logcat -c
 adb shell am instrument -w io.github.dezfix.openklava.debug.test/androidx.test.runner.AndroidJUnitRunner | tee "$out/result.txt"
 adb logcat -d > "$out/logcat.txt"

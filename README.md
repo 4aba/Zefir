@@ -34,10 +34,10 @@ Download one of the files from [Releases](https://github.com/DezFix/OpenKlava/re
 
 | File | Who it is for |
 |---|---|
-| `OpenKlava-<version>-arm64-v8a.apk` | Most people: almost all phones made since 2017 |
+| `OpenKlava-<version>-universal.apk` | Everyone: fits any phone, about 66 MB |
+| `OpenKlava-<version>-arm64-v8a.apk` | Phones with a 64-bit ARM processor, that is most of the modern ones. 2 MB less |
 | `OpenKlava-<version>-armeabi-v7a.apk` | Old phones with a 32-bit processor |
 | `OpenKlava-<version>-x86_64.apk` | Emulators and Chromebooks |
-| `OpenKlava-<version>-universal.apk` | If you are not sure. Fits all of the above, but is bigger |
 
 Releases are built by GitHub Actions straight from this repository. Checksums are next to the files, in `SHA256SUMS.txt`. The app is not in Google Play, so Android will ask to allow installing from the browser or the file manager.
 
