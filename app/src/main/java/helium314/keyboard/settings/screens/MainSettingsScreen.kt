@@ -97,7 +97,7 @@ fun MainSettingsScreen(
                 Preference(
                     name = stringResource(R.string.settings_more),
                     onClick = { showMore = !showMore },
-                    icon = R.drawable.ic_settings_default
+                    icon = R.drawable.ic_settings_advanced
                 ) { Icon(painterResource(R.drawable.ic_arrow_left), null, Modifier.rotate(if (showMore) 90f else -90f)) }
                 AnimatedVisibility(showMore) {
                     Column(Modifier.padding(start = 16.dp)) {

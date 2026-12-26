@@ -20,5 +20,9 @@ sheet = Image.new("RGBA", (1360, 424), (0, 0, 0, 0))
 for i, name in enumerate(("russian-popup", "voice", "russian-dark")):
     sheet.paste(cut(name, (0, 1360, 1080, 2400), (440, 424), 18), (i * 460, 0))
 sheet.save("assets/screenshot.png", optimize=True)
+sheet = Image.new("RGBA", (1050, 756), (0, 0, 0, 0))
+for i, name in enumerate(("look-size", "look-buttons", "look-colors")):
+    sheet.paste(cut(name, (0, 130, 1080, 2330), (340, 693), 18), (i * 355, 32))
+sheet.save("assets/look.png", optimize=True)
 cut("english", (0, 1490, 1080, 2259), (840, 598), 28).quantize(255, method=Image.Quantize.FASTOCTREE).save(
     "app/src/main/res/drawable-nodpi/setup_welcome_image.png", optimize=True)

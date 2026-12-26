@@ -269,6 +269,8 @@ class DeviceTest {
         val oldHeight = switcher.keyboard!!.mOccupiedHeight
         assertFalse(switcher.keyboard!!.sortedKeys.any { it.code == '1'.code })
         activity?.finish()
+        shell("cmd locale set-app-locales ${context.packageName} --locales ru")
+        SystemClock.sleep(1000)
         val prefs = context.prefs()
         val before = prefs.all.toMap()
         try {
@@ -299,6 +301,7 @@ class DeviceTest {
             // five rows are lower than four were
             assertTrue("${switcher.keyboard!!.mOccupiedHeight} of $oldHeight", switcher.keyboard!!.mOccupiedHeight < oldHeight)
         } finally {
+            shell("cmd locale set-app-locales ${context.packageName} --locales ")
             prefs.edit(true) {
                 (prefs.all.keys - before.keys).forEach { remove(it) }
             }

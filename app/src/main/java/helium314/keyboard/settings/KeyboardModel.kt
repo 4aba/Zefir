@@ -78,6 +78,7 @@ fun KeyboardModel(look: Look, variant: LookVariant, toolbarOpen: Boolean, modifi
     val language = remember { SubtypeSettings.getSelectedSubtype(prefs).locale().language }
     val hasLanguageKey = look.languageKey && SubtypeSettings.getEnabledSubtypes(true).size > 1
     val letters = lettersFor(language)
+    fun letterHint(letter: Char) = if (look.hints && language == "ru") russianHints[letter] else null
 
     fun defaultHeight(numberRow: Boolean) = with(density) { ResourceUtils.getDefaultKeyboardHeight(res, numberRow).toDp() }
     val stripHeight = dimensionResource(R.dimen.config_suggestions_strip_height)
@@ -112,7 +113,8 @@ fun KeyboardModel(look: Look, variant: LookVariant, toolbarOpen: Boolean, modifi
     ) { content() }
 
     @Composable
-    fun RowScope.LetterKey(letter: Char, hint: Char? = null) = ModelKey(1f, ColorType.KEY_BACKGROUND, letterShape) {
+    fun RowScope.LetterKey(letter: Char, hint: Char? = null, background: ColorType = ColorType.KEY_BACKGROUND) =
+        ModelKey(1f, background, if (background == ColorType.KEY_BACKGROUND) letterShape else functionalShape) {
         Text(letter.toString(), color = colors.color(ColorType.KEY_TEXT), fontSize = letterSize, lineHeight = letterSize)
         if (hint != null)
             Text(hint.toString(), Modifier.align(Alignment.TopEnd).padding(top = 3.dp * zoom, end = 7.dp * zoom),
@@ -136,30 +138,30 @@ fun KeyboardModel(look: Look, variant: LookVariant, toolbarOpen: Boolean, modifi
                 if (look.numberRow)
                     Row(Modifier.weight(1f)) { DIGITS.forEach { LetterKey(it) } }
                 Row(Modifier.weight(1f)) {
-                    letters[0].forEachIndexed { i, c -> LetterKey(c, DIGITS.getOrNull(i).takeIf { look.hints && !look.numberRow }) }
+                    letters[0].forEachIndexed { i, c -> LetterKey(c, (if (look.numberRow) null else DIGITS.getOrNull(i)).takeIf { look.hints } ?: letterHint(c)) }
                 }
                 Row(Modifier.weight(1f)) {
                     val space = (letters[0].length - letters[1].length) / 2f
                     if (space > 0) Spacer(Modifier.weight(space))
-                    letters[1].forEach { LetterKey(it) }
+                    letters[1].forEach { LetterKey(it, letterHint(it)) }
                     if (space > 0) Spacer(Modifier.weight(space))
                 }
                 Row(Modifier.weight(1f)) {
                     val functional = ((letters[0].length - letters[2].length) / 2f).coerceAtLeast(1f)
                     FunctionalKey(functional, KeyboardIconsSet.NAME_SHIFT_KEY)
-                    letters[2].forEach { LetterKey(it) }
+                    letters[2].forEach { LetterKey(it, letterHint(it)) }
                     FunctionalKey(functional, KeyboardIconsSet.NAME_DELETE_KEY)
                 }
                 Row(Modifier.weight(1f)) {
                     ModelKey(1.5f, ColorType.FUNCTIONAL_KEY_BACKGROUND, functionalShape) {
                         Text("?123", color = colors.color(ColorType.FUNCTIONAL_KEY_TEXT), fontSize = letterSize * 0.65f, maxLines = 1)
                     }
-                    LetterKey(',')
+                    LetterKey(',', background = ColorType.FUNCTIONAL_KEY_BACKGROUND)
                     if (hasLanguageKey) FunctionalKey(1f, KeyboardIconsSet.NAME_LANGUAGE_SWITCH_KEY)
                     if (look.emojiKey) FunctionalKey(1f, ToolbarKey.EMOJI.name)
                     ModelKey(5f - (if (hasLanguageKey) 1 else 0) - (if (look.emojiKey) 1 else 0),
                         ColorType.SPACE_BAR_BACKGROUND, functionalShape, alwaysVisible = true)
-                    LetterKey('.')
+                    LetterKey('.', background = ColorType.FUNCTIONAL_KEY_BACKGROUND)
                     ModelKey(1.5f, ColorType.ACTION_KEY_BACKGROUND, functionalShape, alwaysVisible = true) {
                         ModelIcon(KeyboardIconsSet.NAME_ENTER_KEY, colors.color(ColorType.ACTION_KEY_ICON), iconSize)
                     }
@@ -185,7 +187,7 @@ private fun Strip(look: Look, language: String, colors: Colors, height: Dp, zoom
                 contentAlignment = Alignment.Center
             ) {
                 Box(Modifier.rotate(if (isOpen) 180f else 0f)) {
-                    ModelIcon(KeyboardIconsSet.NAME_TOOLBAR_KEY, colors.color(ColorType.TOOL_BAR_EXPAND_KEY), iconSize)
+                    ModelIcon(KeyboardIconsSet.NAME_TOOLBAR_KEY, tint, iconSize)
                 }
             }
         if (isOpen) {
@@ -219,6 +221,8 @@ private fun ModelIcon(name: String, tint: Color, size: Dp) {
 private fun Colors.color(type: ColorType) = Color(get(type))
 
 private const val DIGITS = "1234567890"
+
+private val russianHints = mapOf('е' to 'ё', 'х' to 'ъ', 'ы' to 'і', 'э' to 'є', 'и' to 'і', 'ь' to 'ъ')
 
 private fun lettersFor(language: String) = when (language) {
     "ru" -> listOf("йцукенгшщзх", "фывапролджэ", "ячсмитьбю")
