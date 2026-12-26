@@ -117,7 +117,8 @@ fun cleanUnusedMainDicts(context: Context) {
     val dictionaryDir = File(DictionaryInfoUtils.getWordListCacheDirectory(context))
     val dirs = dictionaryDir.listFiles() ?: return
     val usedLocaleLanguageTags = hashSetOf<String>()
-    SubtypeSettings.getEnabledSubtypes().forEach { subtype ->
+    // with fallback: until the user chooses languages, the keyboard uses the ones of the system
+    SubtypeSettings.getEnabledSubtypes(true).forEach { subtype ->
         val locale = subtype.locale()
         usedLocaleLanguageTags.add(locale.toLanguageTag())
     }
