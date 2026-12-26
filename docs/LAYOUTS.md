@@ -126,6 +126,7 @@ You can also specify special key codes like `a|!code/key_action_previous` or `ab
   * If you add a layout to an existing language, add a string with the layout name to use instead of `subtype_generic`. The new string should be added to default [`strings.xml`](../app/src/main/res/values/strings.xml), and optionally to other languages. `%s` will be replaced with the language.
 * If you add a new language, you might want to provide a [locale_key_texts](../app/src/main/assets/locale_key_texts) file
   * `[popup_keys]` section contains popup keys that are similar to the letter (like `a` and `ä` or `य` and `य़`)
+  * `[rare_popup_keys]` is the same, but these letters come later in the popup and are never shown as a hint on the key
     * Such forms should _not_ be in the layout. They will apply to all layouts of that language, even custom ones.
     * The popup keys will be added to the "_Language_" popup key group (relevant for setting popup key order).
       * Use `%` to mark all preceding keys as "_Language (important)_" instead. Keys after `%` will still be in the "_Language_" group.
