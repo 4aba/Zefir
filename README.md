@@ -18,6 +18,8 @@
 
 It looks and works like the keyboard you are used to, but it has no internet permission, so it cannot send what you type. Press the microphone and speak: the phone turns speech into text by itself, in the language of the current layout. Russian layout gives Russian text, English layout gives English.
 
+![OpenKlava with a word typed by gliding, during voice typing and in the dark theme](assets/screenshot.png)
+
 ## Features
 
 - **Voice typing without the internet.** Speech is recognized by [TinyASR](https://github.com/dkaraush/tinyasr), an open neural network from Telegram. English, Russian and Ukrainian are built in, other languages are added from a file.

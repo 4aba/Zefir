@@ -20,3 +20,4 @@ tools/*.txt
 third_party
 /app/src/main/assets/voice/
 /device-tests/
+/release-try/
