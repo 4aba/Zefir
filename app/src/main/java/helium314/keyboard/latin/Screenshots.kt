@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import helium314.keyboard.latin.database.ClipboardDao
@@ -130,7 +131,10 @@ class Screenshots(private val latinIME: LatinIME, private val onAdded: (Clipboar
                 context.startActivity(Intent(context, ScreenshotPermissionActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return false
             }
-            context.prefs().edit { putBoolean(Settings.PREF_CLIPBOARD_SCREENSHOTS, true) }
+            context.prefs().edit {
+                putBoolean(Settings.PREF_CLIPBOARD_SCREENSHOTS, true)
+                putBoolean(Settings.PREF_CLIPBOARD_SCREENSHOTS_OFFERED, true) // no offer after it is turned off again
+            }
             return true
         }
 
@@ -165,6 +169,6 @@ class ScreenshotPermissionActivity : PermissionActivity() {
     override fun onGranted() { Screenshots.enable(this) }
     override fun onRefused() {
         prefs().edit { putBoolean(Settings.PREF_CLIPBOARD_SCREENSHOTS, false) }
-        android.widget.Toast.makeText(this, R.string.screenshots_need_all, android.widget.Toast.LENGTH_LONG).show()
+        Toast.makeText(this, R.string.screenshots_need_all, Toast.LENGTH_LONG).show()
     }
 }

@@ -2,6 +2,8 @@
 package helium314.keyboard
 
 import android.app.Activity
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.Gravity
@@ -9,6 +11,8 @@ import android.widget.EditText
 
 class TryActivity : Activity() {
     lateinit var field: EditText
+    /** what the keyboard has pasted */
+    var image: Uri? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -17,6 +21,11 @@ class TryActivity : Activity() {
             gravity = Gravity.TOP
             textSize = 24f
             fitsSystemWindows = true
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                setOnReceiveContentListener(arrayOf("image/*")) { _, content ->
+                    image = content.clip.getItemAt(0).uri
+                    null
+                }
         }
         setContentView(field)
         field.requestFocus()

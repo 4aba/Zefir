@@ -92,20 +92,22 @@ class ClipboardDao private constructor(private val db: Database) {
     }
 
     /** Returns the entry, or null if exactly the same one was already there. */
-    fun addFile(timestamp: Long, pinned: Boolean, prepared: PreparedFile, description: ClipDescription, context: Context): ClipboardHistoryEntry? = synchronized(this) {
-        clearOldClips()
-        val existingIndex = cache.indexOfFirst { it.filename == prepared.name }
-        if (existingIndex >= 0) {
-            val entry = cache[existingIndex]
-            prepared.temp.delete()
-            if (entry.timeStamp == timestamp) return null
-            updateTimestampAt(existingIndex, timestamp)
-            return entry
+    fun addFile(timestamp: Long, pinned: Boolean, prepared: PreparedFile, description: ClipDescription, context: Context): ClipboardHistoryEntry? {
+        synchronized(this) {
+            clearOldClips()
+            val existingIndex = cache.indexOfFirst { it.filename == prepared.name }
+            if (existingIndex >= 0) {
+                val entry = cache[existingIndex]
+                prepared.temp.delete()
+                if (entry.timeStamp == timestamp) return null
+                updateTimestampAt(existingIndex, timestamp)
+                return entry
+            }
+            prepared.temp.renameTo(File(clipFilesDir, prepared.name))
+            // we could try getting a thumbnail using context.contentResolver.loadThumbnail(uri, Size(a, b), null)
+            // but currently we don't cache them anyway, so no use for that
+            return insertNewEntry(timestamp, pinned, description.label?.toString(), prepared.name, description.getMimeTypes(), context)
         }
-        prepared.temp.renameTo(File(clipFilesDir, prepared.name))
-        // we could try getting a thumbnail using context.contentResolver.loadThumbnail(uri, Size(a, b), null)
-        // but currently we don't cache them anyway, so no use for that
-        return insertNewEntry(timestamp, pinned, description.label?.toString(), prepared.name, description.getMimeTypes(), context)
     }
 
     // keep pinned and the first non-pinned, others can be deleted

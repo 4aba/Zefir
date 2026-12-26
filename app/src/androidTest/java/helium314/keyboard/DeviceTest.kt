@@ -5,7 +5,12 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.Rect
+import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.InputDevice
@@ -16,10 +21,14 @@ import androidx.core.content.edit
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import helium314.keyboard.keyboard.KeyboardSwitcher
+import helium314.keyboard.keyboard.PictureTheme
+import helium314.keyboard.keyboard.ThemePhotos
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.RichInputMethodManager
+import helium314.keyboard.latin.Screenshots
+import helium314.keyboard.latin.database.ClipboardDao
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.ToolbarKey
@@ -35,9 +44,11 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.Locale
@@ -263,6 +274,138 @@ class DeviceTest {
         SystemClock.sleep(500)
     }
 
+    private fun swipeUp() {
+        val start = SystemClock.uptimeMillis()
+        inject(MotionEvent.ACTION_DOWN, 540f, 1300f, start)
+        for (i in 1..20) {
+            inject(MotionEvent.ACTION_MOVE, 540f, 1300f - i * 35, start)
+            SystemClock.sleep(15)
+        }
+        SystemClock.sleep(200) // no fling
+        inject(MotionEvent.ACTION_UP, 540f, 600f, start)
+        SystemClock.sleep(300)
+    }
+
+    /** The finger moves by a part of the width of the key while it taps. */
+    private fun slippedTap(code: Int, dx: Float, dy: Float) {
+        val (x, y) = keyCenter(code)
+        val width = switcher.keyboard!!.mMostCommonKeyWidth
+        val start = SystemClock.uptimeMillis()
+        inject(MotionEvent.ACTION_DOWN, x, y, start)
+        for (i in 1..4) {
+            SystemClock.sleep(15)
+            inject(MotionEvent.ACTION_MOVE, x + dx * width * i / 4, y + dy * width * i / 4, start)
+        }
+        inject(MotionEvent.ACTION_UP, x + dx * width, y + dy * width, start)
+        SystemClock.sleep(900) // not fast typing, which has its own protection
+    }
+
+    /** A finger that slips a little must not lose the key. */
+    @Test fun slippedTaps() {
+        val activity = openField("ru")
+        slippedTap('д'.code, 0.7f, 0f)
+        activity.waitForText("Д")
+        slippedTap('а'.code, -0.5f, 0.5f)
+        activity.waitForText("Да")
+        slippedTap(' '.code, 0f, -0.5f)
+        activity.waitForText("Да ")
+        slippedTap(KeyCode.DELETE, 0.45f, 0f)
+        activity.waitForText("Да")
+        tapKey(switcher.keyboard!!.sortedKeys.first { it.code == KeyCode.SYMBOL_ALPHA || it.code == KeyCode.SYMBOL }.code)
+        waitFor("symbols") { switcher.keyboard!!.sortedKeys.any { it.code == '5'.code } }
+        slippedTap('5'.code, 0.8f, 0f)
+        activity.waitForText("Да5")
+    }
+
+    /** The own photo and pictures behind the keys. */
+    @Test fun pictureThemes() {
+        val prefs = context.prefs()
+        val before = prefs.getString(Settings.PREF_THEME_COLORS, null)
+        val borders = prefs.all[Settings.PREF_THEME_KEY_BORDERS]
+        val picture = Bitmap.createBitmap(1200, 1600, Bitmap.Config.ARGB_8888)
+        Canvas(picture).apply {
+            drawColor(Color.rgb(220, 120, 60))
+            drawCircle(600f, 800f, 300f, Paint().apply { color = Color.rgb(60, 140, 220) })
+        }
+        val file = File(context.cacheDir, "photo.png")
+        file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val photo = ThemePhotos.add(context, Uri.fromFile(file))
+        assertNotNull(photo)
+        try {
+            for ((name, theme) in listOf("photo" to photo!!.name, "sea" to "scene_sea", "city" to "scene_city", "sunset" to "gradient_sunset")) {
+                assertNotNull(theme, PictureTheme.find(theme, context))
+                prefs.edit(true) {
+                    putString(Settings.PREF_THEME_COLORS, theme)
+                    putBoolean(Settings.PREF_THEME_KEY_BORDERS, name != "sea")
+                }
+                instrumentation.runOnMainSync { switcher.setThemeNeedsReload() }
+                openField("ru")
+                screenshot("theme-$name")
+                activity?.finish()
+                SystemClock.sleep(500)
+            }
+            ThemePhotos.delete(context, photo.id)
+            assertNull(PictureTheme.find(photo.name, context))
+        } finally {
+            prefs.edit(true) {
+                if (before == null) remove(Settings.PREF_THEME_COLORS) else putString(Settings.PREF_THEME_COLORS, before)
+                if (borders == null) remove(Settings.PREF_THEME_KEY_BORDERS) else putBoolean(Settings.PREF_THEME_KEY_BORDERS, borders as Boolean)
+            }
+            instrumentation.runOnMainSync { switcher.setThemeNeedsReload() }
+        }
+    }
+
+    private fun pressCode(code: Int) = instrumentation.runOnMainSync {
+        LatinImeHolder.find(switcher).mKeyboardActionListener.onCodeInput(code, -1, -1, false)
+    }
+
+    private fun findInKeyboard(id: Int): View? = switcher.mainKeyboardView?.rootView?.findViewById<View>(id)?.takeIf { it.isShown }
+
+    private fun tapInKeyboard(id: Int) {
+        waitFor("view ${context.resources.getResourceEntryName(id)}") { findInKeyboard(id) != null }
+        SystemClock.sleep(500)
+        val (x, y) = findInKeyboard(id)!!.center()
+        tap(x, y)
+    }
+
+    @Test fun screenshotsInClipboard() {
+        val prefs = context.prefs()
+        prefs.edit(true) { remove(Settings.PREF_CLIPBOARD_SCREENSHOTS); remove(Settings.PREF_CLIPBOARD_SCREENSHOTS_OFFERED) }
+        shell("pm grant ${context.packageName} ${Screenshots.permission}")
+        shell("mkdir -p /sdcard/Pictures/Screenshots")
+        fun takeScreenshot(name: String) {
+            val path = "/sdcard/Pictures/Screenshots/Screenshot_$name.png"
+            shell("screencap -p $path")
+            shell("content call --uri content://media/ --method scan_file --arg $path")
+        }
+        fun pictures() = ClipboardDao.getInstance(context)!!.getAll().count { it.filename != null }
+        try {
+            val activity = openField("ru")
+            takeScreenshot("before")
+            pressCode(KeyCode.CLIPBOARD)
+            SystemClock.sleep(2000)
+            assertEquals("not turned on yet", 0, pictures())
+            screenshot("clipboard-offer")
+            tapInKeyboard(R.id.clipboard_screenshots_offer_enable)
+            waitFor("the first screenshot") { pictures() == 1 }
+            assertNull(findInKeyboard(R.id.clipboard_screenshots_offer))
+            screenshot("clipboard-screenshots")
+            pressCode(KeyCode.ALPHA)
+            instrumentation.runOnMainSync { activity.field.setText("ок ") }
+            takeScreenshot("after")
+            waitFor("the second screenshot") { pictures() == 2 }
+            waitFor("the suggestion") { findInKeyboard(R.id.clipboard_suggestion_image) != null }
+            screenshot("screenshot-suggestion")
+            tapInKeyboard(R.id.clipboard_suggestion_image)
+            waitFor("the pasted picture") { activity.image != null }
+        } finally {
+            shell("rm -f /sdcard/Pictures/Screenshots/Screenshot_before.png")
+            shell("rm -f /sdcard/Pictures/Screenshots/Screenshot_after.png")
+            prefs.edit(true) { remove(Settings.PREF_CLIPBOARD_SCREENSHOTS); remove(Settings.PREF_CLIPBOARD_SCREENSHOTS_OFFERED) }
+            instrumentation.runOnMainSync { ClipboardDao.getInstance(context)!!.clearNonPinned() }
+        }
+    }
+
     /** The model shows a change at once, the keyboard only after "Apply". */
     @Test fun look() {
         openField("ru")
@@ -287,12 +430,18 @@ class DeviceTest {
             tapControl(string(R.string.look_tab_buttons))
             tapControl(string(R.string.undo))
             screenshot("look-buttons")
-            tapControl(string(R.string.look_tab_colors))
-            screenshot("look-colors")
+            tapControl(string(R.string.look_tab_themes))
+            screenshot("look-themes")
+            swipeUp()
+            screenshot("look-themes-2")
+            tapControl(string(R.string.theme_name_scene_mountains))
+            screenshot("look-themes-3")
+            for (i in 4..6) { swipeUp(); screenshot("look-themes-$i") }
             assertEquals("changed before Apply", before, prefs.all.toMap())
             tapControl(string(R.string.look_apply))
             assertTrue(prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, false))
             assertFalse(getEnabledToolbarKeys(prefs).contains(ToolbarKey.UNDO))
+            assertEquals("scene_mountains", prefs.getString(Settings.PREF_THEME_COLORS, null))
             screenshot("look-applied")
             settings.finish()
             openField("ru")

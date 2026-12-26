@@ -5,13 +5,19 @@ package helium314.keyboard.keyboard.clipboard
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.content.edit
+import androidx.core.view.isVisible
+import androidx.core.view.marginBottom
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import helium314.keyboard.event.HapticEvent
 import helium314.keyboard.keyboard.KeyboardActionListener
@@ -225,7 +231,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
             clipboardHistoryManager.checkScreenshots()
         }
         close.setOnClickListener { hide() }
-        return resources.getDimensionPixelSize(R.dimen.clipboard_offer_height) + (offer.layoutParams as MarginLayoutParams).bottomMargin
+        return resources.getDimensionPixelSize(R.dimen.clipboard_offer_height) + offer.marginBottom
     }
 
     fun stopClipboardHistory() {
