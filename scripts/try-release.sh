@@ -18,6 +18,9 @@ fi
 # "Pixel Launcher isn't responding" and the like must not cover the keyboard
 adb shell settings put global hide_error_dialogs 1
 adb shell timeout 60 am wait-for-broadcast-idle || true
+# the dialog can already be there after a slow start of the emulator
+adb shell am force-stop com.google.android.apps.nexuslauncher
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
 adb install -r -g "$apk" || exit 1
 shot() { sleep 2; adb exec-out screencap -p > "$out/$1.png"; }
 tap() { adb shell input tap "$1" "$2"; }
