@@ -108,8 +108,11 @@ object ThemePhotos {
             null
         } ?: return null
         cache.put(key, photo)
+        // for the bar below the keyboard
+        val pixel = Bitmap.createScaledBitmap(photo, 1, 1, true).getPixel(0, 0)
+        val background = ColorUtils.blendARGB(pixel, android.graphics.Color.BLACK, theme.dim) or 0xFF000000.toInt()
         val shade = ColorUtils.setAlphaComponent(android.graphics.Color.BLACK, (theme.dim * 255).roundToInt())
-        return PictureTheme(theme.name, true, 0xFF5C7FA8.toInt(), 0xFF202124.toInt(), emptyList()) { canvas, w, h ->
+        return PictureTheme(theme.name, true, 0xFF5C7FA8.toInt(), background, emptyList()) { canvas, w, h ->
             val scale = max(w / photo.width, h / photo.height)
             val left = (w - photo.width * scale) / 2
             val top = (h - photo.height * scale) * theme.shift

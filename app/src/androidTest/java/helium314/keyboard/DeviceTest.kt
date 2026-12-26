@@ -391,7 +391,6 @@ class DeviceTest {
             assertNull(findInKeyboard(R.id.clipboard_screenshots_offer))
             screenshot("clipboard-screenshots")
             pressCode(KeyCode.ALPHA)
-            instrumentation.runOnMainSync { activity.field.setText("ок ") }
             takeScreenshot("after")
             waitFor("the second screenshot") { pictures() == 2 }
             waitFor("the suggestion") { findInKeyboard(R.id.clipboard_suggestion_image) != null }
@@ -434,9 +433,10 @@ class DeviceTest {
             screenshot("look-themes")
             swipeUp()
             screenshot("look-themes-2")
+            swipeUp()
             tapControl(string(R.string.theme_name_scene_mountains))
             screenshot("look-themes-3")
-            for (i in 4..6) { swipeUp(); screenshot("look-themes-$i") }
+            for (i in 4..5) { swipeUp(); screenshot("look-themes-$i") }
             assertEquals("changed before Apply", before, prefs.all.toMap())
             tapControl(string(R.string.look_apply))
             assertTrue(prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, false))

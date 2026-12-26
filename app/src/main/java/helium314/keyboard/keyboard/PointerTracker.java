@@ -105,7 +105,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
     private static final int sPointerStep = KtxKt.dpToPx(10, Resources.getSystem());
     /** A swipe on space or delete starts after this distance, a shorter one is a tap of a finger that slipped. */
     private static final int sSwipeStartDistance = 2 * sPointerStep;
-    /** A finger that leaves the key later than this (in ms) cancels the key, before it is a tap of a finger that slipped. */
+    /** A finger that goes to the next key sooner than this (in ms) has slipped, later it selects another key. */
     private static final int SLIPPED_TAP_TIME = 250;
     private static GestureStrokeRecognitionParams sGestureStrokeRecognitionParams;
     private static GestureStrokeDrawingParams sGestureStrokeDrawingParams;
@@ -916,15 +916,19 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             cancelTrackingForAction();
             setReleasedKeyGraphics(oldKey, true);
         } else {
-            if (!mIsDetectingGesture && !isSlippedTap()) {
+            if (!mIsDetectingGesture) {
                 cancelTrackingForAction();
             }
             setReleasedKeyGraphics(oldKey, true);
         }
     }
 
-    private boolean isSlippedTap() {
-        return SystemClock.elapsedRealtime() - mStartTime < SLIPPED_TAP_TIME;
+    /** People aim with the first touch, so a quick tap types the key it has started on. */
+    private boolean isSlippedTap(final Key downKey, final int x, final int y) {
+        return !mIsInDraggingFinger && !downKey.isModifier()
+                && !mKeyDetector.alwaysAllowsKeySelectionByDraggingFinger()
+                && SystemClock.elapsedRealtime() - mStartTime < SLIPPED_TAP_TIME
+                && getDistance(x, y, mStartX, mStartY) < mKeyboard.mMostCommonKeyWidth;
     }
 
     private void dragFingerOutFromOldKey(final Key oldKey, final int x, final int y) {
@@ -934,7 +938,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         if (mIsAllowedDraggingFinger) {
             onMoveToNewKey(null, x, y);
         } else {
-            if (!mIsDetectingGesture && !isSlippedTap()) {
+            if (!mIsDetectingGesture) {
                 cancelTrackingForAction();
             }
         }
@@ -1027,6 +1031,8 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
                 return;
             }
         }
+
+        if (oldKey != null && newKey != oldKey && isSlippedTap(oldKey, x, y)) return;
 
         if (newKey != null) {
             if (oldKey != null && isMajorEnoughMoveToBeOnNewKey(x, y, eventTime, newKey)) {

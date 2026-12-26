@@ -30,12 +30,14 @@ adb logcat -c
 adb shell am start -W -n $app/helium314.keyboard.settings.SettingsActivity
 shot welcome
 adb shell am force-stop $app
+# the message about it makes the system go back to its own keyboard, so let it arrive first
+adb shell timeout 30 am wait-for-broadcast-idle >/dev/null || true
 # the system needs a moment to notice a new keyboard
 for _ in $(seq 20); do
     adb shell ime enable $ime
     adb shell ime set $ime
-    [ "$(adb shell settings get secure default_input_method | tr -d '\r')" = $ime ] && break
     sleep 2
+    [ "$(adb shell settings get secure default_input_method | tr -d '\r')" = $ime ] && break
 done
 
 adb shell am start -W -n $app/helium314.keyboard.settings.SettingsActivity
