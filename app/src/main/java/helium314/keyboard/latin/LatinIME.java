@@ -402,7 +402,6 @@ public class LatinIME extends InputMethodService implements
         }
 
         public void setSuggestions(final SuggestedWords suggestedWords) {
-        if (mVoiceInput.isActive()) return;
             removeMessages(MSG_SHOW_GESTURE_PREVIEW_AND_SET_SUGGESTIONS);
             obtainMessage(MSG_SHOW_GESTURE_PREVIEW_AND_SET_SUGGESTIONS,
                     ARG1_NOT_GESTURE_INPUT, ARG2_UNUSED, suggestedWords).sendToTarget();
