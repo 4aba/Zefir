@@ -17,11 +17,21 @@ if ! "$tools/apksigner" verify "$apk" >/dev/null 2>&1; then
 fi
 adb shell timeout 60 am wait-for-broadcast-idle || true
 adb install -r -g "$apk" || exit 1
-adb shell ime enable $ime
-adb shell ime set $ime
-adb logcat -c
 shot() { sleep 2; adb exec-out screencap -p > "$out/$1.png"; }
 tap() { adb shell input tap "$1" "$2"; }
+
+adb logcat -c
+# the welcome screen is shown until the keyboard is chosen
+adb shell am start -W -n $app/helium314.keyboard.settings.SettingsActivity
+shot welcome
+adb shell am force-stop $app
+# the system needs a moment to notice a new keyboard
+for _ in $(seq 20); do
+    adb shell ime enable $ime
+    adb shell ime set $ime
+    [ "$(adb shell settings get secure default_input_method | tr -d '\r')" = $ime ] && break
+    sleep 2
+done
 
 adb shell am start -W -n $app/helium314.keyboard.settings.SettingsActivity
 sleep 4

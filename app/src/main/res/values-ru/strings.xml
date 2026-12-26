@@ -65,7 +65,7 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary">Физическая клавиша \"Alt\" показывает все доступные эмодзи</string>
     <string name="button_default">По умолчанию</string>
     <string name="setup_welcome_title">Добро пожаловать в %s</string>
-    <string name="setup_welcome_additional_description">с непрерывным вводом</string>
+    <string name="setup_welcome_additional_description">с голосовым вводом без интернета</string>
     <string name="setup_start_action">Начать работу</string>
     <string name="setup_steps_title">Настройка %s</string>
     <string name="setup_step1_title">Включение %s</string>

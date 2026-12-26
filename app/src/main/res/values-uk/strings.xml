@@ -62,10 +62,10 @@
     <string name="prefs_enable_emoji_alt_physical_key">Смайли для фізичної клавіатури</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">Фізична клавіша Alt показує усі доступні емоджі</string>
     <string name="button_default">Типово</string>
-    <string name="setup_welcome_title">Вітаємо в%s</string>
-    <string name="setup_welcome_additional_description">з функцією «Ввід жестами»</string>
+    <string name="setup_welcome_title">Вітаємо в %s</string>
+    <string name="setup_welcome_additional_description">з голосовим введенням без інтернету</string>
     <string name="setup_start_action">Розпочати</string>
-    <string name="setup_steps_title">Налаштування%s</string>
+    <string name="setup_steps_title">Налаштування %s</string>
     <string name="setup_step1_title">Увімкнути%s</string>
     <string name="setup_step1_instruction">Перевірте застосунок \"%s\" у налаштуваннях «Мова та введення». Це дозволить йому працювати на вашому пристрої.</string>
     <string name="setup_step1_action">Увімкнути в налаштуваннях</string>

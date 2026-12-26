@@ -591,7 +591,7 @@ language, hence "No language". -->
     <!-- Title of the setup wizard welcome screen. %s is the application name. -->
     <string name="setup_welcome_title">"Welcome to %s"</string>
     <!-- Additional title of the setup wizard welcome screen, just below the setup_welcome_title. -->
-    <string name="setup_welcome_additional_description">with Gesture Typing</string>
+    <string name="setup_welcome_additional_description">with offline voice typing</string>
     <!-- The label of the button that starts the setup wizard. -->
     <string name="setup_start_action">Get started</string>
     <!-- Title of the setup wizard. %s is the application name. -->
