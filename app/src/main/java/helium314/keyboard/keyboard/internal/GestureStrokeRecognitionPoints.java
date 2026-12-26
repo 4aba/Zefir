@@ -199,15 +199,9 @@ public final class GestureStrokeRecognitionPoints {
     private void appendPoint(final int x, final int y, final int time) {
         final int lastIndex = getLength() - 1;
         // The point that is created by {@link duplicateLastPointWith(int)} may have later event
-        // time than the next {@link MotionEvent}. To maintain the monotonicity of the event time,
-        // drop the successive point here.
-        if (lastIndex >= 0 && mEventTimes.get(lastIndex) > time) {
-            Log.w(TAG, String.format(Locale.US, "[%d] drop stale event: %d,%d|%d last: %d,%d|%d", mPointerId,
-                    x, y, time, mXCoordinates.get(lastIndex), mYCoordinates.get(lastIndex),
-                    mEventTimes.get(lastIndex)));
-            return;
-        }
-        mEventTimes.add(time);
+        // time than the next {@link MotionEvent}. Keep the event time monotonic, but don't lose the point:
+        // it can be the last one, and the word would end at a wrong letter.
+        mEventTimes.add(lastIndex >= 0 ? Math.max(time, mEventTimes.get(lastIndex)) : time);
         mXCoordinates.add(x);
         mYCoordinates.add(y);
     }

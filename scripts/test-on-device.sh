@@ -5,6 +5,8 @@
 set -uo pipefail
 out=device-tests
 mkdir -p "$out"
+# "Pixel Launcher isn't responding" and the like must not cover the keyboard
+adb shell settings put global hide_error_dialogs 1
 adb install -r -g "$(ls app/build/outputs/apk/debugNoMinify/*universal*.apk | head -1)"
 adb install -r "$(ls app/build/outputs/apk/androidTest/debugNoMinify/*.apk | head -1)"
 # The keyboard restarts itself after the message that the phone has started, so let it arrive before the tests.

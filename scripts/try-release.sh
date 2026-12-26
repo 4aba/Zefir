@@ -15,6 +15,8 @@ if ! "$tools/apksigner" verify "$apk" >/dev/null 2>&1; then
     "$tools/apksigner" sign --ks "$out/try.jks" --ks-pass pass:password --out "$out/signed.apk" "$apk"
     apk="$out/signed.apk"
 fi
+# "Pixel Launcher isn't responding" and the like must not cover the keyboard
+adb shell settings put global hide_error_dialogs 1
 adb shell timeout 60 am wait-for-broadcast-idle || true
 adb install -r -g "$apk" || exit 1
 shot() { sleep 2; adb exec-out screencap -p > "$out/$1.png"; }
