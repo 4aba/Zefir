@@ -173,6 +173,8 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
     public static final String PREF_CLIPBOARD_HISTORY_RETENTION_TIME = "clipboard_history_retention_time";
     public static final String PREF_CLIPBOARD_HISTORY_PINNED_FIRST = "clipboard_history_pinned_first";
     public static final String PREF_CLIPBOARD_USE_FILES = "clipboard_histor_usey_files";
+    public static final String PREF_CLIPBOARD_SCREENSHOTS = "clipboard_screenshots";
+    public static final String PREF_CLIPBOARD_SCREENSHOTS_OFFERED = "clipboard_screenshots_offered";
     public static final String PREF_CLIPBOARD_FILES_SIZE_LIMIT = "clipboard_history_files_size_limit";
 
     public static final String PREF_ADD_TO_PERSONAL_DICTIONARY = "add_to_personal_dictionary";

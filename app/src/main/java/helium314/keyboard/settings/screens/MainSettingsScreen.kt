@@ -48,6 +48,7 @@ import helium314.keyboard.settings.preferences.Preference
 @Composable
 fun MainSettingsScreen(
     onClickLook: () -> Unit,
+    onClickThemes: () -> Unit,
     onClickAbout: () -> Unit,
     onClickTextCorrection: () -> Unit,
     onClickPreferences: () -> Unit,
@@ -73,6 +74,12 @@ fun MainSettingsScreen(
                 Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding))
             ) {
                 LookCard(onClickLook)
+                Preference(
+                    name = stringResource(R.string.look_tab_themes),
+                    description = stringResource(R.string.look_themes_summary),
+                    onClick = onClickThemes,
+                    icon = R.drawable.ic_settings_appearance
+                ) { NextScreenIcon() }
                 Preference(
                     name = stringResource(R.string.language_and_layouts_title),
                     description = enabledSubtypes.joinToString(", ") { it.displayName() },
@@ -160,7 +167,7 @@ private fun LookCard(onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(painterResource(R.drawable.ic_settings_appearance), null, Modifier.size(40.dp))
+            Icon(painterResource(R.drawable.ic_settings_toolbar), null, Modifier.size(40.dp))
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.look_title), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.look_summary), style = MaterialTheme.typography.bodyMedium)
@@ -175,7 +182,7 @@ private fun PreviewScreen() {
     initPreview(LocalContext.current)
     Theme(previewDark) {
         Surface {
-            MainSettingsScreen({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+            MainSettingsScreen({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
         }
     }
 }

@@ -10,6 +10,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
@@ -36,5 +37,18 @@ class BatchInputArbiterTest {
         arbiter.addMoveEventPoint(742, 200, 10_460, true, listener)
         assertTrue(arbiter.mayStartBatchInput(listener))
         assertTrue(arbiter.mayEndBatchInput(10_470, 1, listener))
+    }
+
+    /** A finger that slips over a half of the key is still a tap, not a word. */
+    @Test fun slippedTapIsNotAGesture() {
+        Robolectric.setupService(LatinIME::class.java)
+        val points = GestureStrokeRecognitionPoints(0, GestureStrokeRecognitionParams.DEFAULT)
+        points.setKeyboardGeometry(35, 220) // the density is 1
+        points.addDownEventPoint(100, 100, 0, 5000)
+        points.addEventPoint(106, 100, 10, true)
+        points.addEventPoint(124, 100, 50, true)
+        assertFalse(points.isStartOfAGesture)
+        points.addEventPoint(140, 100, 70, true)
+        assertTrue(points.isStartOfAGesture)
     }
 }

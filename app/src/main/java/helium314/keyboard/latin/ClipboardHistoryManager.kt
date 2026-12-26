@@ -6,6 +6,7 @@ import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.text.InputType
@@ -14,6 +15,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import androidx.core.view.inputmethod.EditorInfoCompat
 import androidx.core.view.inputmethod.InputContentInfoCompat
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
@@ -37,6 +39,7 @@ import helium314.keyboard.latin.utils.prefs
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.io.File
 
 class ClipboardHistoryManager(
         private val latinIME: LatinIME
@@ -46,6 +49,14 @@ class ClipboardHistoryManager(
     private var clipboardSuggestionView: View? = null
     private var clipboardDao: ClipboardDao? = null
     private var tempPrimaryClip = false
+    private var newScreenshot: ClipboardHistoryEntry? = null
+    private val screenshots = Screenshots(latinIME) {
+        if (System.currentTimeMillis() - it.timeStamp <= RECENT_TIME_MILLIS) {
+            newScreenshot = it
+            dontShowCurrentSuggestion = false
+            latinIME.onScreenshotAdded()
+        }
+    }
 
     fun onCreate() {
         clipboardManager = latinIME.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -56,8 +67,11 @@ class ClipboardHistoryManager(
     }
 
     fun onDestroy() {
+        screenshots.stop()
         clipboardManager.removePrimaryClipChangedListener(this)
     }
+
+    fun checkScreenshots() = screenshots.check()
 
     override fun onPrimaryClipChanged() {
         // Make sure we read clipboard content only if history settings is set
@@ -161,7 +175,10 @@ class ClipboardHistoryManager(
 
     // We do not want to update history while user is visualizing it, so we check retention only
     // when history is about to be shown
-    fun prepareClipboardHistory() = clipboardDao?.clearOldClips(true)
+    fun prepareClipboardHistory() {
+        clipboardDao?.clearOldClips(true)
+        checkScreenshots()
+    }
 
     fun getHistorySize() = clipboardDao?.count() ?: 0
 
@@ -187,7 +204,9 @@ class ClipboardHistoryManager(
         if (!latinIME.mSettings.current.mSuggestClipboardContent) return null
         if (dontShowCurrentSuggestion) return null
         if (parent == null) return null
-        val clipData = clipboardManager.primaryClip ?: return null
+        val clipData = clipboardManager.primaryClip
+        getScreenshotToSuggest(editorInfo, clipData)?.let { return createScreenshotSuggestion(it, parent) }
+        if (clipData == null) return null
         if (clipData.itemCount == 0) return null
         val clipItem = clipData.getItemAt(0) ?: return null
         val hasText = clipData.description?.hasMimeType("text/*") == true
@@ -200,9 +219,6 @@ class ClipboardHistoryManager(
         // create the view
         val binding = ClipboardSuggestionBinding.inflate(LayoutInflater.from(latinIME), parent, false)
         val textView = binding.clipboardSuggestionText
-        val clipIcon = KeyboardIconsSet.instance.getIconDrawable(ToolbarKey.PASTE.name.lowercase())
-        clipIcon?.setBounds(0, 0, textView.lineHeight, textView.lineHeight) // scale the icon to the text
-        textView.setCompoundDrawablesRelative(clipIcon, null, null, null)
         val inputType = editorInfo?.inputType ?: InputType.TYPE_NULL
         if (hasText) {
             if (TextUtils.isEmpty(content)) return null
@@ -234,6 +250,44 @@ class ClipboardHistoryManager(
             imageView.setOnClickListener(onClickListener)
         }
 
+        return finishSuggestionView(binding)
+    }
+
+    private fun getScreenshotToSuggest(editorInfo: EditorInfo?, clipData: ClipData?): ClipboardHistoryEntry? {
+        val screenshot = newScreenshot ?: return null
+        if (System.currentTimeMillis() - screenshot.timeStamp > RECENT_TIME_MILLIS) return null
+        if (clipboardDao?.getAll()?.contains(screenshot) != true) return null // deleted
+        if (clipData != null && ClipboardManagerCompat.getClipTimestamp(clipData) > screenshot.timeStamp + 1000) return null // copied later
+        // most text fields don't accept images
+        if (editorInfo == null || EditorInfoCompat.getContentMimeTypes(editorInfo).none { ClipDescription.compareMimeTypes("image/png", it) })
+            return null
+        return screenshot
+    }
+
+    private fun createScreenshotSuggestion(screenshot: ClipboardHistoryEntry, parent: ViewGroup): View {
+        val binding = ClipboardSuggestionBinding.inflate(LayoutInflater.from(latinIME), parent, false)
+        val onClickListener = View.OnClickListener {
+            dontShowCurrentSuggestion = true
+            latinIME.mKeyboardActionListener.onContent(screenshot.getContentInfo(latinIME))
+            AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, it, HapticEvent.KEY_PRESS)
+            binding.root.isGone = true
+        }
+        binding.clipboardSuggestionText.setText(R.string.screenshot)
+        KeyboardTypeface.applyToTextView(binding.clipboardSuggestionText)
+        binding.clipboardSuggestionText.setOnClickListener(onClickListener)
+        binding.clipboardSuggestionImage.isVisible = true
+        binding.clipboardSuggestionImage.setImageBitmap(BitmapFactory.decodeFile(
+            File(ClipboardDao.clipFilesDir, screenshot.filename!!).path, BitmapFactory.Options().apply { inSampleSize = 8 }))
+        binding.clipboardSuggestionImage.setOnClickListener(onClickListener)
+        return finishSuggestionView(binding)
+    }
+
+    private fun finishSuggestionView(binding: ClipboardSuggestionBinding): View {
+        val textView = binding.clipboardSuggestionText
+        val clipIcon = KeyboardIconsSet.instance.getIconDrawable(ToolbarKey.PASTE.name.lowercase())
+        clipIcon?.setBounds(0, 0, textView.lineHeight, textView.lineHeight) // scale the icon to the text
+        textView.setCompoundDrawablesRelative(clipIcon, null, null, null)
+
         val closeButton = binding.clipboardSuggestionClose
         closeButton.setImageDrawable(KeyboardIconsSet.instance.getIconDrawable(ToolbarKey.CLOSE_HISTORY.name.lowercase()))
         closeButton.layoutParams.width = textView.lineHeight // scale the icon to the text
@@ -247,7 +301,7 @@ class ClipboardHistoryManager(
         colors.setBackground(binding.root, ColorType.CLIPBOARD_SUGGESTION_BACKGROUND)
 
         clipboardSuggestionView = binding.root
-        return clipboardSuggestionView
+        return binding.root
     }
 
     private fun removeClipboardSuggestion() {

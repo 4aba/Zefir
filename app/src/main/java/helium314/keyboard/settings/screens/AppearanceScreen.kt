@@ -163,7 +163,7 @@ fun createAppearanceSettings(context: Context) = listOf(
         var showDialog by rememberSaveable { mutableStateOf(false) }
         Preference(
             name = setting.title,
-            description = prefs.getString(setting.key, Defaults.PREF_THEME_COLORS)!!.getStringResourceOrName("theme_name_", ctx),
+            description = themeTitle(prefs.getString(setting.key, Defaults.PREF_THEME_COLORS)!!, ctx),
             onClick = { showDialog = true }
         )
         if (showDialog)
@@ -183,7 +183,7 @@ fun createAppearanceSettings(context: Context) = listOf(
         var showDialog by rememberSaveable { mutableStateOf(false) }
         Preference(
             name = setting.title,
-            description = prefs.getString(setting.key, Defaults.PREF_THEME_COLORS_NIGHT)!!.getStringResourceOrName("theme_name_", ctx),
+            description = themeTitle(prefs.getString(setting.key, Defaults.PREF_THEME_COLORS_NIGHT)!!, ctx),
             onClick = { showDialog = true }
         )
         if (showDialog)

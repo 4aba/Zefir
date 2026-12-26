@@ -6,6 +6,8 @@
 
 package helium314.keyboard.keyboard.internal;
 
+import android.content.res.Resources;
+
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.utils.Log;
 
@@ -62,6 +64,11 @@ public final class GestureStrokeRecognitionPoints {
 
     private static final int MSEC_PER_SEC = 1000;
 
+    // A finger often slips a little when it taps a key. A word goes to another key, so it is always longer than this.
+    private static final float MINIMUM_START_DISTANCE = 0.8f; // keyWidth
+    private static final int MAXIMUM_START_DISTANCE_DP = 30; // keys are wide on tablets and in landscape
+    private int mMinimumStartDistance; // pixel
+
     // TODO: Make this package private
     public GestureStrokeRecognitionPoints(final int pointerId,
             final GestureStrokeRecognitionParams recognitionParams) {
@@ -74,6 +81,8 @@ public final class GestureStrokeRecognitionPoints {
         mKeyWidth = keyWidth;
         mMinYCoordinate = -(int)(keyboardHeight * EXTRA_GESTURE_TRAIL_AREA_ABOVE_KEYBOARD_RATIO);
         mMaxYCoordinate = keyboardHeight;
+        mMinimumStartDistance = (int)Math.min(keyWidth * MINIMUM_START_DISTANCE,
+                MAXIMUM_START_DISTANCE_DP * Resources.getSystem().getDisplayMetrics().density);
         // TODO: Find an appropriate base metric for these length. Maybe diagonal length of the key?
         mDetectFastMoveSpeedThreshold = (int)(
                 keyWidth * mRecognitionParams.mDetectFastMoveSpeedThreshold);
@@ -148,6 +157,10 @@ public final class GestureStrokeRecognitionPoints {
             return false;
         }
         final int lastIndex = size - 1;
+        if (getDistance(mXCoordinates.get(0), mYCoordinates.get(0),
+                mXCoordinates.get(lastIndex), mYCoordinates.get(lastIndex)) < mMinimumStartDistance) {
+            return false;
+        }
         final int deltaTime = mEventTimes.get(lastIndex) - mDetectFastMoveTime;
         if (deltaTime < 0) {
             return false;

@@ -492,7 +492,7 @@
     <string name="look_title">Вид клавиатуры</string>
     <string name="look_tab_size">Размер</string>
     <string name="look_tab_buttons">Кнопки</string>
-    <string name="look_tab_colors">Цвета</string>
+    <string name="look_tab_themes">Темы</string>
     <string name="look_height">Высота клавиатуры</string>
     <string name="look_bottom_gap">Отступ снизу</string>
     <string name="look_letter_size">Размер букв</string>
@@ -504,11 +504,62 @@
     <string name="look_all_buttons">Показать редкие кнопки</string>
     <string name="look_colors_day">Для светлой темы телефона</string>
     <string name="look_colors_night">Для тёмной темы телефона</string>
-    <string name="look_summary">Высота, ряд с цифрами, кнопки и цвета. Макет показывает, что меняется.</string>
+    <string name="look_summary">Высота, ряд с цифрами, кнопки и темы. Макет показывает, что меняется.</string>
     <string name="look_apply">Применить</string>
     <string name="look_applied">Применено</string>
     <string name="look_undo">Отменить изменения</string>
     <string name="look_unsaved">Применить изменения к клавиатуре?</string>
     <string name="look_discard">Не применять</string>
     <string name="look_model">Макет клавиатуры</string>
+    <string name="look_themes_summary">Картинки, градиенты, цвета или своё фото</string>
+    <string name="look_themes_mine">Мои темы</string>
+    <string name="look_themes_usual">Обычные</string>
+    <string name="look_themes_pictures">Картинки</string>
+    <string name="look_themes_gradients">Градиенты</string>
+    <string name="look_themes_colors">Цвета</string>
+    <string name="look_photo">Фото</string>
+    <string name="look_photo_add">Добавить фото</string>
+    <string name="look_photo_dim">Затемнение фото</string>
+    <string name="look_photo_shift">Сдвиг фото вверх или вниз</string>
+    <string name="look_photo_delete">Удалить это фото</string>
+    <string name="screenshot">Скриншот</string>
+    <string name="clipboard_screenshots">Скриншоты в буфере обмена</string>
+    <string name="clipboard_screenshots_summary">Новые скриншоты появляются в истории буфера. Нужен доступ к фото, с телефона они не уходят.</string>
+    <string name="clipboard_screenshots_offer">Показывать здесь новые скриншоты?</string>
+    <string name="clipboard_screenshots_enable">Включить</string>
+    <string name="screenshots_need_all">Для скриншотов нужен доступ ко всем фото</string>
+    <string name="screenshots_permission_denied">Разрешите доступ ко всем фото в настройках приложения.</string>
+    <string name="theme_name_gradient_peach" tools:keep="@string/theme_name_gradient_peach">Персик</string>
+    <string name="theme_name_gradient_mint" tools:keep="@string/theme_name_gradient_mint">Мята</string>
+    <string name="theme_name_gradient_sky" tools:keep="@string/theme_name_gradient_sky">Небо</string>
+    <string name="theme_name_gradient_lavender" tools:keep="@string/theme_name_gradient_lavender">Лаванда</string>
+    <string name="theme_name_gradient_lemon" tools:keep="@string/theme_name_gradient_lemon">Лимон</string>
+    <string name="theme_name_gradient_pearl" tools:keep="@string/theme_name_gradient_pearl">Жемчуг</string>
+    <string name="theme_name_gradient_sunset" tools:keep="@string/theme_name_gradient_sunset">Закат</string>
+    <string name="theme_name_gradient_sea" tools:keep="@string/theme_name_gradient_sea">Море</string>
+    <string name="theme_name_gradient_berry" tools:keep="@string/theme_name_gradient_berry">Ягода</string>
+    <string name="theme_name_gradient_emerald" tools:keep="@string/theme_name_gradient_emerald">Изумруд</string>
+    <string name="theme_name_gradient_night" tools:keep="@string/theme_name_gradient_night">Ночь</string>
+    <string name="theme_name_gradient_coal" tools:keep="@string/theme_name_gradient_coal">Уголь</string>
+    <string name="theme_name_scene_mountains" tools:keep="@string/theme_name_scene_mountains">Горы</string>
+    <string name="theme_name_scene_sea" tools:keep="@string/theme_name_scene_sea">Море</string>
+    <string name="theme_name_scene_dunes" tools:keep="@string/theme_name_scene_dunes">Дюны</string>
+    <string name="theme_name_scene_meadow" tools:keep="@string/theme_name_scene_meadow">Луг</string>
+    <string name="theme_name_scene_forest" tools:keep="@string/theme_name_scene_forest">Лес</string>
+    <string name="theme_name_scene_stars" tools:keep="@string/theme_name_scene_stars">Звёзды</string>
+    <string name="theme_name_scene_aurora" tools:keep="@string/theme_name_scene_aurora">Сияние</string>
+    <string name="theme_name_scene_city" tools:keep="@string/theme_name_scene_city">Город</string>
+    <string name="theme_name_scene_snow" tools:keep="@string/theme_name_scene_snow">Снег</string>
+    <string name="theme_name_soft_rose" tools:keep="@string/theme_name_soft_rose">Роза</string>
+    <string name="theme_name_soft_peach" tools:keep="@string/theme_name_soft_peach">Персик</string>
+    <string name="theme_name_soft_lemon" tools:keep="@string/theme_name_soft_lemon">Лимон</string>
+    <string name="theme_name_soft_mint" tools:keep="@string/theme_name_soft_mint">Мята</string>
+    <string name="theme_name_soft_sky" tools:keep="@string/theme_name_soft_sky">Небо</string>
+    <string name="theme_name_soft_lavender" tools:keep="@string/theme_name_soft_lavender">Лаванда</string>
+    <string name="theme_name_deep_cherry" tools:keep="@string/theme_name_deep_cherry">Вишня</string>
+    <string name="theme_name_deep_coffee" tools:keep="@string/theme_name_deep_coffee">Кофе</string>
+    <string name="theme_name_deep_emerald" tools:keep="@string/theme_name_deep_emerald">Изумруд</string>
+    <string name="theme_name_deep_teal" tools:keep="@string/theme_name_deep_teal">Бирюза</string>
+    <string name="theme_name_deep_navy" tools:keep="@string/theme_name_deep_navy">Синяя</string>
+    <string name="theme_name_deep_plum" tools:keep="@string/theme_name_deep_plum">Слива</string>
 </resources>

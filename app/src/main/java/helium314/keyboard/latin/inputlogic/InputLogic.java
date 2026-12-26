@@ -525,6 +525,10 @@ public final class InputLogic {
         return inputTransaction;
     }
 
+    public boolean isComposingWord() {
+        return mWordComposer.isComposingWord();
+    }
+
     public void onStartBatchInput(final SettingsValues settingsValues,
             final KeyboardSwitcher keyboardSwitcher, final LatinIME.UIHandler handler) {
         mWordBeingCorrectedByCursor = null;

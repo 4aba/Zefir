@@ -5,23 +5,18 @@ import android.content.res.Configuration
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -50,7 +45,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -61,10 +55,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import helium314.keyboard.keyboard.KeyboardSwitcher
-import helium314.keyboard.keyboard.KeyboardTheme
 import helium314.keyboard.keyboard.internal.KeyboardIconsSet
 import helium314.keyboard.latin.R
-import helium314.keyboard.latin.common.ColorType
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.BackButton
@@ -83,7 +75,6 @@ import helium314.keyboard.settings.Look
 import helium314.keyboard.settings.LookVariant
 import helium314.keyboard.settings.SettingsActivity
 import helium314.keyboard.settings.dialogs.ConfirmationDialog
-import helium314.keyboard.settings.dialogs.getUserThemeNames
 import helium314.keyboard.settings.preferences.Preference
 import kotlin.math.roundToInt
 
@@ -92,6 +83,7 @@ import kotlin.math.roundToInt
 @Composable
 fun LookScreen(
     onClickBack: () -> Unit,
+    startTab: Int = TAB_SIZE,
 ) {
     val ctx = LocalContext.current
     val prefs = ctx.prefs()
@@ -108,7 +100,7 @@ fun LookScreen(
     )
     val saved = Look.read(prefs, variant)
     var look by rememberSaveable(variant) { mutableStateOf(saved) }
-    var tab by rememberSaveable { mutableIntStateOf(TAB_SIZE) }
+    var tab by rememberSaveable { mutableIntStateOf(startTab) }
     var behindArrow by rememberSaveable { mutableStateOf(true) }
     var wasApplied by rememberSaveable { mutableStateOf(false) }
     var askToApply by rememberSaveable { mutableStateOf(false) }
@@ -133,7 +125,7 @@ fun LookScreen(
     ) { innerPadding ->
         Column(Modifier.fillMaxSize().padding(innerPadding), horizontalAlignment = Alignment.CenterHorizontally) {
             PrimaryTabRow(tab) {
-                listOf(R.string.look_tab_size, R.string.look_tab_buttons, R.string.look_tab_colors).forEachIndexed { i, name ->
+                listOf(R.string.look_tab_size, R.string.look_tab_buttons, R.string.look_tab_themes).forEachIndexed { i, name ->
                     Tab(tab == i, onClick = { tab = i }, text = { Text(stringResource(name)) })
                 }
             }
@@ -144,7 +136,7 @@ fun LookScreen(
                     when (tab) {
                         TAB_SIZE -> SizeTab(look, variant) { look = it }
                         TAB_BUTTONS -> ButtonsTab(look, { look = it }, behindArrow, { behindArrow = it })
-                        else -> ColorsTab(look, variant, hasNightColors) { look = it }
+                        else -> ThemesTab(look, variant, hasNightColors) { look = it }
                     }
                 }
             }
@@ -188,12 +180,12 @@ private fun SizeTab(look: Look, variant: LookVariant, onChange: (Look) -> Unit) 
 }
 
 @Composable
-private fun LookSwitch(name: Int, value: Boolean, onChange: (Boolean) -> Unit) =
+internal fun LookSwitch(name: Int, value: Boolean, onChange: (Boolean) -> Unit) =
     Preference(name = stringResource(name), onClick = { onChange(!value) }) { Switch(value, onChange) }
 
 /** Moves in steps of 5%. */
 @Composable
-private fun LookSlider(nameId: Int, value: Float, default: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
+internal fun LookSlider(nameId: Int, value: Float, default: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
     val name = stringResource(nameId)
     Column(Modifier.padding(horizontal = 12.dp)) {
         Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -240,12 +232,12 @@ private fun ButtonsTab(look: Look, onChange: (Look) -> Unit, behindArrow: Boolea
 }
 
 @Composable
-private fun <T> Tiles(items: List<T>, tile: @Composable (T, Modifier) -> Unit) =
+internal fun <T> Tiles(items: List<T>, columns: Int = COLUMNS, tile: @Composable (T, Modifier) -> Unit) =
     Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.chunked(COLUMNS).forEach { row ->
+        items.chunked(columns).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { tile(it, Modifier.weight(1f)) }
-                repeat(COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -277,68 +269,9 @@ private fun ButtonTile(key: ToolbarKey, enabled: Boolean, modifier: Modifier, on
     }
 }
 
-@Composable
-private fun ColorsTab(look: Look, variant: LookVariant, hasNightColors: Boolean, onChange: (Look) -> Unit) {
-    val prefs = LocalContext.current.prefs()
-    if (hasNightColors)
-        Text(
-            stringResource(if (variant.night) R.string.look_colors_night else R.string.look_colors_day),
-            Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    LookSwitch(R.string.key_borders, look.borders) { onChange(look.copy(borders = it)) }
-    val themes = KeyboardTheme.getAvailableDefaultColors(prefs, variant.night) + getUserThemeNames(prefs) + look.theme
-    Tiles(themes.distinct()) { theme, modifier ->
-        ThemeTile(theme, variant.night, theme == look.theme, modifier) { onChange(look.copy(theme = theme)) }
-    }
-}
-
-/** A tiny keyboard in the colors of the theme. */
-@Composable
-private fun ThemeTile(theme: String, isNight: Boolean, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val ctx = LocalContext.current
-    val colors = remember(theme, isNight) { KeyboardTheme.getColorsOfTheme(theme, ctx, isNight, true) }
-    fun color(type: ColorType) = Color(colors.get(type))
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        modifier.clip(shape).selectable(selected, role = Role.RadioButton, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Column(
-            Modifier.fillMaxWidth().clip(shape).background(color(ColorType.MAIN_BACKGROUND))
-                .border(if (selected) 3.dp else 1.dp,
-                    if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
-                .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            repeat(2) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    repeat(4) { TinyKey(color(ColorType.KEY_BACKGROUND), Modifier.weight(1f)) }
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TinyKey(color(ColorType.FUNCTIONAL_KEY_BACKGROUND), Modifier.weight(1f))
-                TinyKey(color(ColorType.SPACE_BAR_BACKGROUND), Modifier.weight(2.3f))
-                TinyKey(color(ColorType.ACTION_KEY_BACKGROUND), Modifier.weight(1f))
-            }
-        }
-        Text(
-            theme.getStringResourceOrName("theme_name_", ctx),
-            Modifier.padding(vertical = 4.dp),
-            style = MaterialTheme.typography.labelSmall,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
-
-@Composable
-private fun TinyKey(color: Color, modifier: Modifier) = Box(modifier.height(10.dp).clip(CircleShape).background(color))
-
 private const val TAB_SIZE = 0
 private const val TAB_BUTTONS = 1
+const val TAB_THEMES = 2
 private const val COLUMNS = 4
 
 /** What most people know from other keyboards. The other ones are shown on demand. */

@@ -31,6 +31,7 @@ import helium314.keyboard.settings.SettingsActivity
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.util.EnumMap
+import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.toColorInt
 
 class KeyboardTheme // Note: The themeId should be aligned with "themeId" attribute of Keyboard style in values/themes-<style>.xml.
@@ -65,6 +66,15 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
         const val THEME_PINK = "pink"
         const val THEME_SAND = "sand"
         const val THEME_VIOLETTE = "violette"
+
+        /** A whole theme is made from one color, pale or deep. */
+        private val oneColorThemes = linkedMapOf(
+            "soft_rose" to "#C7446A", "soft_peach" to "#D96B3F", "soft_lemon" to "#A78300",
+            "soft_mint" to "#2E8B6D", "soft_sky" to "#2F7FC1", "soft_lavender" to "#7B5FC0",
+            "deep_cherry" to "#F0879A", "deep_coffee" to "#D9A679", "deep_emerald" to "#4FC39A",
+            "deep_teal" to "#4CC3CF", "deep_navy" to "#6FA3E8", "deep_plum" to "#C58BE0"
+        )
+
         fun getAvailableDefaultColors(prefs: SharedPreferences, isNight: Boolean) = listOfNotNull(
             if (!isNight) THEME_LIGHT else null, THEME_DARK,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) THEME_DYNAMIC else null,
@@ -81,7 +91,7 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
             THEME_OCEAN,
             if (!isNight) THEME_SAND else null,
             THEME_VIOLETTE
-        )
+        ) + oneColorThemes.keys
         val STYLES = arrayOf(STYLE_MATERIAL, STYLE_HOLO, STYLE_ROUNDED)
 
         // These should be aligned with Keyboard.themeId and Keyboard.Case.keyboardTheme
@@ -152,7 +162,11 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
 
         private fun getThemeColors(themeName: String, themeStyle: String, context: Context, prefs: SharedPreferences, isNight: Boolean,
                                    hasBorders: Boolean = prefs.getBoolean(Settings.PREF_THEME_KEY_BORDERS, Defaults.PREF_THEME_KEY_BORDERS)): Colors {
+            PictureTheme.find(themeName, context)?.let { return it.toColors(themeStyle, hasBorders) }
+            if (PhotoTheme.parse(themeName) != null) // the photo is gone
+                return getThemeColors(THEME_DARK, themeStyle, context, prefs, isNight, hasBorders)
             val backgroundImage = Settings.readUserBackgroundImage(context, isNight)
+            oneColorThemes[themeName]?.let { return getOneColorTheme(it.toColorInt(), themeName.startsWith("deep_"), themeStyle, hasBorders, backgroundImage) }
             return when (themeName) {
                 THEME_DYNAMIC -> {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) DynamicColors(context, themeStyle, hasBorders, backgroundImage)
@@ -352,6 +366,23 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     }
                 }
             }
+        }
+
+        private fun getOneColorTheme(color: Int, isDark: Boolean, themeStyle: String, hasBorders: Boolean, backgroundImage: Drawable?): Colors {
+            val base = if (isDark) "#101014".toColorInt() else Color.WHITE
+            fun mix(part: Float) = ColorUtils.blendARGB(base, color, part)
+            val keys = if (isDark) mix(0.27f) else Color.WHITE
+            val text = if (isDark) Color.WHITE else mix(0.2f).let { ColorUtils.blendARGB(it, Color.BLACK, 0.88f) }
+            return DefaultColors(themeStyle, hasBorders,
+                accent = if (isDark) mix(0.6f) else color,
+                background = mix(if (isDark) 0.14f else 0.13f),
+                keyBackground = keys,
+                functionalKey = mix(if (isDark) 0.4f else 0.28f),
+                spaceBar = keys,
+                keyText = text,
+                keyHintText = text,
+                keyboardBackground = backgroundImage
+            )
         }
 
         fun readUserColorTheme(themeStyle: String, hasBorders: Boolean, colorSettings: List<ColorSetting>, context: Context, isNight: Boolean, backgroundImage: Drawable?): Colors {

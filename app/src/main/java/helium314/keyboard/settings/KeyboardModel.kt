@@ -30,8 +30,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -48,6 +50,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import helium314.keyboard.keyboard.KeyboardTheme
+import helium314.keyboard.keyboard.PictureTheme
 import helium314.keyboard.keyboard.internal.KeyboardIconsSet
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.ColorType
@@ -74,6 +77,7 @@ fun KeyboardModel(look: Look, variant: LookVariant, toolbarOpen: Boolean, modifi
     val colors = remember(look.theme, look.borders, variant) {
         KeyboardTheme.getColorsOfTheme(look.theme, ctx, variant.night, look.borders)
     }
+    val picture = remember(look.theme) { PictureTheme.find(look.theme, ctx) }
     val rounded = prefs.getString(Settings.PREF_THEME_STYLE, Defaults.PREF_THEME_STYLE) == KeyboardTheme.STYLE_ROUNDED
     val language = remember { SubtypeSettings.getSelectedSubtype(prefs).locale().language }
     val hasLanguageKey = look.languageKey && SubtypeSettings.getEnabledSubtypes(true).size > 1
@@ -130,6 +134,7 @@ fun KeyboardModel(look: Look, variant: LookVariant, toolbarOpen: Boolean, modifi
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Column(
             modifier.width(width).clip(RoundedCornerShape(16.dp)).background(colors.color(ColorType.MAIN_BACKGROUND))
+                .drawBehind { picture?.draw(drawContext.canvas.nativeCanvas, size.width, size.height) }
                 .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
                 .clearAndSetSemantics { contentDescription = description }
         ) {

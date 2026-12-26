@@ -40,9 +40,10 @@ class ClipboardLayoutParams(ctx: Context) {
         listHeight = defaultKeyboardHeight - bottomRowKeyboardHeight - bottomPadding + offset.toInt()
     }
 
-    fun setListProperties(recycler: RecyclerView) {
+    /** @param reserved height that is used by something else */
+    fun setListProperties(recycler: RecyclerView, reserved: Int = 0) {
         (recycler.layoutParams as FrameLayout.LayoutParams).apply {
-            height = listHeight
+            height = listHeight - reserved
             recycler.layoutParams = this
         }
     }

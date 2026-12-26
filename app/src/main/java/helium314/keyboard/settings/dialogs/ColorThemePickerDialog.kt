@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import helium314.keyboard.keyboard.ColorSetting
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.keyboard.KeyboardTheme
+import helium314.keyboard.keyboard.PictureTheme
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.ColorType
 import helium314.keyboard.latin.common.Links
@@ -47,7 +48,6 @@ import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.getActivity
-import helium314.keyboard.latin.utils.getStringResourceOrName
 import helium314.keyboard.latin.utils.htmlToAnnotated
 import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.withHtmlLink
@@ -60,6 +60,7 @@ import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.settings.filePicker
 import helium314.keyboard.latin.utils.previewDark
 import helium314.keyboard.settings.screens.SaveThoseColors
+import helium314.keyboard.settings.screens.themeTitle
 import helium314.keyboard.settings.contentTextDirectionStyle
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
@@ -80,7 +81,8 @@ fun ColorThemePickerDialog(
     if ((b?.value ?: 0) < 0)
         Log.v("irrelevant", "stupid way to trigger recomposition on preference change")
 
-    val defaultColors = KeyboardTheme.getAvailableDefaultColors(prefs, isNight)
+    val pictureThemes = listOf(prefs.getString(setting.key, default)!!).filter { PictureTheme.isPicture(it) }
+    val defaultColors = pictureThemes + KeyboardTheme.getAvailableDefaultColors(prefs, isNight)
 
     val userColors = getUserThemeNames(prefs)
     val selectedColor = prefs.getString(setting.key, default)!!
@@ -226,7 +228,7 @@ private fun ColorItemRow(onDismissRequest: () -> Unit, item: String, isSelected:
             }
         )
         Text(
-            text = item.getStringResourceOrName("theme_name_", ctx),
+            text = themeTitle(item, ctx),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.weight(1f),
         )

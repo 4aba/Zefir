@@ -71,29 +71,41 @@ class ClipboardDao private constructor(private val db: Database) {
         insertNewEntry(timestamp, pinned, text, null, null, null)
     }
 
-    fun addClipUri(timestamp: Long, pinned: Boolean, uri: Uri, description: ClipDescription, context: Context) = synchronized(this) {
-        clearOldClips()
+    fun addClipUri(timestamp: Long, pinned: Boolean, uri: Uri, description: ClipDescription, context: Context) {
+        val file = prepareFile(uri, description, context, "temp_clip") ?: return
+        addFile(timestamp, pinned, file, description, context)
+    }
+
+    /** a copy that is not in the history yet, [name] is what it will be called there */
+    class PreparedFile(val temp: File, val name: String)
+
+    /** Copies the content, this can be done in the background. [tempName] must not be used by several threads. */
+    fun prepareFile(uri: Uri, description: ClipDescription, context: Context, tempName: String): PreparedFile? {
         val extension = if (description.mimeTypeCount == 0) ""
             else ".${MimeTypeMap.getSingleton().getExtensionFromMimeType(description.getMimeType(0))}"
-        val tempFile = File(context.filesDir, "temp_clip")
+        val tempFile = File(context.filesDir, tempName)
         tempFile.delete()
-        runCatching { FileUtils.copyContentUriToNewFile(uri, context, tempFile) }.onFailure { return@synchronized }
+        runCatching { FileUtils.copyContentUriToNewFile(uri, context, tempFile) }.onFailure { return null }
 
         // we set the file name to the sha256 of the content to have virtually unique names and an easy way to find duplicates
-        val sha256 = ChecksumCalculator.checksum(tempFile)
-        val file = File(clipFilesDir, sha256 + extension)
+        return PreparedFile(tempFile, ChecksumCalculator.checksum(tempFile) + extension)
+    }
 
-        val existingIndex = cache.indexOfFirst { it.filename == file.name }
+    /** Returns the entry, or null if exactly the same one was already there. */
+    fun addFile(timestamp: Long, pinned: Boolean, prepared: PreparedFile, description: ClipDescription, context: Context): ClipboardHistoryEntry? = synchronized(this) {
+        clearOldClips()
+        val existingIndex = cache.indexOfFirst { it.filename == prepared.name }
         if (existingIndex >= 0) {
-            if (cache[existingIndex].timeStamp != timestamp)
-                updateTimestampAt(existingIndex, timestamp)
-            tempFile.delete()
-            return@synchronized
+            val entry = cache[existingIndex]
+            prepared.temp.delete()
+            if (entry.timeStamp == timestamp) return null
+            updateTimestampAt(existingIndex, timestamp)
+            return entry
         }
-        tempFile.renameTo(file)
+        prepared.temp.renameTo(File(clipFilesDir, prepared.name))
         // we could try getting a thumbnail using context.contentResolver.loadThumbnail(uri, Size(a, b), null)
         // but currently we don't cache them anyway, so no use for that
-        insertNewEntry(timestamp, pinned, description.label?.toString(), file.name, description.getMimeTypes(), context)
+        return insertNewEntry(timestamp, pinned, description.label?.toString(), prepared.name, description.getMimeTypes(), context)
     }
 
     // keep pinned and the first non-pinned, others can be deleted
@@ -117,7 +129,7 @@ class ClipboardDao private constructor(private val db: Database) {
     }
 
     /** only public for restoring backups */
-    fun insertNewEntry(timestamp: Long, pinned: Boolean, text: String?, filename: String?, mimeTypes: List<String>?, context: Context?) {
+    fun insertNewEntry(timestamp: Long, pinned: Boolean, text: String?, filename: String?, mimeTypes: List<String>?, context: Context?): ClipboardHistoryEntry {
         val cv = ContentValues(5)
         cv.put(COLUMN_TIMESTAMP, timestamp)
         cv.put(COLUMN_PINNED, pinned)
@@ -133,6 +145,7 @@ class ClipboardDao private constructor(private val db: Database) {
         cache.add(entry)
         cache.sort()
         listener?.onClipInserted(cache.indexOf(entry))
+        return entry
     }
 
     private fun updateTimestampAt(index: Int, timestamp: Long) {

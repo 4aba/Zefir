@@ -103,6 +103,10 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
     // Parameters for pointer handling.
     private static PointerTrackerParams sParams;
     private static final int sPointerStep = KtxKt.dpToPx(10, Resources.getSystem());
+    /** A swipe on space or delete starts after this distance, a shorter one is a tap of a finger that slipped. */
+    private static final int sSwipeStartDistance = 2 * sPointerStep;
+    /** A finger that leaves the key later than this (in ms) cancels the key, before it is a tap of a finger that slipped. */
+    private static final int SLIPPED_TAP_TIME = 250;
     private static GestureStrokeRecognitionParams sGestureStrokeRecognitionParams;
     private static GestureStrokeDrawingParams sGestureStrokeDrawingParams;
 
@@ -912,11 +916,15 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             cancelTrackingForAction();
             setReleasedKeyGraphics(oldKey, true);
         } else {
-            if (!mIsDetectingGesture) {
+            if (!mIsDetectingGesture && !isSlippedTap()) {
                 cancelTrackingForAction();
             }
             setReleasedKeyGraphics(oldKey, true);
         }
+    }
+
+    private boolean isSlippedTap() {
+        return SystemClock.elapsedRealtime() - mStartTime < SLIPPED_TAP_TIME;
     }
 
     private void dragFingerOutFromOldKey(final Key oldKey, final int x, final int y) {
@@ -926,7 +934,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         if (mIsAllowedDraggingFinger) {
             onMoveToNewKey(null, x, y);
         } else {
-            if (!mIsDetectingGesture) {
+            if (!mIsDetectingGesture && !isSlippedTap()) {
                 cancelTrackingForAction();
             }
         }
@@ -957,8 +965,10 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
 
             // Vertical movement
             int stepsY = dY / sPointerStep;
-            if (stepsY != 0 && abs(dX) < abs(dY) && !mInHorizontalSwipe) {
+            if (sv.mSpaceSwipeVertical != KeyboardActionListener.SwipeAction.NONE
+                    && stepsY != 0 && abs(dX) < abs(dY) && !mInHorizontalSwipe) {
                 if (!mInVerticalSwipe) {
+                    if (abs(dY) < sSwipeStartDistance) return;
                     sTimerProxy.cancelKeyTimersOf(this);
                     mInVerticalSwipe = true;
                 } else if (oneShotSwipe(sv.mSpaceSwipeVertical)) return;
@@ -970,8 +980,9 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
 
             // Horizontal movement
             int stepsX = dX / sPointerStep;
-            if (stepsX != 0 && !mInVerticalSwipe) {
+            if (sv.mSpaceSwipeHorizontal != KeyboardActionListener.SwipeAction.NONE && stepsX != 0 && !mInVerticalSwipe) {
                 if (!mInHorizontalSwipe) {
+                    if (abs(dX) < sSwipeStartDistance || abs(dX) < abs(dY)) return;
                     sTimerProxy.cancelKeyTimersOf(this);
                     mInHorizontalSwipe = true;
                 } else if (oneShotSwipe(sv.mSpaceSwipeHorizontal)) return;
@@ -984,6 +995,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             int steps = (x - mStartX) / sPointerStep;
             if (steps != 0) {
                 if (!mInHorizontalSwipe) {
+                    if (abs(x - mStartX) < sSwipeStartDistance) return;
                     sTimerProxy.cancelKeyTimersOf(this);
                     mInHorizontalSwipe = true;
                 }

@@ -875,6 +875,7 @@ public class LatinIME extends InputMethodService implements
         super.onStartInputView(editorInfo, restarting);
 
         mVoiceInput.interrupt();
+        mClipboardHistoryManager.checkScreenshots();
         mDictionaryFacilitator.onStartInput();
         // Switch to the null consumer to handle cases leading to early exit below, for which we
         // also wouldn't be consuming gesture data.
@@ -1594,6 +1595,11 @@ public class LatinIME extends InputMethodService implements
                 mKeyboardSwitcher.getCurrentKeyboardScript(),
                 mHandler);
         updateStateAfterInputTransaction(completeInputTransaction);
+    }
+
+    /** Offers the new screenshot at once, but does not disturb the typing of a word. */
+    void onScreenshotAdded() {
+        if (isInputViewShown() && !mVoiceInput.isActive() && !mInputLogic.isComposingWord()) tryShowClipboardSuggestion();
     }
 
     /**

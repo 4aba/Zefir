@@ -991,7 +991,7 @@ New dictionary:
     <string name="look_title">Keyboard look</string>
     <string name="look_tab_size">Size</string>
     <string name="look_tab_buttons">Buttons</string>
-    <string name="look_tab_colors">Colors</string>
+    <string name="look_tab_themes">Themes</string>
     <string name="look_height">Keyboard height</string>
     <string name="look_bottom_gap">Gap below the keys</string>
     <string name="look_letter_size">Letter size</string>
@@ -1003,11 +1003,62 @@ New dictionary:
     <string name="look_all_buttons">Show rare buttons</string>
     <string name="look_colors_day">For the light theme of the phone</string>
     <string name="look_colors_night">For the dark theme of the phone</string>
-    <string name="look_summary">Height, number row, buttons and colors. A model shows what changes.</string>
+    <string name="look_summary">Height, number row, buttons and themes. A model shows what changes.</string>
     <string name="look_apply">Apply</string>
     <string name="look_applied">Applied</string>
     <string name="look_undo">Undo changes</string>
     <string name="look_unsaved">Apply the changes to the keyboard?</string>
     <string name="look_discard">Do not apply</string>
     <string name="look_model">Model of the keyboard</string>
+    <string name="look_themes_summary">Pictures, gradients, colors or your own photo</string>
+    <string name="look_themes_mine">My themes</string>
+    <string name="look_themes_usual">Usual</string>
+    <string name="look_themes_pictures">Pictures</string>
+    <string name="look_themes_gradients">Gradients</string>
+    <string name="look_themes_colors">Colors</string>
+    <string name="look_photo">Photo</string>
+    <string name="look_photo_add">Add a photo</string>
+    <string name="look_photo_dim">Darken the photo</string>
+    <string name="look_photo_shift">Move the photo up or down</string>
+    <string name="look_photo_delete">Delete this photo</string>
+    <string name="screenshot">Screenshot</string>
+    <string name="clipboard_screenshots">Screenshots in the clipboard</string>
+    <string name="clipboard_screenshots_summary">New screenshots appear in the clipboard history. Needs access to photos, they do not leave the phone.</string>
+    <string name="clipboard_screenshots_offer">Show new screenshots here?</string>
+    <string name="clipboard_screenshots_enable">Turn on</string>
+    <string name="screenshots_need_all">Screenshots need access to all photos</string>
+    <string name="screenshots_permission_denied">Allow access to all photos in the app settings.</string>
+    <string name="theme_name_gradient_peach" tools:keep="@string/theme_name_gradient_peach">Peach</string>
+    <string name="theme_name_gradient_mint" tools:keep="@string/theme_name_gradient_mint">Mint</string>
+    <string name="theme_name_gradient_sky" tools:keep="@string/theme_name_gradient_sky">Sky</string>
+    <string name="theme_name_gradient_lavender" tools:keep="@string/theme_name_gradient_lavender">Lavender</string>
+    <string name="theme_name_gradient_lemon" tools:keep="@string/theme_name_gradient_lemon">Lemon</string>
+    <string name="theme_name_gradient_pearl" tools:keep="@string/theme_name_gradient_pearl">Pearl</string>
+    <string name="theme_name_gradient_sunset" tools:keep="@string/theme_name_gradient_sunset">Sunset</string>
+    <string name="theme_name_gradient_sea" tools:keep="@string/theme_name_gradient_sea">Sea</string>
+    <string name="theme_name_gradient_berry" tools:keep="@string/theme_name_gradient_berry">Berry</string>
+    <string name="theme_name_gradient_emerald" tools:keep="@string/theme_name_gradient_emerald">Emerald</string>
+    <string name="theme_name_gradient_night" tools:keep="@string/theme_name_gradient_night">Night</string>
+    <string name="theme_name_gradient_coal" tools:keep="@string/theme_name_gradient_coal">Coal</string>
+    <string name="theme_name_scene_mountains" tools:keep="@string/theme_name_scene_mountains">Mountains</string>
+    <string name="theme_name_scene_sea" tools:keep="@string/theme_name_scene_sea">Sea</string>
+    <string name="theme_name_scene_dunes" tools:keep="@string/theme_name_scene_dunes">Dunes</string>
+    <string name="theme_name_scene_meadow" tools:keep="@string/theme_name_scene_meadow">Meadow</string>
+    <string name="theme_name_scene_forest" tools:keep="@string/theme_name_scene_forest">Forest</string>
+    <string name="theme_name_scene_stars" tools:keep="@string/theme_name_scene_stars">Starry sky</string>
+    <string name="theme_name_scene_aurora" tools:keep="@string/theme_name_scene_aurora">Northern lights</string>
+    <string name="theme_name_scene_city" tools:keep="@string/theme_name_scene_city">City</string>
+    <string name="theme_name_scene_snow" tools:keep="@string/theme_name_scene_snow">Snow</string>
+    <string name="theme_name_soft_rose" tools:keep="@string/theme_name_soft_rose">Soft rose</string>
+    <string name="theme_name_soft_peach" tools:keep="@string/theme_name_soft_peach">Soft peach</string>
+    <string name="theme_name_soft_lemon" tools:keep="@string/theme_name_soft_lemon">Soft lemon</string>
+    <string name="theme_name_soft_mint" tools:keep="@string/theme_name_soft_mint">Soft mint</string>
+    <string name="theme_name_soft_sky" tools:keep="@string/theme_name_soft_sky">Soft sky</string>
+    <string name="theme_name_soft_lavender" tools:keep="@string/theme_name_soft_lavender">Soft lavender</string>
+    <string name="theme_name_deep_cherry" tools:keep="@string/theme_name_deep_cherry">Cherry</string>
+    <string name="theme_name_deep_coffee" tools:keep="@string/theme_name_deep_coffee">Coffee</string>
+    <string name="theme_name_deep_emerald" tools:keep="@string/theme_name_deep_emerald">Emerald</string>
+    <string name="theme_name_deep_teal" tools:keep="@string/theme_name_deep_teal">Teal</string>
+    <string name="theme_name_deep_navy" tools:keep="@string/theme_name_deep_navy">Navy</string>
+    <string name="theme_name_deep_plum" tools:keep="@string/theme_name_deep_plum">Plum</string>
 </resources>

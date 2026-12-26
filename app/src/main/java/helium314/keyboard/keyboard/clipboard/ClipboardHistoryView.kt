@@ -26,9 +26,11 @@ import helium314.keyboard.keyboard.internal.KeyVisualAttributes
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
 import helium314.keyboard.latin.ClipboardHistoryManager
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.Screenshots
 import helium314.keyboard.latin.common.ColorType
 import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.database.ClipboardDao
+import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.ResourceUtils
 import helium314.keyboard.latin.utils.ToolbarKey
@@ -170,7 +172,7 @@ class ClipboardHistoryView @JvmOverloads constructor(
             val keyboardWidth = ResourceUtils.getKeyboardWidth(context, settings.current)
             layoutParams.width = keyboardWidth
             // new ClipboardLayoutParams means ClipboardAdapter has wrong gaps, but that's ok (only relevant when resizing floating keyboard)
-            ClipboardLayoutParams(context).setListProperties(this)
+            ClipboardLayoutParams(context).setListProperties(this, setupScreenshotsOffer())
 
             // set side padding
             val keyboardAttr = context.obtainStyledAttributes(
@@ -187,6 +189,43 @@ class ClipboardHistoryView @JvmOverloads constructor(
 
         // absurd workaround so Android sets the correct color from stateList (depending on "activated")
         toolbarKeys.forEach { it.isEnabled = false; it.isEnabled = true }
+    }
+
+    /** Tells that screenshots can be shown here until it is turned on or refused. Returns the used height. */
+    private fun setupScreenshotsOffer(): Int {
+        val offer = findViewById<View>(R.id.clipboard_screenshots_offer)
+        val prefs = context.prefs()
+        val isShown = Screenshots.isPossible(context) && !Screenshots.isEnabled(context)
+            && !prefs.getBoolean(Settings.PREF_CLIPBOARD_SCREENSHOTS_OFFERED, Defaults.PREF_CLIPBOARD_SCREENSHOTS_OFFERED)
+        offer.isVisible = isShown
+        if (!isShown) return 0
+
+        fun hide() {
+            prefs.edit { putBoolean(Settings.PREF_CLIPBOARD_SCREENSHOTS_OFFERED, true) }
+            offer.isVisible = false
+            ClipboardLayoutParams(context).setListProperties(clipboardRecyclerView)
+        }
+        val colors = Settings.getValues().mColors
+        val text = findViewById<TextView>(R.id.clipboard_screenshots_offer_text)
+        val enable = findViewById<TextView>(R.id.clipboard_screenshots_offer_enable)
+        val close = findViewById<ImageView>(R.id.clipboard_screenshots_offer_close)
+        offer.background = GradientDrawable().apply {
+            cornerRadius = resources.getDimension(R.dimen.clipboard_offer_height) / 2
+            setColor(colors.get(ColorType.FUNCTIONAL_KEY_BACKGROUND))
+        }
+        listOf(text, enable).forEach {
+            KeyboardTypeface.applyToTextView(it)
+            it.setTextColor(colors.get(ColorType.FUNCTIONAL_KEY_TEXT))
+        }
+        enable.setTypeface(enable.typeface, Typeface.BOLD)
+        colors.setColor(close, ColorType.REMOVE_SUGGESTION_ICON)
+        enable.setOnClickListener {
+            if (!Screenshots.enable(context)) return@setOnClickListener // the offer stays until the permission is given
+            hide()
+            clipboardHistoryManager.checkScreenshots()
+        }
+        close.setOnClickListener { hide() }
+        return resources.getDimensionPixelSize(R.dimen.clipboard_offer_height) + (offer.layoutParams as MarginLayoutParams).bottomMargin
     }
 
     fun stopClipboardHistory() {

@@ -9,6 +9,7 @@ import android.content.res.TypedArray
 import android.graphics.Color
 import android.graphics.ColorFilter
 import android.graphics.PorterDuff
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
@@ -37,6 +38,7 @@ import androidx.core.graphics.drawable.toDrawable
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.prefs
+import kotlin.math.min
 
 interface Colors {
     // these theme parameters should no be in here, but are still used
@@ -456,12 +458,12 @@ class DefaultColors (
         if (hasKeyBorders) {
             backgroundStateList = pressedStateList(brightenOrDarken(background, true), background)
             keyStateList = if (themeStyle == STYLE_HOLO) pressedStateList(keyBackground, keyBackground)
-                else pressedStateList(brightenOrDarken(keyBackground, true), keyBackground)
-            functionalKeyStateList = pressedStateList(brightenOrDarken(functionalKey, true), functionalKey)
+                else pressedStateList(pressedKeyColor(keyBackground), keyBackground)
+            functionalKeyStateList = pressedStateList(pressedKeyColor(functionalKey), functionalKey)
             actionKeyStateList = if (themeStyle == STYLE_HOLO) functionalKeyStateList
                 else pressedStateList(brightenOrDarken(accent, true), accent)
             spaceBarStateList = if (themeStyle == STYLE_HOLO) pressedStateList(spaceBar, spaceBar)
-                else pressedStateList(brightenOrDarken(spaceBar, true), spaceBar)
+                else pressedStateList(pressedKeyColor(spaceBar), spaceBar)
         } else {
             // need to set color to background if key borders are disabled, or there will be ugly keys
             backgroundStateList = pressedStateList(brightenOrDarken(background, true), background)
@@ -469,7 +471,7 @@ class DefaultColors (
             functionalKeyStateList = keyStateList
             actionKeyStateList = if (themeStyle == STYLE_HOLO) functionalKeyStateList
                 else pressedStateList(brightenOrDarken(accent, true), accent)
-            spaceBarStateList = pressedStateList(brightenOrDarken(spaceBar, true), spaceBar)
+            spaceBarStateList = pressedStateList(pressedKeyColor(spaceBar), spaceBar)
         }
         keyTextFilter = colorFilter(keyText)
         actionKeyIconColorFilter = when {
@@ -543,7 +545,10 @@ class DefaultColors (
             ONE_HANDED_MODE_BUTTON -> setColor(view.background, if (keyboardBackground == null) MAIN_BACKGROUND else STRIP_BACKGROUND)
             MORE_SUGGESTIONS_BACKGROUND -> view.background.colorFilter = backgroundFilter
             MAIN_BACKGROUND -> {
-                if (keyboardBackground != null) {
+                val ownDrawable = keyboardBackground?.takeIf { it !is BitmapDrawable && it !is GradientDrawable }?.constantState?.newDrawable()
+                if (ownDrawable != null) {
+                    view.background = ownDrawable // a picture that fits the size of the view, see PictureTheme
+                } else if (keyboardBackground != null) {
                     if (!backgroundSetupDone) {
                         keyboardBackground = keyboardBackground!!.toBitmap(view.width, view.height).toDrawable(view.context.resources)
                         backgroundSetupDone = true
@@ -616,6 +621,11 @@ private fun colorFilter(color: Int, mode: BlendModeCompat = BlendModeCompat.MODU
     // using !! for the color filter because null is only returned for unsupported blend modes, which are not used
     return BlendModeColorFilterCompat.createBlendModeColorFilterCompat(color, mode)!!
 }
+
+/** Another shade of a translucent color can't be noticed, so it gets less translucent. */
+private fun pressedKeyColor(color: Int) =
+    if (Color.alpha(color) == 255) brightenOrDarken(color, true)
+    else ColorUtils.setAlphaComponent(color, min(255, Color.alpha(color) + 64))
 
 private fun pressedStateList(pressed: Int, normal: Int): ColorStateList {
     val states = arrayOf(intArrayOf(android.R.attr.state_pressed), intArrayOf(-android.R.attr.state_pressed))

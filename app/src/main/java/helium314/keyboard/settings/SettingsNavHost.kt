@@ -31,6 +31,7 @@ import helium314.keyboard.settings.screens.PersonalDictionaryScreen
 import helium314.keyboard.settings.screens.PreferencesScreen
 import helium314.keyboard.settings.screens.SecondaryLayoutScreen
 import helium314.keyboard.settings.screens.SubtypeScreen
+import helium314.keyboard.settings.screens.TAB_THEMES
 import helium314.keyboard.settings.screens.TextCorrectionScreen
 import helium314.keyboard.settings.screens.ToolbarScreen
 import helium314.keyboard.settings.screens.VoiceScreen
@@ -68,6 +69,7 @@ fun SettingsNavHost(
         composable(SettingsDestination.Settings) {
             MainSettingsScreen(
                 onClickLook = { navController.navigate(SettingsDestination.Look) },
+                onClickThemes = { navController.navigate(SettingsDestination.Themes) },
                 onClickAbout = { navController.navigate(SettingsDestination.About) },
                 onClickTextCorrection = { navController.navigate(SettingsDestination.TextCorrection) },
                 onClickPreferences = { navController.navigate(SettingsDestination.Preferences) },
@@ -84,6 +86,9 @@ fun SettingsNavHost(
         }
         composable(SettingsDestination.Look) {
             LookScreen(onClickBack = ::goBack)
+        }
+        composable(SettingsDestination.Themes) {
+            LookScreen(onClickBack = ::goBack, startTab = TAB_THEMES)
         }
         composable(SettingsDestination.About) {
             AboutScreen(onClickBack = ::goBack)
@@ -148,6 +153,7 @@ fun SettingsNavHost(
 object SettingsDestination {
     const val Settings = "settings"
     const val Look = "look"
+    const val Themes = "themes"
     const val About = "about"
     const val TextCorrection = "text_correction"
     const val Preferences = "preferences"
