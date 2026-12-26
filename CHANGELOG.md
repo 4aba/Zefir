@@ -13,6 +13,9 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions
 - Six buttons behind the arrow instead of nine. Redo, select word and the cursor arrows can be brought back in "Keyboard look" → "Buttons".
 - The main settings screen is shorter: rare sections are under "All settings".
 
+### Fixed
+- Gesture typing no longer loses the first letter when the phone lags at the start of a word.
+
 ## [1.0.0] - 2026-12-26
 
 The first version, based on HeliBoard 4.2.

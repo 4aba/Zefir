@@ -567,6 +567,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
     }
 
     public void updateBatchInputByTimer(final long syntheticMoveEventTime) {
+        if (!sInGesture) return; // on a slow phone the timer can fire before the gesture is detected
         mBatchInputArbiter.updateBatchInputByTimer(syntheticMoveEventTime, this);
     }
 

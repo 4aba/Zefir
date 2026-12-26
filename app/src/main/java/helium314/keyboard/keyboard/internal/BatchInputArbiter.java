@@ -103,6 +103,8 @@ public class BatchInputArbiter {
         }
         synchronized (sAggregatedPointers) {
             sAggregatedPointers.reset();
+            // the timer may have taken the first points already, and they are needed: the word starts there
+            mRecognitionPoints.restartBatch();
             sLastRecognitionPointSize = 0;
             sLastRecognitionTime = 0;
             listener.onStartBatchInput();

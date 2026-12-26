@@ -295,6 +295,11 @@ public final class GestureStrokeRecognitionPoints {
         return currentTime > lastRecognitionTime + mRecognitionParams.mRecognitionMinimumTime;
     }
 
+    /** The next batch will have all points from the beginning of the stroke. */
+    void restartBatch() {
+        mLastIncrementalBatchSize = 0;
+    }
+
     // TODO: Make this package private
     public void appendAllBatchPoints(final InputPointers out) {
         appendBatchPoints(out, getLength());

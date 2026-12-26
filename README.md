@@ -31,6 +31,8 @@ It looks and works like the keyboard you are used to, but it has no internet per
 - **Clipboard history, emoji, one-handed mode, number row.** Everything can be set up or turned off.
 - **Your own layouts and themes.** Change any key, color or background picture.
 
+![Keyboard look: size, buttons and colors on a model](assets/look.png)
+
 ## Install
 
 Download one of the files from [Releases](https://github.com/DezFix/Zefir/releases/latest):
