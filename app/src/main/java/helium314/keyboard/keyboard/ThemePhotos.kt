@@ -96,6 +96,15 @@ object ThemePhotos {
         cache.evictAll()
     }
 
+    private fun averageColor(photo: Bitmap): Int {
+        val steps = 12
+        val pixels = (0 until steps * steps).map {
+            photo.getPixel((it % steps * 2 + 1) * photo.width / (2 * steps), (it / steps * 2 + 1) * photo.height / (2 * steps))
+        }
+        fun average(shift: Int) = pixels.sumOf { it shr shift and 0xFF } / pixels.size
+        return android.graphics.Color.rgb(average(16), average(8), average(0))
+    }
+
     /** @param sample draws a photo that is this many times smaller, for small pictures */
     fun load(context: Context, theme: PhotoTheme, sample: Int = 1): PictureTheme? {
         val file = file(context, theme.id)
@@ -109,8 +118,7 @@ object ThemePhotos {
         } ?: return null
         cache.put(key, photo)
         // for the bar below the keyboard
-        val pixel = Bitmap.createScaledBitmap(photo, 1, 1, true).getPixel(0, 0)
-        val background = ColorUtils.blendARGB(pixel, android.graphics.Color.BLACK, theme.dim) or 0xFF000000.toInt()
+        val background = ColorUtils.blendARGB(averageColor(photo), android.graphics.Color.BLACK, theme.dim) or 0xFF000000.toInt()
         val shade = ColorUtils.setAlphaComponent(android.graphics.Color.BLACK, (theme.dim * 255).roundToInt())
         return PictureTheme(theme.name, true, 0xFF5C7FA8.toInt(), background, emptyList()) { canvas, w, h ->
             val scale = max(w / photo.width, h / photo.height)

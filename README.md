@@ -35,6 +35,8 @@ It looks and works like the keyboard you are used to, but it has no internet per
 
 ![Keyboard look: size, buttons and themes on a model](assets/look.png)
 
+![Themes: sea, city, sunset](assets/themes.png)
+
 ## Install
 
 Download one of the files from [Releases](https://github.com/DezFix/Zefir/releases/latest):

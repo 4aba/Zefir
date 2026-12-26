@@ -35,6 +35,8 @@
 
 ![Вид клавиатуры: размер, кнопки и темы на макете](assets/look.png)
 
+![Темы: море, город, закат](assets/themes.png)
+
 ## Установка
 
 Скачайте один из файлов в [Releases](https://github.com/DezFix/Zefir/releases/latest):
