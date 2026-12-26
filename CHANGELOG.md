@@ -4,6 +4,15 @@
 
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.1.0] - 2026-12-26
+
+### Added
+- **The look is set up on a model.** Height, number row, gap, letter size, buttons and colors change on a model of the keyboard at once. The keyboard itself changes after "Apply".
+
+### Changed
+- Six buttons behind the arrow instead of nine. Redo, select word and the cursor arrows can be brought back in "Keyboard look" → "Buttons".
+- The main settings screen is shorter: rare sections are under "All settings".
+
 ## [1.0.0] - 2026-12-26
 
 The first version, based on HeliBoard 4.2.

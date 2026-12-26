@@ -57,6 +57,7 @@ Releases are built by GitHub Actions straight from this repository. Checksums ar
 | Change the language | Globe key, or hold the space bar |
 | Move the cursor | Slide over the space bar |
 | Delete several words | Slide left from the delete key |
+| Change the height, number row, buttons and colors | Settings → **Keyboard look**. A model shows the changes first |
 | Open the settings | Arrow on the strip, then the gear |
 
 ## Limitations

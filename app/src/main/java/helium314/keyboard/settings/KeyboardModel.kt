@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -103,7 +104,7 @@ fun KeyboardModel(look: Look, variant: LookVariant, toolbarOpen: Boolean, modifi
 
     @Composable
     fun RowScope.ModelKey(
-        weight: Float, background: ColorType, shape: Shape, alwaysVisible: Boolean = false, content: @Composable () -> Unit = {}
+        weight: Float, background: ColorType, shape: Shape, alwaysVisible: Boolean = false, content: @Composable BoxScope.() -> Unit = {}
     ) = Box(
         Modifier.weight(weight).fillMaxHeight().padding(horizontal = gapX / 2, vertical = gapY / 2).clip(shape)
             .background(if (look.borders || alwaysVisible) colors.color(background) else Color.Transparent),
