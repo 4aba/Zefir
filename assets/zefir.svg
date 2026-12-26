@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Zefir icon. SPDX-License-Identifier: GPL-3.0-only -->
+  <rect width="256" height="256" rx="56" fill="#E4577F"/>
+  <path d="M122 51H134a21 21 0 0 1 21 21V72a21 21 0 0 1 -21 21H122a21 21 0 0 1 -21 -21V72a21 21 0 0 1 21 -21zM98 101H158a23 23 0 0 1 23 23V124a23 23 0 0 1 -23 23H98a23 23 0 0 1 -23 -23V124a23 23 0 0 1 23 -23zM74 155H182a25 25 0 0 1 25 25V180a25 25 0 0 1 -25 25H74a25 25 0 0 1 -25 -25V180a25 25 0 0 1 25 -25z" fill="#FFFFFF"/>
+</svg>

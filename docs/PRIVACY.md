@@ -2,7 +2,7 @@
 
 **English** · [Русский](PRIVACY.ru.md)
 
-A keyboard sees everything you type: messages, passwords, card numbers. OpenKlava is built so that you do not have to trust promises.
+A keyboard sees everything you type: messages, passwords, card numbers. Zefir is built so that you do not have to trust promises.
 
 ## Nothing leaves the phone
 
@@ -19,7 +19,7 @@ Links in the settings, such as the page with voice models, open in your browser.
 | Start after a reboot | Restores the languages of the keyboard after an update or a restart |
 | User dictionary | Reads and adds words in Android's own dictionary |
 
-HeliBoard can also read contacts to suggest names. In OpenKlava this is removed.
+HeliBoard can also read contacts to suggest names. In Zefir this is removed.
 
 ## What is stored on the phone
 
@@ -35,7 +35,7 @@ HeliBoard can also read contacts to suggest names. In OpenKlava this is removed.
 ## How to check
 
 1. Open the settings of the app in Android and look at all its permissions: there is no network access.
-2. Or look into the APK: `aapt2 dump permissions OpenKlava-<version>-universal.apk`.
+2. Or look into the APK: `aapt2 dump permissions Zefir-<version>-universal.apk`.
 3. The build stops if an unexpected permission appears: see [`scripts/check-apk.sh`](../scripts/check-apk.sh).
 
 ## What the keyboard cannot protect from

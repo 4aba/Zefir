@@ -1,29 +1,29 @@
 <div align="center">
 
-<img src="assets/openklava.svg" width="120" alt="Логотип OpenKlava">
+<img src="assets/zefir.svg" width="120" alt="Логотип Zefir">
 
-# OpenKlava
+# Zefir
 
 **Клавиатура для Android, у которой всё остаётся на телефоне**
 
-[![Релиз](https://img.shields.io/github/v/release/DezFix/OpenKlava?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7&color=blue)](https://github.com/DezFix/OpenKlava/releases/latest)
+[![Релиз](https://img.shields.io/github/v/release/DezFix/Zefir?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7&color=blue)](https://github.com/DezFix/Zefir/releases/latest)
 [![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-blue)](LICENSE)
 ![Платформа](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-Android%205.0%2B-blue)
 
 [English](README.md) · **Русский**
 
-[Скачать](https://github.com/DezFix/OpenKlava/releases/latest) · [Приватность](docs/PRIVACY.ru.md) · [Что нового](CHANGELOG.ru.md) · [Сообщить об ошибке](https://github.com/DezFix/OpenKlava/issues)
+[Скачать](https://github.com/DezFix/Zefir/releases/latest) · [Приватность](docs/PRIVACY.ru.md) · [Что нового](CHANGELOG.ru.md) · [Сообщить об ошибке](https://github.com/DezFix/Zefir/issues)
 
 </div>
 
 Выглядит и работает как привычная клавиатура, но у неё нет разрешения на интернет, поэтому отправить набранное она не может. Нажмите микрофон и говорите: телефон сам превратит речь в текст на языке текущей раскладки. Русская раскладка даёт русский текст, английская — английский.
 
-![OpenKlava: слово набрано росчерком, идёт голосовой ввод, тёмная тема](assets/screenshot.png)
+![Zefir: слово набрано росчерком, идёт голосовой ввод, тёмная тема](assets/screenshot.png)
 
 ## Возможности
 
 - **Голосовой ввод без интернета.** Речь распознаёт [TinyASR](https://github.com/dkaraush/tinyasr), открытая нейросеть от Telegram. Русский, украинский и английский встроены, другие языки добавляются из файла.
-- **Набор росчерком.** Ведите пальцем по буквам, не отрывая его. Распознавание открытое и написано для OpenKlava, закрытая библиотека не нужна.
+- **Набор росчерком.** Ведите пальцем по буквам, не отрывая его. Распознавание открытое и написано для Zefir, закрытая библиотека не нужна.
 - **Нет разрешения на интернет.** Выйти в сеть приложению не даёт сам Android. Каждая сборка проверяется на это автоматически.
 - **Привычный вид.** Скруглённые клавиши, цвета обоев на Android 12 и новее, светлая и тёмная темы, микрофон на полосе подсказок.
 - **Подсказки и автоисправление.** Работают на телефоне. Backspace сразу после исправления возвращает ваше слово.
@@ -32,20 +32,20 @@
 
 ## Установка
 
-Скачайте один из файлов в [Releases](https://github.com/DezFix/OpenKlava/releases/latest):
+Скачайте один из файлов в [Releases](https://github.com/DezFix/Zefir/releases/latest):
 
 | Файл | Кому подойдёт |
 |---|---|
-| `OpenKlava-<версия>-universal.apk` | Всем: подходит к любому телефону, около 66 МБ |
-| `OpenKlava-<версия>-arm64-v8a.apk` | Телефонам с 64-битным ARM, то есть большинству современных. Меньше на 2 МБ |
-| `OpenKlava-<версия>-armeabi-v7a.apk` | Старым телефонам с 32-битным процессором |
-| `OpenKlava-<версия>-x86_64.apk` | Эмуляторам и хромбукам |
+| `Zefir-<версия>-universal.apk` | Всем: подходит к любому телефону, около 66 МБ |
+| `Zefir-<версия>-arm64-v8a.apk` | Телефонам с 64-битным ARM, то есть большинству современных. Меньше на 2 МБ |
+| `Zefir-<версия>-armeabi-v7a.apk` | Старым телефонам с 32-битным процессором |
+| `Zefir-<версия>-x86_64.apk` | Эмуляторам и хромбукам |
 
 Релизы собирает GitHub Actions прямо из этого репозитория. Контрольные суммы лежат рядом с файлами, в `SHA256SUMS.txt`. Приложения нет в Google Play, поэтому Android попросит разрешить установку из браузера или файлового менеджера.
 
 ## Быстрый старт
 
-1. Откройте OpenKlava и пройдите шаги: включите клавиатуру, затем выберите её.
+1. Откройте Zefir и пройдите шаги: включите клавиатуру, затем выберите её.
 2. Добавьте свои языки в разделе **Языки и раскладки**.
 3. Нажмите микрофон на полосе над клавишами, разрешите доступ к нему и говорите.
 
@@ -62,7 +62,7 @@
 - **Голосовой ввод ошибается.** По [замерам авторов TinyASR](https://github.com/dkaraush/tinyasr#readme), неверны примерно 5–8 слов из 100 на русском, 7–9 на украинском и 8–14 на английском. С шумом и тихой речью хуже.
 - **Один язык за раз.** Английские слова внутри русской речи часто пишутся русскими буквами.
 - **Набор росчерком новый.** Он проверен на искусственных росчерках и на эмуляторе, но пока не многими людьми на настоящих телефонах. Когда язык открыт впервые, нужно немного времени, чтобы прочитать словарь.
-- **Нет синхронизации и самообновления.** Без интернета клавиатура не может узнать о новой версии: следите за [Releases](https://github.com/DezFix/OpenKlava/releases).
+- **Нет синхронизации и самообновления.** Без интернета клавиатура не может узнать о новой версии: следите за [Releases](https://github.com/DezFix/Zefir/releases).
 - **Нет поиска GIF и переводчика.** Им нужен интернет.
 
 ## Документация
@@ -79,8 +79,8 @@
 Нужны JDK 17, Android SDK с NDK 28 и [Rust](https://rustup.rs).
 
 ```bash
-git clone https://github.com/DezFix/OpenKlava.git
-cd OpenKlava
+git clone https://github.com/DezFix/Zefir.git
+cd Zefir
 scripts/prepare-voice.sh
 ./gradlew assembleDebug
 ```
@@ -89,8 +89,8 @@ scripts/prepare-voice.sh
 
 ## Поддержать
 
-OpenKlava бесплатна и без рекламы. Если она вам полезна, проект можно поддержать на [Ko-fi](https://ko-fi.com/dezfix).
+Zefir бесплатна и без рекламы. Если она вам полезна, проект можно поддержать на [Ko-fi](https://ko-fi.com/dezfix).
 
 ## Лицензия
 
-[GPL-3.0](LICENSE). OpenKlava основана на [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.2, который вырос из OpenBoard и клавиатуры AOSP ([Apache-2.0](LICENSE-Apache-2.0)). Голос: [TinyASR](https://github.com/dkaraush/tinyasr) (GPL-3.0 или новее) и [Silero VAD](https://github.com/snakers4/silero-vad) (MIT). Словари: [AOSP dictionaries](https://codeberg.org/Helium314/aosp-dictionaries). Часть значков под [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). OpenKlava не связана с Google, Telegram и HeliBoard.
+[GPL-3.0](LICENSE). Zefir основана на [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.2, который вырос из OpenBoard и клавиатуры AOSP ([Apache-2.0](LICENSE-Apache-2.0)). Голос: [TinyASR](https://github.com/dkaraush/tinyasr) (GPL-3.0 или новее) и [Silero VAD](https://github.com/snakers4/silero-vad) (MIT). Словари: [AOSP dictionaries](https://codeberg.org/Helium314/aosp-dictionaries). Часть значков под [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). Zefir не связана с Google, Telegram и HeliBoard.

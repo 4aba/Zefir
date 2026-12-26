@@ -14,11 +14,14 @@ for apk in "$1"/*.apk; do
     for asset in en-ru-uk.tzf silero_vad.onnx; do
         grep "assets/voice/$asset" <<<"$list" | grep -q Stored || { echo "$asset is missing or compressed"; exit 1; }
     done
+    for language in en-US ru uk; do
+        grep -q "assets/dicts/main_$language.dict" <<<"$list" || { echo "No dictionary for $language"; exit 1; }
+    done
     for library in $(grep -o 'lib/[^/]*/' <<<"$list" | sort -u); do
         echo "$library"
-        grep -q "${library}libopenklava_voice.so" <<<"$list" || { echo "No voice library in $library"; exit 1; }
+        grep -q "${library}libzefir_voice.so" <<<"$list" || { echo "No voice library in $library"; exit 1; }
         grep -q "${library}libjni_latinime.so" <<<"$list" || { echo "No dictionary library in $library"; exit 1; }
     done
     "$tools/zipalign" -c -P 16 4 "$apk"
-    if [ -n "${OPENKLAVA_KEYSTORE:-}" ]; then "$tools/apksigner" verify --print-certs "$apk" | grep SHA-256; fi
+    if [ -n "${ZEFIR_KEYSTORE:-}" ]; then "$tools/apksigner" verify --print-certs "$apk" | grep SHA-256; fi
 done

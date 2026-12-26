@@ -3,7 +3,7 @@
 # Starts the release APK on an emulator (1080 x 2400), types, glides and presses the microphone key.
 # The release build is shrunk, so it can break where the test build works. Usage: scripts/try-release.sh <apk>
 set -uo pipefail
-app=io.github.dezfix.openklava
+app=io.github.dezfix.zefir
 ime=$app/helium314.keyboard.latin.LatinIME
 out=release-try
 mkdir -p "$out"

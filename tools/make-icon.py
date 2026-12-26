@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Draws the logo and all launcher icons: a padlock that is a keyboard. Needs Pillow. Run from the repository root."""
+"""Draws the logo and all launcher icons: three keys stacked like a zefir, the marshmallow. Needs Pillow. Run from the repository root."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-BLUE = "#1E7AC8"
+PINK = "#E4577F"
 RES = Path("app/src/main/res")
 
-# in a 256 x 256 square
-BODY = (50, 106, 206, 212, 22)
-KEYS = [(x, y, x + 22, y + 20, 6) for y in (124, 152) for x in (68, 101, 133, 166)] + [(88, 180, 168, 198, 6)]
-SHACKLE = "M90 112V84a38 38 0 0 1 76 0V112"
-SHACKLE_WIDTH = 20
+# in a 256 x 256 square: x0, y0, x1, y1, radius
+ROWS = [(101, 51, 155, 93, 21), (75, 101, 181, 147, 23), (49, 155, 207, 205, 25)]
 
 
 def rounded(x0, y0, x1, y1, r):
@@ -19,7 +16,7 @@ def rounded(x0, y0, x1, y1, r):
             f"H{x0 + r}a{r} {r} 0 0 1 -{r} -{r}V{y0 + r}a{r} {r} 0 0 1 {r} -{r}z")
 
 
-SHAPE = "".join(rounded(*box) for box in [BODY, *KEYS])
+SHAPE = "".join(rounded(*box) for box in ROWS)
 
 
 def picture(size, circle):
@@ -31,7 +28,7 @@ def picture(size, circle):
         ImageDraw.Draw(mask).ellipse((0, 0, n - 1, n - 1), fill=255)
     else:
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, n - 1, n - 1), 56 * k, fill=255)
-    image = Image.new("RGB", (n, n), BLUE)
+    image = Image.new("RGB", (n, n), PINK)
     draw = ImageDraw.Draw(image)
     # a circle has less space
     s = k * (0.84 if circle else 1)
@@ -40,23 +37,17 @@ def picture(size, circle):
     def box(x0, y0, x1, y1):
         return [shift + v * s for v in (x0, y0, x1, y1)]
 
-    half = SHACKLE_WIDTH / 2
-    draw.arc(box(90 - half, 84 - 38 - half, 166 + half, 84 + 38 + half), 180, 360, "white", round(SHACKLE_WIDTH * s))
-    for x in (90, 166):
-        draw.rectangle(box(x - half, 83, x + half, 112), "white")
-    draw.rounded_rectangle(box(*BODY[:4]), BODY[4] * s, "white")
-    for key in KEYS:
-        draw.rounded_rectangle(box(*key[:4]), key[4] * s, BLUE)
+    for row in ROWS:
+        draw.rounded_rectangle(box(*row[:4]), row[4] * s, "white")
     image.putalpha(mask)
     return image.resize((size, size), Image.LANCZOS)
 
 
 Path("assets").mkdir(exist_ok=True)
-Path("assets/openklava.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <!-- OpenKlava icon. SPDX-License-Identifier: GPL-3.0-only -->
-  <rect width="256" height="256" rx="56" fill="{BLUE}"/>
-  <path d="{SHACKLE}" fill="none" stroke="#FFFFFF" stroke-width="{SHACKLE_WIDTH}"/>
-  <path d="{SHAPE}" fill="#FFFFFF" fill-rule="evenodd"/>
+Path("assets/zefir.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Zefir icon. SPDX-License-Identifier: GPL-3.0-only -->
+  <rect width="256" height="256" rx="56" fill="{PINK}"/>
+  <path d="{SHAPE}" fill="#FFFFFF"/>
 </svg>
 ''', newline="\n")
 
@@ -69,17 +60,11 @@ Path("assets/openklava.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/s
     android:viewportHeight="256">
     <group
         android:pivotX="128"
-        android:pivotY="125"
+        android:pivotY="128"
         android:scaleX="0.58"
-        android:scaleY="0.58"
-        android:translateY="3">
-        <path
-            android:pathData="{SHACKLE}"
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="{SHACKLE_WIDTH}" />
+        android:scaleY="0.58">
         <path
             android:fillColor="#FFFFFF"
-            android:fillType="evenOdd"
             android:pathData="{SHAPE}" />
     </group>
 </vector>
@@ -87,11 +72,11 @@ Path("assets/openklava.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/s
 
 (RES / "drawable/ic_launcher_background.xml").write_text(f'''<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="{BLUE}" />
+    <solid android:color="{PINK}" />
 </shape>
 ''', newline="\n")
 
 for folder, size in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
     picture(size, False).save(RES / f"mipmap-{folder}/ic_launcher.png", optimize=True)
     picture(size, True).save(RES / f"mipmap-{folder}/ic_launcher_round.png", optimize=True)
-picture(512, False).save("assets/openklava.png", optimize=True)
+picture(512, False).save("assets/zefir.png", optimize=True)

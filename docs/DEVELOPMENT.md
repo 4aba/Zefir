@@ -39,4 +39,4 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-The key that signs releases is in the repository secrets `OPENKLAVA_KEYSTORE` and `OPENKLAVA_KEYSTORE_PASSWORD`. If it is lost, installed copies can no longer be updated, so its owner keeps a backup.
+The key that signs releases is in the repository secrets `ZEFIR_KEYSTORE` and `ZEFIR_KEYSTORE_PASSWORD`. If it is lost, installed copies can no longer be updated, so its owner keeps a backup.

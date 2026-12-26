@@ -95,14 +95,14 @@ jobs:
       - name: Unpack the signing key
         if: env.SIGN == 'true'
         run: |
-          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/openklava.jks"
-          echo "OPENKLAVA_KEYSTORE=$RUNNER_TEMP/openklava.jks" >> "$GITHUB_ENV"
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/zefir.jks"
+          echo "ZEFIR_KEYSTORE=$RUNNER_TEMP/zefir.jks" >> "$GITHUB_ENV"
         env:
-          KEYSTORE: ${{ secrets.OPENKLAVA_KEYSTORE }}
+          KEYSTORE: ${{ secrets.ZEFIR_KEYSTORE }}
       - run: bash ./gradlew assembleRelease --stacktrace
         env:
-          OPENKLAVA_KEYSTORE_PASSWORD: ${{ secrets.OPENKLAVA_KEYSTORE_PASSWORD }}
-          OPENKLAVA_KEY_ALIAS: openklava
+          ZEFIR_KEYSTORE_PASSWORD: ${{ secrets.ZEFIR_KEYSTORE_PASSWORD }}
+          ZEFIR_KEY_ALIAS: zefir
       - run: bash scripts/check-apk.sh app/build/outputs/apk/release
       - name: Checksums
         run: |
@@ -139,7 +139,7 @@ jobs:
           cores: 4
           ram-size: 4096M
           disable-animations: true
-          script: bash scripts/try-release.sh apk/OpenKlava-*-universal.apk
+          script: bash scripts/try-release.sh apk/Zefir-*-universal.apk
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -159,10 +159,10 @@ jobs:
       - name: Publish
         run: |
           version="${GITHUB_REF_NAME#v}"
-          ls apk | grep -q "OpenKlava-$version-universal.apk" || { echo "The tag is not the version of the app"; exit 1; }
+          ls apk | grep -q "Zefir-$version-universal.apk" || { echo "The tag is not the version of the app"; exit 1; }
           # the part of the changelog about this version
           awk -v v="## [$version]" 'index($0, v) == 1 {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
           test -s notes.md
-          gh release create "$GITHUB_REF_NAME" --title "OpenKlava $version" --notes-file notes.md apk/*.apk apk/SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --title "Zefir $version" --notes-file notes.md apk/*.apk apk/SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}

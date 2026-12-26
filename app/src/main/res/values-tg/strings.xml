@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="spell_checker_service_name">Ғалатёби Имлоӣ OpenKlava</string>
-    <string name="ime_settings">Танзимоти OpenKlava</string>
-    <string name="android_spell_checker_settings">Танзимоти Ғалатёби Имлоӣ OpenKlava</string>
+    <string name="spell_checker_service_name">Ғалатёби Имлоӣ Zefir</string>
+    <string name="ime_settings">Танзимоти Zefir</string>
+    <string name="android_spell_checker_settings">Танзимоти Ғалатёби Имлоӣ Zefir</string>
     <string name="settings_screen_theme">Тарҳзамина</string>
 </resources>

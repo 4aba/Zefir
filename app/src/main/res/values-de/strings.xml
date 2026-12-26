@@ -92,12 +92,12 @@
     <string name="settings_category_clipboard_history">Zwischenablage-Verlauf</string>
     <string name="settings_category_correction">Korrekturen</string>
     <string name="settings_category_suggestions">Vorschläge</string>
-    <string name="android_spell_checker_settings">OpenKlava-Rechtschreibprüfungs-Einstellungen</string>
-    <string name="ime_settings">OpenKlava-Einstellungen</string>
+    <string name="android_spell_checker_settings">Zefir-Rechtschreibprüfungs-Einstellungen</string>
+    <string name="ime_settings">Zefir-Einstellungen</string>
     <string name="settings_category_experimental">Experimentell</string>
     <string name="settings_no_limit">Keine Begrenzung</string>
     <string name="abbreviation_unit_minutes">%s min</string>
-    <string name="spell_checker_service_name">OpenKlava-Rechtschreibprüfung</string>
+    <string name="spell_checker_service_name">Zefir-Rechtschreibprüfung</string>
     <string name="show_emoji_key">Emoji-Taste</string>
     <string name="settings_category_input">Eingabe</string>
     <string name="settings_category_additional_keys">Zusätzliche Tasten</string>

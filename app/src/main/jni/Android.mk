@@ -106,8 +106,8 @@ LOCAL_EXPORT_C_INCLUDES := $(TINYASR_DIR)/include
 include $(PREBUILT_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := openklava_voice
-LOCAL_SRC_FILES := voice/openklava_voice.c
+LOCAL_MODULE := zefir_voice
+LOCAL_SRC_FILES := voice/zefir_voice.c
 LOCAL_CFLAGS += -std=c11 -Wall -Wextra -Werror
 LOCAL_STATIC_LIBRARIES := tinyasr
 LOCAL_LDLIBS := -lm -ldl -llog

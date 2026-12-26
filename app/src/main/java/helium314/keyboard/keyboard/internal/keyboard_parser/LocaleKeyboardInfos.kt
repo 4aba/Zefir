@@ -75,6 +75,7 @@ class LocaleKeyboardInfos(dataStream: InputStream?, locale: Locale) {
                 if (line.isEmpty()) return@forEachLine
                 when (line) {
                     "[popup_keys]" -> { mode = READER_MODE_POPUP_KEYS; return@forEachLine }
+                    "[priority_popup_keys]" -> { mode = READER_MODE_PRIORITY_POPUP_KEYS; return@forEachLine }
                     "[extra_keys]" -> { mode = READER_MODE_EXTRA_KEYS; return@forEachLine }
                     "[labels]" -> { mode = READER_MODE_LABELS; return@forEachLine }
                     "[number_row]" -> { mode = READER_MODE_NUMBER_ROW; return@forEachLine }
@@ -82,6 +83,7 @@ class LocaleKeyboardInfos(dataStream: InputStream?, locale: Locale) {
                 }
                 when (mode) {
                     READER_MODE_POPUP_KEYS -> addPopupKeys(line, priority)
+                    READER_MODE_PRIORITY_POPUP_KEYS -> addPopupKeys(line, true)
                     READER_MODE_EXTRA_KEYS -> if (!onlyPopupKeys) addExtraKey(line.split(colonSpaceRegex, 2))
                     READER_MODE_LABELS -> if (!onlyPopupKeys) addLabel(line.split(colonSpaceRegex, 2))
                     READER_MODE_NUMBER_ROW -> localizedNumberKeys = line.splitOnWhitespace()
@@ -243,6 +245,7 @@ class LocaleKeyboardInfos(dataStream: InputStream?, locale: Locale) {
         private const val READER_MODE_LABELS = 3
         private const val READER_MODE_NUMBER_ROW = 4
         private const val READER_MODE_TLD = 5
+        private const val READER_MODE_PRIORITY_POPUP_KEYS = 6
 
         // probably could be improved and extended, currently this is what's done in key_styles_currency.xml
         private fun getCurrencyKey(locale: Locale): Pair<String, List<String>> {

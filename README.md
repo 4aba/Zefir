@@ -1,29 +1,29 @@
 <div align="center">
 
-<img src="assets/openklava.svg" width="120" alt="OpenKlava logo">
+<img src="assets/zefir.svg" width="120" alt="Zefir logo">
 
-# OpenKlava
+# Zefir
 
 **Android keyboard that keeps everything on the phone**
 
-[![Release](https://img.shields.io/github/v/release/DezFix/OpenKlava?label=release&color=blue)](https://github.com/DezFix/OpenKlava/releases/latest)
+[![Release](https://img.shields.io/github/v/release/DezFix/Zefir?label=release&color=blue)](https://github.com/DezFix/Zefir/releases/latest)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Android%205.0%2B-blue)
 
 **English** · [Русский](README.ru.md)
 
-[Download](https://github.com/DezFix/OpenKlava/releases/latest) · [Privacy](docs/PRIVACY.md) · [What's new](CHANGELOG.md) · [Report a bug](https://github.com/DezFix/OpenKlava/issues)
+[Download](https://github.com/DezFix/Zefir/releases/latest) · [Privacy](docs/PRIVACY.md) · [What's new](CHANGELOG.md) · [Report a bug](https://github.com/DezFix/Zefir/issues)
 
 </div>
 
 It looks and works like the keyboard you are used to, but it has no internet permission, so it cannot send what you type. Press the microphone and speak: the phone turns speech into text by itself, in the language of the current layout. Russian layout gives Russian text, English layout gives English.
 
-![OpenKlava with a word typed by gliding, during voice typing and in the dark theme](assets/screenshot.png)
+![Zefir with a word typed by gliding, during voice typing and in the dark theme](assets/screenshot.png)
 
 ## Features
 
 - **Voice typing without the internet.** Speech is recognized by [TinyASR](https://github.com/dkaraush/tinyasr), an open neural network from Telegram. English, Russian and Ukrainian are built in, other languages are added from a file.
-- **Glide typing.** Slide over the letters without lifting the finger. The decoder is open and written for OpenKlava, no closed library is needed.
+- **Glide typing.** Slide over the letters without lifting the finger. The decoder is open and written for Zefir, no closed library is needed.
 - **No internet permission.** Android itself does not let the app go online. The build is checked for this automatically.
 - **Familiar look.** Rounded keys, colors of your wallpaper on Android 12 and newer, light and dark themes, the microphone on the suggestion strip.
 - **Suggestions and autocorrection.** They work on the phone. Backspace right after a correction brings your word back.
@@ -32,20 +32,20 @@ It looks and works like the keyboard you are used to, but it has no internet per
 
 ## Install
 
-Download one of the files from [Releases](https://github.com/DezFix/OpenKlava/releases/latest):
+Download one of the files from [Releases](https://github.com/DezFix/Zefir/releases/latest):
 
 | File | Who it is for |
 |---|---|
-| `OpenKlava-<version>-universal.apk` | Everyone: fits any phone, about 66 MB |
-| `OpenKlava-<version>-arm64-v8a.apk` | Phones with a 64-bit ARM processor, that is most of the modern ones. 2 MB less |
-| `OpenKlava-<version>-armeabi-v7a.apk` | Old phones with a 32-bit processor |
-| `OpenKlava-<version>-x86_64.apk` | Emulators and Chromebooks |
+| `Zefir-<version>-universal.apk` | Everyone: fits any phone, about 66 MB |
+| `Zefir-<version>-arm64-v8a.apk` | Phones with a 64-bit ARM processor, that is most of the modern ones. 2 MB less |
+| `Zefir-<version>-armeabi-v7a.apk` | Old phones with a 32-bit processor |
+| `Zefir-<version>-x86_64.apk` | Emulators and Chromebooks |
 
 Releases are built by GitHub Actions straight from this repository. Checksums are next to the files, in `SHA256SUMS.txt`. The app is not in Google Play, so Android will ask to allow installing from the browser or the file manager.
 
 ## Quick start
 
-1. Open OpenKlava and follow the steps: turn the keyboard on, then choose it.
+1. Open Zefir and follow the steps: turn the keyboard on, then choose it.
 2. Add your languages in **Languages & Layouts**.
 3. Press the microphone on the strip above the keys, allow access to it and speak.
 
@@ -62,7 +62,7 @@ Releases are built by GitHub Actions straight from this repository. Checksums ar
 - **Voice typing makes mistakes.** By the [measurements of the TinyASR authors](https://github.com/dkaraush/tinyasr#readme), about 5–8 words out of 100 are wrong in Russian, 7–9 in Ukrainian and 8–14 in English. Noise and quiet speech make it worse.
 - **One language at a time.** English words inside Russian speech are often written in Russian letters.
 - **Glide typing is new.** It has been tested with synthetic traces and on an emulator, but not yet by many people on real phones. After a language is opened for the first time, it needs a moment to read the dictionary.
-- **No sync and no updates by itself.** Without the internet the keyboard cannot check for a new version: follow [Releases](https://github.com/DezFix/OpenKlava/releases).
+- **No sync and no updates by itself.** Without the internet the keyboard cannot check for a new version: follow [Releases](https://github.com/DezFix/Zefir/releases).
 - **No GIF search, no translator.** They need the internet.
 
 ## Documentation
@@ -79,8 +79,8 @@ Releases are built by GitHub Actions straight from this repository. Checksums ar
 You need JDK 17, the Android SDK with NDK 28 and [Rust](https://rustup.rs).
 
 ```bash
-git clone https://github.com/DezFix/OpenKlava.git
-cd OpenKlava
+git clone https://github.com/DezFix/Zefir.git
+cd Zefir
 scripts/prepare-voice.sh
 ./gradlew assembleDebug
 ```
@@ -89,8 +89,8 @@ The result is in `app/build/outputs/apk/debug`.
 
 ## Support
 
-OpenKlava is free and has no ads. If you find it useful, you can support it on [Ko-fi](https://ko-fi.com/dezfix).
+Zefir is free and has no ads. If you find it useful, you can support it on [Ko-fi](https://ko-fi.com/dezfix).
 
 ## License
 
-[GPL-3.0](LICENSE). OpenKlava is based on [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.2, which grew out of OpenBoard and the AOSP keyboard ([Apache-2.0](LICENSE-Apache-2.0)). Voice: [TinyASR](https://github.com/dkaraush/tinyasr) (GPL-3.0 or later) and [Silero VAD](https://github.com/snakers4/silero-vad) (MIT). Dictionaries: [AOSP dictionaries](https://codeberg.org/Helium314/aosp-dictionaries). Some icons are under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). OpenKlava is not connected with Google, Telegram or HeliBoard.
+[GPL-3.0](LICENSE). Zefir is based on [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.2, which grew out of OpenBoard and the AOSP keyboard ([Apache-2.0](LICENSE-Apache-2.0)). Voice: [TinyASR](https://github.com/dkaraush/tinyasr) (GPL-3.0 or later) and [Silero VAD](https://github.com/snakers4/silero-vad) (MIT). Dictionaries: [AOSP dictionaries](https://codeberg.org/Helium314/aosp-dictionaries). Some icons are under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). Zefir is not connected with Google, Telegram or HeliBoard.

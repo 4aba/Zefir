@@ -2,7 +2,7 @@
 
 **English** · [Русский](ARCHITECTURE.ru.md)
 
-OpenKlava is [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.2 with voice typing, open glide typing and stricter privacy. The package of the code is still `helium314.keyboard`, so that fixes from HeliBoard are easy to carry over.
+Zefir is [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.2 with voice typing, open glide typing and stricter privacy. The package of the code is still `helium314.keyboard`, so that fixes from HeliBoard are easy to carry over.
 
 ## Voice typing
 
@@ -17,7 +17,7 @@ Dictation stops after 10 seconds of silence, or as soon as you type. The model l
 
 ## Glide typing
 
-The code is in `latin/glide`. HeliBoard needs a closed library from Google for this, OpenKlava has its own decoder.
+The code is in `latin/glide`. HeliBoard needs a closed library from Google for this, Zefir has its own decoder.
 
 1. `GlideLexicon` reads words from the dictionary of the language and keeps the path of each over the keys. For huge dictionaries only the 300,000 most common words are kept.
 2. `GlideDecoder` compares the trace of the finger with the paths of words that start and end near it.

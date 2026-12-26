@@ -7,17 +7,11 @@
     android:viewportHeight="256">
     <group
         android:pivotX="128"
-        android:pivotY="125"
+        android:pivotY="128"
         android:scaleX="0.58"
-        android:scaleY="0.58"
-        android:translateY="3">
-        <path
-            android:pathData="M90 112V84a38 38 0 0 1 76 0V112"
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="20" />
+        android:scaleY="0.58">
         <path
             android:fillColor="#FFFFFF"
-            android:fillType="evenOdd"
-            android:pathData="M72 106H184a22 22 0 0 1 22 22V190a22 22 0 0 1 -22 22H72a22 22 0 0 1 -22 -22V128a22 22 0 0 1 22 -22zM74 124H84a6 6 0 0 1 6 6V138a6 6 0 0 1 -6 6H74a6 6 0 0 1 -6 -6V130a6 6 0 0 1 6 -6zM107 124H117a6 6 0 0 1 6 6V138a6 6 0 0 1 -6 6H107a6 6 0 0 1 -6 -6V130a6 6 0 0 1 6 -6zM139 124H149a6 6 0 0 1 6 6V138a6 6 0 0 1 -6 6H139a6 6 0 0 1 -6 -6V130a6 6 0 0 1 6 -6zM172 124H182a6 6 0 0 1 6 6V138a6 6 0 0 1 -6 6H172a6 6 0 0 1 -6 -6V130a6 6 0 0 1 6 -6zM74 152H84a6 6 0 0 1 6 6V166a6 6 0 0 1 -6 6H74a6 6 0 0 1 -6 -6V158a6 6 0 0 1 6 -6zM107 152H117a6 6 0 0 1 6 6V166a6 6 0 0 1 -6 6H107a6 6 0 0 1 -6 -6V158a6 6 0 0 1 6 -6zM139 152H149a6 6 0 0 1 6 6V166a6 6 0 0 1 -6 6H139a6 6 0 0 1 -6 -6V158a6 6 0 0 1 6 -6zM172 152H182a6 6 0 0 1 6 6V166a6 6 0 0 1 -6 6H172a6 6 0 0 1 -6 -6V158a6 6 0 0 1 6 -6zM94 180H162a6 6 0 0 1 6 6V192a6 6 0 0 1 -6 6H94a6 6 0 0 1 -6 -6V186a6 6 0 0 1 6 -6z" />
+            android:pathData="M122 51H134a21 21 0 0 1 21 21V72a21 21 0 0 1 -21 21H122a21 21 0 0 1 -21 -21V72a21 21 0 0 1 21 -21zM98 101H158a23 23 0 0 1 23 23V124a23 23 0 0 1 -23 23H98a23 23 0 0 1 -23 -23V124a23 23 0 0 1 23 -23zM74 155H182a25 25 0 0 1 25 25V180a25 25 0 0 1 -25 25H74a25 25 0 0 1 -25 -25V180a25 25 0 0 1 25 -25z" />
     </group>
 </vector>

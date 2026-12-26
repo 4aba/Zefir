@@ -180,6 +180,22 @@ class DeviceTest {
         activity.waitForText("Дякую")
     }
 
+    /** Long press on a Russian letter offers the Ukrainian one first. */
+    @Test fun ukrainianLettersOnRussianLayout() {
+        val activity = openField("ru")
+        var expected = ""
+        for ((key, letter) in listOf('ы' to 'і', 'э' to 'є', 'х' to 'ъ', 'и' to 'і')) {
+            val (x, y) = keyCenter(key.code)
+            val start = SystemClock.uptimeMillis()
+            inject(MotionEvent.ACTION_DOWN, x, y, start)
+            SystemClock.sleep(900)
+            if (key == 'ы') screenshot("russian-popup")
+            inject(MotionEvent.ACTION_UP, x, y, start)
+            expected += letter
+            waitFor("text $expected") { activity.field.text.toString().equals(expected, true) }
+        }
+    }
+
     @Test fun darkTheme() {
         shell("cmd uimode night yes")
         SystemClock.sleep(1500)
@@ -229,7 +245,7 @@ class DeviceTest {
         val events = VoiceSession.recognize(context, model, code, samples)
         val transcript = VoiceTranscript("", code)
         val text = events.joinToString("") { transcript.update(it).commit }
-        shell("log -t OpenKlavaTest '$language: ${SystemClock.elapsedRealtime() - start} ms for ${samples.size / 16} ms: ${text.replace("'", "")}'")
+        shell("log -t ZefirTest '$language: ${SystemClock.elapsedRealtime() - start} ms for ${samples.size / 16} ms: ${text.replace("'", "")}'")
         return text
     }
 

@@ -42,6 +42,7 @@ object DictionaryFactory {
             val extractedFile = DictionaryInfoUtils.extractAssetsDictionary(filename, locale, context) ?: return@forEach
             checkAndAddDictionaryToListIfNewType(extractedFile, dictList, locale)
         }
+        if (dictList.isEmpty()) Log.w("DictionaryFactory", "no dictionaries for $locale: extracted ${extracted.size}, in the app $nonExtracted")
         return dictList
     }
 

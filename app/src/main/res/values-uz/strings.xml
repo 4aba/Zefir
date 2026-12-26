@@ -100,8 +100,8 @@
     <string name="key_borders">Tugma chegaralari</string>
     <string name="day_night_mode">Avtomatik kunduz/tun rejimi</string>
     <string name="day_night_mode_summary">Tashqi ko\'rinish tizim sozlamalariga binoan</string>
-    <string name="spell_checker_service_name">OpenKlava Imlo tekshiruvi</string>
-    <string name="android_spell_checker_settings">OpenKlava Imlo Tekshiruvi Sozlamalari</string>
+    <string name="spell_checker_service_name">Zefir Imlo tekshiruvi</string>
+    <string name="android_spell_checker_settings">Zefir Imlo Tekshiruvi Sozlamalari</string>
     <string name="delete_swipe">Svayp bilan o\'chirish</string>
     <string name="prefs_force_incognito_mode_summary">Yangi so\'zlarni o\'rganishni o\'chirib qo\'yish</string>
     <string name="number_row">Sonlar qatori</string>
@@ -118,7 +118,7 @@
     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
     <string name="settings_category_input">Kiritish</string>
     <string name="settings_category_additional_keys">Qo\'shimcha kalitlar</string>
-    <string name="ime_settings">OpenKlava Sozlamalari</string>
+    <string name="ime_settings">Zefir Sozlamalari</string>
     <string name="settings_category_correction">Tuzatishlar</string>
     <string name="show_hints">Simvollarni ko‘rsatish</string>
     <string name="show_hints_summary">Uzoq bosish ko‘rsatish</string>

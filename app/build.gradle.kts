@@ -14,7 +14,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.github.dezfix.openklava"
+        applicationId = "io.github.dezfix.zefir"
         minSdk = 21
         targetSdk = 37
         versionCode = 10000
@@ -39,13 +39,13 @@ android {
     }
 
     // The key is not in the repository: without it the release build is not signed.
-    val keystore = System.getenv("OPENKLAVA_KEYSTORE")
+    val keystore = System.getenv("ZEFIR_KEYSTORE")
     if (keystore != null) {
         signingConfigs.create("release") {
             storeFile = file(keystore)
-            storePassword = System.getenv("OPENKLAVA_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("OPENKLAVA_KEY_ALIAS")
-            keyPassword = System.getenv("OPENKLAVA_KEYSTORE_PASSWORD")
+            storePassword = System.getenv("ZEFIR_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("ZEFIR_KEY_ALIAS")
+            keyPassword = System.getenv("ZEFIR_KEYSTORE_PASSWORD")
         }
     }
 
@@ -88,7 +88,7 @@ android {
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
                     val abi = output.filters.firstOrNull { it.filterType == FilterConfiguration.FilterType.ABI }?.identifier ?: "universal"
                     val suffix = if (variant.buildType == "release") "" else "-${variant.buildType}"
-                    output.outputFileName = "OpenKlava-${defaultConfig.versionName}-$abi$suffix.apk"
+                    output.outputFileName = "Zefir-${defaultConfig.versionName}-$abi$suffix.apk"
                 }
             }
         }

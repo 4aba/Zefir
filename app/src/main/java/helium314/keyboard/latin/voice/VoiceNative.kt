@@ -5,11 +5,11 @@ import helium314.keyboard.latin.utils.Log
 import java.io.IOException
 import java.nio.ByteBuffer
 
-/** The TinyASR library, see voice/openklava_voice.c. All calls for one model have to come from one thread. */
+/** The TinyASR library, see voice/zefir_voice.c. All calls for one model have to come from one thread. */
 internal object VoiceNative {
     /** False on devices the library is not built for: 32 bit x86. */
     val isAvailable: Boolean = try {
-        System.loadLibrary("openklava_voice")
+        System.loadLibrary("zefir_voice")
         true
     } catch (e: UnsatisfiedLinkError) {
         Log.w("VoiceNative", "no voice typing on this device: ${e.message}")
