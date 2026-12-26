@@ -26,12 +26,14 @@ It looks and works like the keyboard you are used to, but it has no internet per
 - **Glide typing.** Slide over the letters without lifting the finger. The decoder is open and written for Zefir, no closed library is needed.
 - **No internet permission.** Android itself does not let the app go online. The build is checked for this automatically.
 - **Ukrainian letters on the Russian layout.** Hold **ы** or **и** for **і** and **ї**, **э** or **е** for **є**, **г** for **ґ**.
-- **Familiar look.** Soft round keys without clutter, colors of your wallpaper on Android 12 and newer, light and dark themes, the microphone on the suggestion strip.
+- **Familiar look.** Soft round keys without clutter, colors of your wallpaper on Android 12 and newer, light and dark, the microphone on the suggestion strip.
 - **Suggestions and autocorrection.** They work on the phone. Backspace right after a correction brings your word back.
+- **Themes.** Landscapes, gradients, colors or your own photo behind the keys.
+- **Screenshots in the clipboard.** A new screenshot is offered above the keys, if you turn it on.
 - **Clipboard history, emoji, one-handed mode, number row.** Everything can be set up or turned off.
 - **Your own layouts and themes.** Change any key, color or background picture.
 
-![Keyboard look: size, buttons and colors on a model](assets/look.png)
+![Keyboard look: size, buttons and themes on a model](assets/look.png)
 
 ## Install
 
@@ -59,7 +61,7 @@ Releases are built by GitHub Actions straight from this repository. Checksums ar
 | Change the language | Globe key, or hold the space bar |
 | Move the cursor | Slide over the space bar |
 | Delete several words | Slide left from the delete key |
-| Change the height, number row, buttons and colors | Settings → **Keyboard look**. A model shows the changes first |
+| Change the height, number row, buttons and theme | Settings → **Keyboard look**. A model shows the changes first |
 | Open the settings | Arrow on the strip, then the gear |
 
 ## Limitations

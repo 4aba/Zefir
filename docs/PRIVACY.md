@@ -15,6 +15,7 @@ Links in the settings, such as the page with voice models, open in your browser.
 | Permission | What for |
 |---|---|
 | Microphone | Voice typing. Asked for when you press the microphone for the first time |
+| Photos | Only for screenshots in the clipboard, which is off by default. Asked for when you turn it on. The keyboard asks Android only for new files from the screenshots folder |
 | Vibration | Response to a key press |
 | Start after a reboot | Restores the languages of the keyboard after an update or a restart |
 | User dictionary | Reads and adds words in Android's own dictionary |
@@ -27,6 +28,8 @@ HeliBoard can also read contacts to suggest names. In Zefir this is removed.
 |---|---|
 | Words you type often, for better suggestions | **Text correction**, or incognito mode |
 | Clipboard history, 10 minutes by default | **Preferences**, or delete entries in the clipboard itself |
+| Copies of new screenshots, if you turned it on. Deleted together with the clipboard history | **Preferences** → **Screenshots in the clipboard** |
+| Photos you chose as a theme | **Keyboard look** → **Themes** |
 | Settings, your layouts, dictionaries and voice models | Clear the data of the app |
 
 - **Voice.** The sound is kept only in memory while it is being recognized, and is never written to a file.

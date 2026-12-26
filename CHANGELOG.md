@@ -4,6 +4,16 @@
 
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.2.0] - 2026-12-26
+
+### Added
+- **Themes with pictures.** Nine landscapes, twelve gradients, twelve new colors and your own photo, which can be darkened and moved. "Keyboard look" → "Themes" shows them on the model first.
+- **Screenshots in the clipboard.** A new screenshot appears in the clipboard history and above the keys, one tap puts it into a chat. It is off until you turn it on, because it needs access to photos.
+
+### Fixed
+- Keys are not lost when the finger slips a little during a tap. Before, such a tap was taken for gesture typing or dropped.
+- A short slip on the space bar or on delete no longer moves the cursor or selects text instead of pressing the key.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added
