@@ -511,6 +511,62 @@ int PatriciaTriePolicy::getNextWordAndNextToken(const int token, int *const outC
     return nextToken;
 }
 
+bool PatriciaTriePolicy::readWords(const int rootPtNodeIndex,
+        std::vector<uint16_t> *const outWords) const {
+    int pos = getRootPosition();
+    if (!isValidPos(pos)) return false;
+    const int count = PatriciaTrieReadingUtils::getPtNodeArraySizeAndAdvancePosition(
+            mBuffer.data(), &pos);
+    if (rootPtNodeIndex < 0 || rootPtNodeIndex >= count) return false;
+    uint16_t word[MAX_WORD_LENGTH];
+    // Skipping the first PtNodes is cheap, there are not more of them than letters.
+    for (int i = 0; i < rootPtNodeIndex; ++i) {
+        pos = readWordsBelowPtNode(pos, word, 0 /* wordLength */, 0 /* depth */, nullptr);
+        if (!isValidPos(pos)) return false;
+    }
+    readWordsBelowPtNode(pos, word, 0 /* wordLength */, 0 /* depth */, outWords);
+    return true;
+}
+
+// Returns the position of the next PtNode. Goes to the children only if outWords is set.
+int PatriciaTriePolicy::readWordsBelowPtNode(const int ptNodePos, uint16_t *const word,
+        const int wordLength, const int depth, std::vector<uint16_t> *const outWords) const {
+    PatriciaTrieReadingUtils::NodeFlags flags;
+    int codePointCount = 0;
+    int codePoints[MAX_WORD_LENGTH];
+    int probability = NOT_A_PROBABILITY;
+    int childrenPos = NOT_A_DICT_POS;
+    int shortcutPos = NOT_A_DICT_POS;
+    int bigramPos = NOT_A_DICT_POS;
+    int siblingPos = NOT_A_DICT_POS;
+    PatriciaTrieReadingUtils::readPtNodeInfo(mBuffer.data(), ptNodePos, &mShortcutListPolicy,
+            &mBigramListPolicy, mHeaderPolicy.getCodePointTable(), &flags, &codePointCount,
+            codePoints, &probability, &childrenPos, &shortcutPos, &bigramPos, &siblingPos);
+    const int newLength = wordLength + codePointCount;
+    if (!outWords || codePointCount <= 0 || newLength > MAX_WORD_LENGTH) return siblingPos;
+    for (int i = 0; i < codePointCount; ++i) {
+        // Smaller ones are not possible, bigger ones are emojis and marks like the start of a sentence.
+        if (codePoints[i] <= 0 || codePoints[i] > 0xFFFF) return siblingPos;
+        word[wordLength + i] = static_cast<uint16_t>(codePoints[i]);
+    }
+    if (PatriciaTrieReadingUtils::isTerminal(flags) && !PatriciaTrieReadingUtils::isNotAWord(flags)
+            && probability > 0) {
+        outWords->push_back(static_cast<uint16_t>(newLength));
+        outWords->push_back(static_cast<uint16_t>(probability));
+        outWords->insert(outWords->end(), word, word + newLength);
+    }
+    // Every level adds a letter, so the depth is limited even in a broken dictionary.
+    if (childrenPos != NOT_A_DICT_POS && isValidPos(childrenPos) && depth < MAX_WORD_LENGTH) {
+        int pos = childrenPos;
+        const int count = PatriciaTrieReadingUtils::getPtNodeArraySizeAndAdvancePosition(
+                mBuffer.data(), &pos);
+        for (int i = 0; i < count && isValidPos(pos); ++i) {
+            pos = readWordsBelowPtNode(pos, word, newLength, depth + 1, outWords);
+        }
+    }
+    return siblingPos;
+}
+
 int PatriciaTriePolicy::getWordIdFromTerminalPtNodePos(const int ptNodePos) const {
     return ptNodePos == NOT_A_DICT_POS ? NOT_A_WORD_ID : ptNodePos;
 }

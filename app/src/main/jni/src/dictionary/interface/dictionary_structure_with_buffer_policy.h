@@ -17,7 +17,9 @@
 #ifndef LATINIME_DICTIONARY_STRUCTURE_POLICY_H
 #define LATINIME_DICTIONARY_STRUCTURE_POLICY_H
 
+#include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "defines.h"
 #include "dictionary/property/historical_info.h"
@@ -111,6 +113,13 @@ class DictionaryStructureWithBufferPolicy {
     // starts iterating the dictionary.
     virtual int getNextWordAndNextToken(const int token, int *const outCodePoints,
             int *const outCodePointCount) = 0;
+
+    // Reads all words below one PtNode of the root, for glide typing. Every word is written as its
+    // length, its probability and its letters, words with characters outside of BMP are skipped.
+    // Returns false if there is no such PtNode or the dictionary has another format.
+    virtual bool readWords(const int rootPtNodeIndex, std::vector<uint16_t> *const outWords) const {
+        return false;
+    }
 
     virtual bool isCorrupted() const = 0;
 

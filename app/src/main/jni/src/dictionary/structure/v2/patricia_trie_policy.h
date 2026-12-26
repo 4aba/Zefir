@@ -146,12 +146,17 @@ class PatriciaTriePolicy : public DictionaryStructureWithBufferPolicy {
     int getNextWordAndNextToken(const int token, int *const outCodePoints,
             int *const outCodePointCount);
 
+    bool readWords(const int rootPtNodeIndex, std::vector<uint16_t> *const outWords) const;
+
     bool isCorrupted() const {
         return mIsCorrupted;
     }
 
  private:
     DISALLOW_IMPLICIT_CONSTRUCTORS(PatriciaTriePolicy);
+
+    int readWordsBelowPtNode(const int ptNodePos, uint16_t *const word, const int wordLength,
+            const int depth, std::vector<uint16_t> *const outWords) const;
 
     const MmappedBuffer::MmappedBufferPtr mMmappedBuffer;
     const HeaderPolicy mHeaderPolicy;

@@ -7,6 +7,8 @@
 package com.android.inputmethod.latin;
 
 import android.text.TextUtils;
+
+import androidx.annotation.Nullable;
 import helium314.keyboard.latin.utils.ChecksumCalculator;
 import helium314.keyboard.latin.utils.Log;
 import android.util.SparseArray;
@@ -175,6 +177,7 @@ public final class BinaryDictionary extends Dictionary {
             ArrayList<boolean[]> outNgramPrevWordIsBeginningOfSentenceArray,
             ArrayList<int[]> outNgramTargets, ArrayList<int[]> outNgramProbabilityInfo,
             ArrayList<int[]> outShortcutTargets, ArrayList<Integer> outShortcutProbabilities);
+    private static native char[] readWordsNative(long dict, int index);
     private static native int getNextWordNative(long dict, int token, int[] outCodePoints,
             boolean[] outIsBeginningOfSentence);
     private static native void getSuggestionsNative(long dict, long proximityInfo,
@@ -443,6 +446,17 @@ public final class BinaryDictionary extends Dictionary {
             if (next == 0) break;
         }
         return next;
+    }
+
+    /**
+     * Reads a part of a read-only dictionary: all words with the same beginning. Every word is written as its length,
+     * its frequency and its letters.
+     * @param index number of the part, starts with 0
+     * @return null if there are no more parts
+     */
+    @Nullable
+    public char[] readWords(final int index) {
+        return readWordsNative(mNativeDict, index);
     }
 
     // Add a unigram entry to binary dictionary with unigram attributes in native code.

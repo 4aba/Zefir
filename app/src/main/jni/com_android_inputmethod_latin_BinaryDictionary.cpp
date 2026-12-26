@@ -325,6 +325,18 @@ static jint latinime_BinaryDictionary_getNextWord(JNIEnv *env, jclass clazz,
     return nextToken;
 }
 
+static jcharArray latinime_BinaryDictionary_readWords(JNIEnv *env, jclass clazz, jlong dict,
+        jint index) {
+    const Dictionary *const dictionary = reinterpret_cast<Dictionary *>(dict);
+    if (!dictionary) return nullptr;
+    std::vector<uint16_t> words;
+    if (!dictionary->getDictionaryStructurePolicy()->readWords(index, &words)) return nullptr;
+    const jsize size = static_cast<jsize>(words.size());
+    jcharArray result = env->NewCharArray(size);
+    if (result) env->SetCharArrayRegion(result, 0, size, words.data());
+    return result;
+}
+
 static void latinime_BinaryDictionary_getWordProperty(JNIEnv *env, jclass clazz,
         jlong dict, jintArray word, jboolean isBeginningOfSentence, jintArray outCodePoints,
         jbooleanArray outFlags, jintArray outProbabilityInfo, jobject outNgramPrevWordsArray,
@@ -688,6 +700,11 @@ static const JNINativeMethod sMethods[] = {
         const_cast<char *>("getNextWordNative"),
         const_cast<char *>("(JI[I[Z)I"),
         reinterpret_cast<void *>(latinime_BinaryDictionary_getNextWord)
+    },
+    {
+        const_cast<char *>("readWordsNative"),
+        const_cast<char *>("(JI)[C"),
+        reinterpret_cast<void *>(latinime_BinaryDictionary_readWords)
     },
     {
         const_cast<char *>("addUnigramEntryNative"),
