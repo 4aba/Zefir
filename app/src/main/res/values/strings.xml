@@ -987,4 +987,27 @@ New dictionary:
     <string name="voice_model_wrong">This is not a TinyASR model: %s</string>
     <string name="voice_model_delete">Delete this voice model?</string>
     <string name="voice_model_delete_summary">Tap to delete</string>
+    <string name="settings_more">All settings</string>
+    <string name="look_title">Keyboard look</string>
+    <string name="look_tab_size">Size</string>
+    <string name="look_tab_buttons">Buttons</string>
+    <string name="look_tab_colors">Colors</string>
+    <string name="look_height">Keyboard height</string>
+    <string name="look_bottom_gap">Gap below the keys</string>
+    <string name="look_letter_size">Letter size</string>
+    <string name="look_hints">Small symbols on keys</string>
+    <string name="look_reset">Reset</string>
+    <string name="look_behind_arrow">Behind the arrow</string>
+    <string name="look_always_visible">Always visible</string>
+    <string name="look_buttons_hint">Tap a button to add or remove it.</string>
+    <string name="look_all_buttons">Show rare buttons</string>
+    <string name="look_colors_day">For the light theme of the phone</string>
+    <string name="look_colors_night">For the dark theme of the phone</string>
+    <string name="look_summary">Height, number row, buttons and colors. A model shows what changes.</string>
+    <string name="look_apply">Apply</string>
+    <string name="look_applied">Applied</string>
+    <string name="look_undo">Undo changes</string>
+    <string name="look_unsaved">Apply the changes to the keyboard?</string>
+    <string name="look_discard">Do not apply</string>
+    <string name="look_model">Model of the keyboard</string>
 </resources>

@@ -488,4 +488,27 @@
     <string name="voice_model_wrong">Это не модель TinyASR: %s</string>
     <string name="voice_model_delete">Удалить эту голосовую модель?</string>
     <string name="voice_model_delete_summary">Нажмите, чтобы удалить</string>
+    <string name="settings_more">Все настройки</string>
+    <string name="look_title">Вид клавиатуры</string>
+    <string name="look_tab_size">Размер</string>
+    <string name="look_tab_buttons">Кнопки</string>
+    <string name="look_tab_colors">Цвета</string>
+    <string name="look_height">Высота клавиатуры</string>
+    <string name="look_bottom_gap">Отступ снизу</string>
+    <string name="look_letter_size">Размер букв</string>
+    <string name="look_hints">Мелкие символы на клавишах</string>
+    <string name="look_reset">Сбросить</string>
+    <string name="look_behind_arrow">За стрелкой</string>
+    <string name="look_always_visible">Всегда на виду</string>
+    <string name="look_buttons_hint">Нажмите на кнопку, чтобы добавить или убрать её.</string>
+    <string name="look_all_buttons">Показать редкие кнопки</string>
+    <string name="look_colors_day">Для светлой темы телефона</string>
+    <string name="look_colors_night">Для тёмной темы телефона</string>
+    <string name="look_summary">Высота, ряд с цифрами, кнопки и цвета. Макет показывает, что меняется.</string>
+    <string name="look_apply">Применить</string>
+    <string name="look_applied">Применено</string>
+    <string name="look_undo">Отменить изменения</string>
+    <string name="look_unsaved">Применить изменения к клавиатуре?</string>
+    <string name="look_discard">Не применять</string>
+    <string name="look_model">Макет клавиатуры</string>
 </resources>

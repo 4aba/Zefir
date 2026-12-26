@@ -144,13 +144,19 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
             return getThemeColors(themeName!!, themeStyle!!, context, prefs, isNight)
         }
 
-        private fun getThemeColors(themeName: String, themeStyle: String, context: Context, prefs: SharedPreferences, isNight: Boolean): Colors {
-            val hasBorders = prefs.getBoolean(Settings.PREF_THEME_KEY_BORDERS, Defaults.PREF_THEME_KEY_BORDERS)
+        /** Colors of any theme, to show how it looks. */
+        fun getColorsOfTheme(themeName: String, context: Context, isNight: Boolean, hasBorders: Boolean): Colors {
+            val prefs = context.prefs()
+            return getThemeColors(themeName, prefs.getString(Settings.PREF_THEME_STYLE, Defaults.PREF_THEME_STYLE)!!, context, prefs, isNight, hasBorders)
+        }
+
+        private fun getThemeColors(themeName: String, themeStyle: String, context: Context, prefs: SharedPreferences, isNight: Boolean,
+                                   hasBorders: Boolean = prefs.getBoolean(Settings.PREF_THEME_KEY_BORDERS, Defaults.PREF_THEME_KEY_BORDERS)): Colors {
             val backgroundImage = Settings.readUserBackgroundImage(context, isNight)
             return when (themeName) {
                 THEME_DYNAMIC -> {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) DynamicColors(context, themeStyle, hasBorders, backgroundImage)
-                    else getThemeColors(THEME_LIGHT, themeStyle, context, prefs, isNight)
+                    else getThemeColors(THEME_LIGHT, themeStyle, context, prefs, isNight, hasBorders)
                 }
                 THEME_LIGHT -> DefaultColors(
                     themeStyle,

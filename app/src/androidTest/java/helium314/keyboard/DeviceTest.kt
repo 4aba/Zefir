@@ -5,11 +5,14 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Rect
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.content.edit
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import helium314.keyboard.keyboard.KeyboardSwitcher
@@ -17,8 +20,10 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.RichInputMethodManager
+import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.ToolbarKey
+import helium314.keyboard.latin.utils.getEnabledToolbarKeys
 import helium314.keyboard.latin.utils.locale
 import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.voice.VoiceModels
@@ -232,6 +237,73 @@ class DeviceTest {
         SettingsDestination.navigateTo(SettingsDestination.Voice)
         SystemClock.sleep(2000)
         screenshot("settings-voice")
+    }
+
+    private fun find(node: AccessibilityNodeInfo?, matches: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
+        if (node == null || matches(node)) return node
+        for (i in 0 until node.childCount) find(node.getChild(i), matches)?.let { return it }
+        return null
+    }
+
+    /** Taps the control on the settings screen, [position] is a part of its width. */
+    private fun tapControl(name: String, position: Float = 0.5f) {
+        val bounds = Rect()
+        val end = SystemClock.elapsedRealtime() + 10_000
+        while (bounds.isEmpty && SystemClock.elapsedRealtime() < end) {
+            SystemClock.sleep(300)
+            // the slider has its name only as a description
+            find(instrumentation.uiAutomation.rootInActiveWindow) {
+                if (position == 0.5f) it.text?.toString() == name || it.contentDescription?.toString() == name
+                else it.contentDescription?.toString() == name
+            }?.getBoundsInScreen(bounds)
+        }
+        if (bounds.isEmpty) screenshot("failed-look")
+        assertFalse("no $name on the screen", bounds.isEmpty)
+        tap(bounds.left + bounds.width() * position, bounds.exactCenterY())
+        SystemClock.sleep(500)
+    }
+
+    /** The model shows a change at once, the keyboard only after "Apply". */
+    @Test fun look() {
+        openField("ru")
+        val oldHeight = switcher.keyboard!!.mOccupiedHeight
+        assertFalse(switcher.keyboard!!.sortedKeys.any { it.code == '1'.code })
+        activity?.finish()
+        val prefs = context.prefs()
+        val before = prefs.all.toMap()
+        try {
+            val settings = instrumentation.startActivitySync(
+                Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            activity = settings
+            fun string(id: Int) = settings.getString(id)
+            tapControl(string(R.string.look_title))
+            SystemClock.sleep(1000)
+            screenshot("look")
+            tapControl(string(R.string.look_height), 0.15f)
+            tapControl(string(R.string.number_row))
+            screenshot("look-size")
+            tapControl(string(R.string.look_tab_buttons))
+            tapControl(string(R.string.undo))
+            screenshot("look-buttons")
+            tapControl(string(R.string.look_tab_colors))
+            screenshot("look-colors")
+            assertEquals("changed before Apply", before, prefs.all.toMap())
+            tapControl(string(R.string.look_apply))
+            assertTrue(prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, false))
+            assertFalse(getEnabledToolbarKeys(prefs).contains(ToolbarKey.UNDO))
+            screenshot("look-applied")
+            settings.finish()
+            openField("ru")
+            screenshot("russian-low-with-numbers")
+            assertTrue("no number row", switcher.keyboard!!.sortedKeys.any { it.code == '1'.code })
+            // five rows are lower than four were
+            assertTrue("${switcher.keyboard!!.mOccupiedHeight} of $oldHeight", switcher.keyboard!!.mOccupiedHeight < oldHeight)
+        } finally {
+            prefs.edit(true) {
+                (prefs.all.keys - before.keys).forEach { remove(it) }
+            }
+            instrumentation.runOnMainSync { switcher.setThemeNeedsReload() }
+        }
     }
 
     /** Recordings from FLEURS, see assets/speech/README.md */

@@ -126,7 +126,7 @@ enum class ToolbarMode {
 val toolbarKeyStrings = entries.associateWithTo(EnumMap(ToolbarKey::class.java)) { it.toString().lowercase(Locale.US) }
 
 val defaultToolbarPref by lazy {
-    val default = listOf(SETTINGS, CLIPBOARD, UNDO, REDO, SELECT_WORD, COPY, PASTE, LEFT, RIGHT)
+    val default = listOf(SETTINGS, CLIPBOARD, UNDO, SELECT_ALL, COPY, PASTE)
     val others = entries.filterNot { it in default || it == CLOSE_HISTORY }
     default.joinToString(Separators.ENTRY) { it.name + Separators.KV + true } + Separators.ENTRY +
             others.joinToString(Separators.ENTRY) { it.name + Separators.KV + false }
@@ -211,6 +211,10 @@ private fun getEnabledToolbarKeys(prefs: SharedPreferences, pref: String, defaul
         } else null
     }
 }
+
+/** Value for the preference with toolbar keys: [enabled] ones first and in this order. */
+fun toToolbarPref(enabled: List<ToolbarKey>) =
+    (enabled + (entries - enabled.toSet() - CLOSE_HISTORY)).joinToString(Separators.ENTRY) { it.name + Separators.KV + (it in enabled) }
 
 fun writeCustomKeyCodes(prefs: SharedPreferences, codes: EnumMap<ToolbarKey, Pair<Int?, Int?>>) {
     val string = codes.mapNotNull { entry -> entry.value?.let { "${entry.key.name},${it.first},${it.second}" } }.joinToString(";")

@@ -82,15 +82,7 @@ fun ColorThemePickerDialog(
 
     val defaultColors = KeyboardTheme.getAvailableDefaultColors(prefs, isNight)
 
-    // prefs.all is null in preview only
-    val userColors = (prefs.all ?: mapOf(Settings.PREF_USER_COLORS_PREFIX + "usercolor" to "") ).keys.mapNotNull {
-        when {
-            it.startsWith(Settings.PREF_USER_COLORS_PREFIX) -> it.substringAfter(Settings.PREF_USER_COLORS_PREFIX)
-            it.startsWith(Settings.PREF_USER_ALL_COLORS_PREFIX) -> it.substringAfter(Settings.PREF_USER_ALL_COLORS_PREFIX)
-            it.startsWith(Settings.PREF_USER_MORE_COLORS_PREFIX) -> it.substringAfter(Settings.PREF_USER_MORE_COLORS_PREFIX)
-            else -> null
-        }
-    }.toSortedSet() // we don't want duplicates, and we want a consistent order
+    val userColors = getUserThemeNames(prefs)
     val selectedColor = prefs.getString(setting.key, default)!!
     if (selectedColor !in defaultColors)
         userColors.add(selectedColor) // there are cases where we have no settings for a user theme
@@ -166,6 +158,17 @@ fun ColorThemePickerDialog(
     if (errorDialog)
         InfoDialog(stringResource(R.string.file_read_error)) { errorDialog = false } // todo: text (not always a file)
 }
+
+fun getUserThemeNames(prefs: SharedPreferences) =
+    // prefs.all is null in preview only
+    (prefs.all ?: mapOf(Settings.PREF_USER_COLORS_PREFIX + "usercolor" to "") ).keys.mapNotNull {
+        when {
+            it.startsWith(Settings.PREF_USER_COLORS_PREFIX) -> it.substringAfter(Settings.PREF_USER_COLORS_PREFIX)
+            it.startsWith(Settings.PREF_USER_ALL_COLORS_PREFIX) -> it.substringAfter(Settings.PREF_USER_ALL_COLORS_PREFIX)
+            it.startsWith(Settings.PREF_USER_MORE_COLORS_PREFIX) -> it.substringAfter(Settings.PREF_USER_MORE_COLORS_PREFIX)
+            else -> null
+        }
+    }.toSortedSet() // we don't want duplicates, and we want a consistent order
 
 @Composable
 private fun AddColorRow(onDismissRequest: () -> Unit, userColors: Collection<String>, targetScreen: String, prefKey: String) {

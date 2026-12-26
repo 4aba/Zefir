@@ -487,4 +487,27 @@
     <string name="voice_model_wrong">Це не модель TinyASR: %s</string>
     <string name="voice_model_delete">Видалити цю голосову модель?</string>
     <string name="voice_model_delete_summary">Натисніть, щоб видалити</string>
+    <string name="settings_more">Усі налаштування</string>
+    <string name="look_title">Вигляд клавіатури</string>
+    <string name="look_tab_size">Розмір</string>
+    <string name="look_tab_buttons">Кнопки</string>
+    <string name="look_tab_colors">Кольори</string>
+    <string name="look_height">Висота клавіатури</string>
+    <string name="look_bottom_gap">Відступ знизу</string>
+    <string name="look_letter_size">Розмір літер</string>
+    <string name="look_hints">Дрібні символи на клавішах</string>
+    <string name="look_reset">Скинути</string>
+    <string name="look_behind_arrow">За стрілкою</string>
+    <string name="look_always_visible">Завжди на видноті</string>
+    <string name="look_buttons_hint">Натисніть на кнопку, щоб додати або прибрати її.</string>
+    <string name="look_all_buttons">Показати рідкісні кнопки</string>
+    <string name="look_colors_day">Для світлої теми телефона</string>
+    <string name="look_colors_night">Для темної теми телефона</string>
+    <string name="look_summary">Висота, рядок цифр, кнопки та кольори. Макет показує, що змінюється.</string>
+    <string name="look_apply">Застосувати</string>
+    <string name="look_applied">Застосовано</string>
+    <string name="look_undo">Скасувати зміни</string>
+    <string name="look_unsaved">Застосувати зміни до клавіатури?</string>
+    <string name="look_discard">Не застосовувати</string>
+    <string name="look_model">Макет клавіатури</string>
 </resources>
