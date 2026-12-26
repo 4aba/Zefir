@@ -17,7 +17,7 @@ scripts/prepare-voice.sh models arm64-v8a
 
 | Что | Команда |
 |---|---|
-| Логика, на компьютере | `./gradlew testRunTestsUnitTest` |
+| Логика, на компьютере, нужен JDK 21 | `./gradlew testRunTestsUnitTest` |
 | Настоящая клавиатура: набор, росчерк, голос, скриншоты | `./gradlew assembleDebugNoMinify assembleDebugNoMinifyAndroidTest -Pdevice -Pabi=x86_64`, затем `scripts/test-on-device.sh` |
 | Разрешения и содержимое APK | `scripts/check-apk.sh app/build/outputs/apk/release` |
 

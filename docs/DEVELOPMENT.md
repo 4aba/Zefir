@@ -17,7 +17,7 @@ The debug build is installed next to the release one.
 
 | What | Command |
 |---|---|
-| Logic, on the computer | `./gradlew testRunTestsUnitTest` |
+| Logic, on the computer, needs JDK 21 | `./gradlew testRunTestsUnitTest` |
 | Real keyboard: typing, glide, voice, screenshots | `./gradlew assembleDebugNoMinify assembleDebugNoMinifyAndroidTest -Pdevice -Pabi=x86_64`, then `scripts/test-on-device.sh` |
 | Permissions and contents of the APK | `scripts/check-apk.sh app/build/outputs/apk/release` |
 
