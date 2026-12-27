@@ -249,8 +249,10 @@ class DeviceTest {
             instrumentation.runOnMainSync {
                 (activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
                     .setPrimaryClip(ClipData.newPlainText("", copied))
-                LatinImeHolder.find(switcher).setNeutralSuggestionStrip()
             }
+            waitFor("the copied text") { ClipboardDao.getInstance(context)!!.getAll().any { it.text == copied } }
+            // usually the text is copied before the keyboard opens
+            instrumentation.runOnMainSync { LatinImeHolder.find(switcher).setNeutralSuggestionStrip() }
             waitFor("the suggested parts") { findText(switcher.mainKeyboardView?.rootView, "4149499312345678") != null }
             screenshot("clipboard-parts-suggestion")
             tapText("4149499312345678")
