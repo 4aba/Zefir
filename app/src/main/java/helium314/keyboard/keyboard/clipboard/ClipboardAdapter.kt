@@ -99,9 +99,11 @@ class ClipboardAdapter(
         /** links and numbers of the text can be typed without the rest */
         private fun setParts(historyEntry: ClipboardHistoryEntry) {
             partsView.removeAllViews()
-            if (historyEntry.filename != null) return
+            val parts = historyEntry.text?.takeIf { historyEntry.filename == null }
+                ?.let { ClipParts.find(it).take(MAX_PARTS) }.orEmpty()
+            contentTextView.maxLines = if (parts.isEmpty()) MAX_LINES else MAX_LINES_WITH_PARTS // the parts should be visible without scrolling
             val colors = Settings.getValues().mColors
-            historyEntry.text?.let { ClipParts.find(it) }?.take(MAX_PARTS)?.forEach { part ->
+            parts.forEach { part ->
                 val partView = LayoutInflater.from(partsView.context)
                     .inflate(R.layout.clipboard_entry_part, partsView, false) as TextView
                 partView.typeface = itemTypeFace
@@ -136,5 +138,7 @@ class ClipboardAdapter(
 
     private companion object {
         const val MAX_PARTS = 3
+        const val MAX_LINES = 4
+        const val MAX_LINES_WITH_PARTS = 2
     }
 }

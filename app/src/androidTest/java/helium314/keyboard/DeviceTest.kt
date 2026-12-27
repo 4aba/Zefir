@@ -243,6 +243,7 @@ class DeviceTest {
     }
 
     @Test fun partsOfCopiedText() {
+        context.prefs().edit(true) { putBoolean(Settings.PREF_CLIPBOARD_SCREENSHOTS_OFFERED, true) } // the usual state
         try {
             val activity = openField("uk")
             val copied = "Оплата на картку 4149 4993 1234 5678, деталі: https://example.com/pay?id=5. Телефон 067 123 45 67"
@@ -265,6 +266,7 @@ class DeviceTest {
             tapText("example.com/pay?id=5")
             activity.waitForText("https://example.com/pay?id=5")
         } finally {
+            context.prefs().edit(true) { remove(Settings.PREF_CLIPBOARD_SCREENSHOTS_OFFERED) }
             instrumentation.runOnMainSync { ClipboardDao.getInstance(context)!!.clearNonPinned() }
         }
     }
