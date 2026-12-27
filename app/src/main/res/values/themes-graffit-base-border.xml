@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <style name="KeyboardTheme.Graffit_Base_Border" parent="KeyboardTheme.Graffit_Base">
+        <item name="keyboardStyle">@style/Keyboard.Graffit_Base_Border</item>
+    </style>
+
+    <style name="Keyboard.Graffit_Base_Border" parent="Keyboard.Graffit_Base">
+        <!-- This should be aligned with KeyboardTheme.THEME_ID_* -->
+        <item name="themeId">GraffitBaseBorder</item>
+    </style>
+</resources>

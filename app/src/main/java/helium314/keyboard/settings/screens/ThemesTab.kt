@@ -238,5 +238,5 @@ private fun DrawScope.drawTinyKeyboard(colors: Colors, picture: PictureTheme?, b
 
 private const val THEME_COLUMNS = 3
 private val tileShape = RoundedCornerShape(16.dp)
-private val usualThemes = setOf(KeyboardTheme.THEME_DYNAMIC, KeyboardTheme.THEME_LIGHT, KeyboardTheme.THEME_DARK,
-    KeyboardTheme.THEME_DARKER, KeyboardTheme.THEME_BLACK, KeyboardTheme.THEME_HOLO_WHITE)
+private val usualThemes = setOf(KeyboardTheme.THEME_DYNAMIC, KeyboardTheme.THEME_GRAFFIT, KeyboardTheme.THEME_LIGHT,
+    KeyboardTheme.THEME_DARK, KeyboardTheme.THEME_DARKER, KeyboardTheme.THEME_BLACK, KeyboardTheme.THEME_HOLO_WHITE)

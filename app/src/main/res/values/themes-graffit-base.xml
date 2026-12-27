@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <style name="KeyboardTheme.Graffit_Base" parent="KeyboardTheme.Rounded_Base">
+        <item name="keyboardStyle">@style/Keyboard.Graffit_Base</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.Graffit_Base</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.Graffit_Base</item>
+        <item name="emojiPalettesViewStyle">@style/EmojiPalettesView.Graffit_Base</item>
+        <item name="clipboardHistoryViewStyle">@style/ClipboardHistoryView.Graffit_Base</item>
+        <item name="suggestionStripViewStyle">@style/SuggestionStripView.Graffit_Base</item>
+    </style>
+
+    <style name="Keyboard.Graffit_Base" parent="Keyboard">
+        <!-- This should be aligned with KeyboardTheme.THEME_ID_* -->
+        <item name="themeId">GraffitBase</item>
+        <!-- Key geometry measured from Gboard on a 1080px / 340dpi screen. -->
+        <item name="keyboardTopPadding">3.45%p</item>
+        <item name="keyboardBottomPadding">6.75%p</item>
+        <item name="keyboardLeftPadding">0.463%p</item>
+        <item name="keyboardRightPadding">0.463%p</item>
+        <item name="horizontalGap">0.926%p</item>
+        <item name="verticalGap">3.75%p</item>
+    </style>
+
+    <style name="KeyboardView.Graffit_Base" parent="KeyboardView.Rounded_Base">
+        <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_graffit</item>
+        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_graffit_functional</item>
+        <item name="spacebarBackground">@drawable/btn_keyboard_spacebar_graffit</item>
+        <item name="spacebarNoBorderBackground">@drawable/btn_keyboard_spacebar_graffit</item>
+    </style>
+
+    <style name="MainKeyboardView.Graffit_Base" parent="MainKeyboardView.Rounded_Base">
+        <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_graffit</item>
+        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_graffit_functional</item>
+        <item name="spacebarBackground">@drawable/btn_keyboard_spacebar_graffit</item>
+        <item name="spacebarNoBorderBackground">@drawable/btn_keyboard_spacebar_graffit</item>
+    </style>
+
+    <style name="EmojiPalettesView.Graffit_Base" parent="EmojiPalettesView.Rounded_Base">
+        <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_graffit</item>
+        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_graffit_functional</item>
+        <item name="spacebarBackground">@drawable/btn_keyboard_spacebar_graffit</item>
+        <item name="spacebarNoBorderBackground">@drawable/btn_keyboard_spacebar_graffit</item>
+    </style>
+
+    <style name="ClipboardHistoryView.Graffit_Base" parent="ClipboardHistoryView.Rounded_Base">
+        <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_graffit</item>
+        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_graffit_functional</item>
+    </style>
+
+    <style name="SuggestionStripView.Graffit_Base" parent="SuggestionStripView.Rounded_Base">
+        <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
+    </style>
+</resources>

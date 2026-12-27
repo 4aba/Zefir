@@ -42,6 +42,20 @@ class PictureThemeTest {
         }
     }
 
+    @Test fun graffitThemeHasReadableColors() {
+        val context = Robolectric.setupService(LatinIME::class.java)
+        for (isNight in listOf(false, true)) {
+            val colors = KeyboardTheme.getColorsOfTheme(KeyboardTheme.THEME_GRAFFIT, context, isNight, true)
+            val text = colors.get(ColorType.KEY_TEXT)
+            for (background in listOf(ColorType.MAIN_BACKGROUND, ColorType.KEY_BACKGROUND, ColorType.FUNCTIONAL_KEY_BACKGROUND))
+                assertTrue(ColorUtils.calculateContrast(text, colors.get(background)) >= 4.5, "graffit night=$isNight: $background")
+            assertTrue(ColorUtils.calculateContrast(colors.get(ColorType.FUNCTIONAL_KEY_TEXT),
+                colors.get(ColorType.FUNCTIONAL_KEY_BACKGROUND)) >= 3.5, "graffit night=$isNight: functional text")
+            assertTrue(ColorUtils.calculateContrast(colors.get(ColorType.ACTION_KEY_ICON),
+                colors.get(ColorType.ACTION_KEY_BACKGROUND)) >= 2.5, "graffit night=$isNight: action key")
+        }
+    }
+
     @Test fun photoSettingsAreInTheName() {
         val photo = PhotoTheme("1735", 0.55f, 0.1f)
         assertEquals(photo, PhotoTheme.parse(photo.name))
