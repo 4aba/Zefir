@@ -279,8 +279,18 @@ class DeviceTest {
     }
 
     @Test fun microphoneKey() {
+        shell("cmd locale set-app-locales ${context.packageName} --locales ru")
+        SystemClock.sleep(1000)
+        try {
+            dictate("ru", 'а', "voice")
+        } finally {
+            shell("cmd locale set-app-locales ${context.packageName} --locales ")
+        }
+    }
+
+    private fun dictate(language: String, letter: Char, picture: String) {
         shell("pm grant ${context.packageName} ${Manifest.permission.RECORD_AUDIO}")
-        val activity = openField("ru")
+        val activity = openField(language)
         var key: View? = null
         instrumentation.runOnMainSync {
             key = activity.window.decorView.let { switcher.mainKeyboardView!!.rootView }
@@ -292,11 +302,37 @@ class DeviceTest {
         tap(x, y)
         waitFor("listening") { LatinImeHolder.isListening(switcher) }
         SystemClock.sleep(5000) // loading the model
-        screenshot("voice")
+        screenshot(picture)
         // typing stops the dictation
-        tapKey('а'.code)
+        tapKey(letter.code)
         waitFor("the end of listening") { !LatinImeHolder.isListening(switcher) }
-        waitFor("typed letter") { activity.field.text.toString().endsWith("а", true) }
+        waitFor("typed letter") { activity.field.text.toString().endsWith(letter, true) }
+    }
+
+    /** The same pictures as in Russian, for the English README. */
+    @Test fun englishPictures() {
+        val field = openField("en-US")
+        val (x, y) = keyCenter('e'.code)
+        val start = SystemClock.uptimeMillis()
+        inject(MotionEvent.ACTION_DOWN, x, y, start)
+        SystemClock.sleep(900)
+        screenshot("english-popup")
+        inject(MotionEvent.ACTION_UP, x, y, start)
+        waitFor("a letter of the popup") { field.field.text.isNotEmpty() }
+        field.finish()
+        dictate("en-US", 'a', "english-voice")
+        activity?.finish()
+
+        val before = context.prefs().all.toMap()
+        val settings = openSettings()
+        changeLook(settings, "english-look")
+        assertEquals("changed before Apply", before, context.prefs().all.toMap())
+        settings.finish()
+
+        shell("cmd uimode night yes")
+        SystemClock.sleep(1500)
+        openField("en-US")
+        screenshot("english-dark")
     }
 
     @Test fun settings() {
@@ -398,10 +434,13 @@ class DeviceTest {
                     putBoolean(Settings.PREF_THEME_KEY_BORDERS, name != "sea")
                 }
                 instrumentation.runOnMainSync { switcher.setThemeNeedsReload() }
-                openField("ru")
-                screenshot("theme-$name")
-                activity?.finish()
-                SystemClock.sleep(500)
+                for ((language, prefix) in listOf("ru" to "", "en-US" to "english-")) {
+                    if (name == "photo" && language != "ru") continue
+                    openField(language)
+                    screenshot("${prefix}theme-$name")
+                    activity?.finish()
+                    SystemClock.sleep(500)
+                }
             }
             ThemePhotos.delete(context, photo.id)
             assertNull(PictureTheme.find(photo.name, context))
@@ -464,6 +503,30 @@ class DeviceTest {
         }
     }
 
+    private fun openSettings(): Activity = instrumentation.startActivitySync(
+        Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)).also { activity = it }
+
+    /** Changes something on every tab, but does not apply it. */
+    private fun changeLook(settings: Activity, picture: String) {
+        fun string(id: Int) = settings.getString(id)
+        tapControl(string(R.string.look_title))
+        SystemClock.sleep(1000)
+        screenshot(picture)
+        tapControl(string(R.string.look_height), 0.15f)
+        tapControl(string(R.string.number_row))
+        screenshot("$picture-size")
+        tapControl(string(R.string.look_tab_buttons))
+        tapControl(string(R.string.undo))
+        screenshot("$picture-buttons")
+        tapControl(string(R.string.look_tab_themes))
+        screenshot("$picture-themes")
+        swipeUp()
+        screenshot("$picture-themes-2")
+        swipeUp()
+        tapControl(string(R.string.theme_name_scene_mountains))
+        screenshot("$picture-themes-3")
+    }
+
     /** The model shows a change at once, the keyboard only after "Apply". */
     @Test fun look() {
         openField("ru")
@@ -475,29 +538,11 @@ class DeviceTest {
         val prefs = context.prefs()
         val before = prefs.all.toMap()
         try {
-            val settings = instrumentation.startActivitySync(
-                Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            activity = settings
-            fun string(id: Int) = settings.getString(id)
-            tapControl(string(R.string.look_title))
-            SystemClock.sleep(1000)
-            screenshot("look")
-            tapControl(string(R.string.look_height), 0.15f)
-            tapControl(string(R.string.number_row))
-            screenshot("look-size")
-            tapControl(string(R.string.look_tab_buttons))
-            tapControl(string(R.string.undo))
-            screenshot("look-buttons")
-            tapControl(string(R.string.look_tab_themes))
-            screenshot("look-themes")
-            swipeUp()
-            screenshot("look-themes-2")
-            swipeUp()
-            tapControl(string(R.string.theme_name_scene_mountains))
-            screenshot("look-themes-3")
+            val settings = openSettings()
+            changeLook(settings, "look")
             for (i in 4..5) { swipeUp(); screenshot("look-themes-$i") }
             assertEquals("changed before Apply", before, prefs.all.toMap())
-            tapControl(string(R.string.look_apply))
+            tapControl(settings.getString(R.string.look_apply))
             assertTrue(prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, false))
             assertFalse(getEnabledToolbarKeys(prefs).contains(ToolbarKey.UNDO))
             assertEquals("scene_mountains", prefs.getString(Settings.PREF_THEME_COLORS, null))

@@ -10,6 +10,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions
 - **Links and numbers from a copied text.** Copy a long message, and the link, phone, card number or IBAN in it can be pasted separately, above the keys or in the clipboard history. Numbers are pasted without spaces.
 
 ### Changed
+- The clipboard has two buttons instead of eleven: clear and close. The others can be brought back in the settings of the toolbar.
 - On the Ukrainian layout a long press on **є** types the apostrophe. The letter with a stress mark is next to it.
 
 ## [1.2.0] - 2026-12-26

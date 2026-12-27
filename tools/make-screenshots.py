@@ -16,17 +16,20 @@ def cut(name, box, size, radius):
     return image
 
 
-sheet = Image.new("RGBA", (1360, 424), (0, 0, 0, 0))
-for i, name in enumerate(("russian-popup", "voice", "russian-dark")):
-    sheet.paste(cut(name, (0, 1360, 1080, 2400), (440, 424), 18), (i * 460, 0))
-sheet.save("assets/screenshot.png", optimize=True)
-sheet = Image.new("RGBA", (1050, 756), (0, 0, 0, 0))
-for i, name in enumerate(("look-size", "look-buttons", "look-themes-3")):
-    sheet.paste(cut(name, (0, 130, 1080, 2330), (340, 693), 18), (i * 355, 32))
-sheet.save("assets/look.png", optimize=True)
-sheet = Image.new("RGBA", (1360, 319), (0, 0, 0, 0))
-for i, name in enumerate(("theme-sea", "theme-city", "theme-sunset")):
-    sheet.paste(cut(name, (0, 1490, 1080, 2273), (440, 319), 18), (i * 460, 0))
-sheet.save("assets/themes.png", optimize=True)
+def sheet(target, names, box, size, step, canvas, top=0):
+    image = Image.new("RGBA", canvas, (0, 0, 0, 0))
+    for i, name in enumerate(names):
+        image.paste(cut(name, box, size, 18), (i * step, top))
+    image.save(target, optimize=True)
+
+
+for suffix, prefix, keyboards in (
+        ("", "english-", ("english-popup", "english-voice", "english-dark")),
+        (".ru", "", ("russian-popup", "voice", "russian-dark"))):
+    sheet(f"assets/screenshot{suffix}.png", keyboards, (0, 1360, 1080, 2400), (440, 424), 460, (1360, 424))
+    sheet(f"assets/look{suffix}.png", [f"{prefix}look-{name}" for name in ("size", "buttons", "themes-3")],
+          (0, 130, 1080, 2330), (340, 693), 355, (1050, 756), 32)
+    sheet(f"assets/themes{suffix}.png", [f"{prefix}theme-{name}" for name in ("sea", "city", "sunset")],
+          (0, 1490, 1080, 2273), (440, 319), 460, (1360, 319))
 cut("english", (0, 1490, 1080, 2259), (840, 598), 28).quantize(255, method=Image.Quantize.FASTOCTREE).save(
     "app/src/main/res/drawable-nodpi/setup_welcome_image.png", optimize=True)

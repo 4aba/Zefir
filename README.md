@@ -18,7 +18,7 @@
 
 It looks and works like the keyboard you are used to, but it has no internet permission, so it cannot send what you type. Press the microphone and speak: the phone turns speech into text by itself, in the language of the current layout. Russian layout gives Russian text, English layout gives English.
 
-![Zefir: Ukrainian letters on a long press, voice typing, dark theme](assets/screenshot.png)
+![Zefir: accented letters on a long press, voice typing, dark theme](assets/screenshot.png)
 
 ## Features
 
