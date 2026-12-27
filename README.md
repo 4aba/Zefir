@@ -30,6 +30,7 @@ It looks and works like the keyboard you are used to, but it has no internet per
 - **Suggestions and autocorrection.** They work on the phone. Backspace right after a correction brings your word back.
 - **Themes.** Landscapes, gradients, colors or your own photo behind the keys.
 - **Screenshots in the clipboard.** A new screenshot is offered above the keys, if you turn it on.
+- **Links and numbers from a copied text.** A link, phone, card number or IBAN is pasted without the rest of the message, numbers without spaces.
 - **Clipboard history, emoji, one-handed mode, number row.** Everything can be set up or turned off.
 - **Your own layouts and themes.** Change any key, color or background picture.
 

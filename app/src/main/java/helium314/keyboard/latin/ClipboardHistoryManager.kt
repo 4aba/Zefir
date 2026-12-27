@@ -14,6 +14,8 @@ import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import android.view.inputmethod.EditorInfo
 import androidx.core.view.inputmethod.EditorInfoCompat
 import androidx.core.view.inputmethod.InputContentInfoCompat
@@ -30,6 +32,7 @@ import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.common.isValidNumber
 import helium314.keyboard.latin.database.ClipboardDao
 import helium314.keyboard.latin.databinding.ClipboardSuggestionBinding
+import helium314.keyboard.latin.databinding.ClipboardSuggestionPartsBinding
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.InputTypeUtils
@@ -222,6 +225,9 @@ class ClipboardHistoryManager(
         val inputType = editorInfo?.inputType ?: InputType.TYPE_NULL
         if (hasText) {
             if (TextUtils.isEmpty(content)) return null
+            if (!isClipSensitive(inputType)) {
+                createPartsSuggestion(content.toString(), InputTypeUtils.isNumberInputType(inputType), parent)?.let { return it }
+            }
             if (InputTypeUtils.isNumberInputType(inputType) && !content.isValidNumber()) return null
             val shortenedContent = content.take(200) // for display only
             KeyboardTypeface.applyToTextView(textView)
@@ -251,6 +257,41 @@ class ClipboardHistoryManager(
         }
 
         return finishSuggestionView(binding)
+    }
+
+    /** The copied text together with the links and numbers in it, null if there are none. */
+    private fun createPartsSuggestion(content: String, numbersOnly: Boolean, parent: ViewGroup): View? {
+        val parts = ClipParts.find(content).filter { !numbersOnly || it.text.all(Char::isDigit) }
+        if (parts.isEmpty()) return null
+        val inflater = LayoutInflater.from(latinIME)
+        val binding = ClipboardSuggestionPartsBinding.inflate(inflater, parent, false)
+        val colors = latinIME.mSettings.current.mColors
+
+        fun addChip(label: String, text: String): TextView {
+            val chip = inflater.inflate(R.layout.clipboard_suggestion_part, binding.clipboardSuggestionParts, false) as TextView
+            KeyboardTypeface.applyToTextView(chip)
+            chip.text = label
+            chip.setTextColor(colors.get(ColorType.KEY_TEXT))
+            colors.setBackground(chip, ColorType.CLIPBOARD_SUGGESTION_BACKGROUND)
+            chip.setOnClickListener {
+                dontShowCurrentSuggestion = true
+                latinIME.onTextInput(text)
+                AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, it, HapticEvent.KEY_PRESS)
+                binding.root.isGone = true
+            }
+            binding.clipboardSuggestionParts.addView(chip)
+            return chip
+        }
+        if (!numbersOnly || content.isValidNumber()) {
+            val chip = addChip(content.take(200), content)
+            chip.maxWidth = (WHOLE_TEXT_WIDTH_DP * latinIME.resources.displayMetrics.density).toInt() // leave place for the parts
+            setPasteIcon(chip)
+        }
+        parts.forEach { addChip(it.label, it.text) }
+        setupCloseButton(binding.clipboardSuggestionPartsClose, binding.clipboardSuggestionParts.getChildAt(0) as TextView)
+
+        clipboardSuggestionView = binding.root
+        return binding.root
     }
 
     private fun getScreenshotToSuggest(editorInfo: EditorInfo?, clipData: ClipData?): ClipboardHistoryEntry? {
@@ -284,24 +325,30 @@ class ClipboardHistoryManager(
 
     private fun finishSuggestionView(binding: ClipboardSuggestionBinding): View {
         val textView = binding.clipboardSuggestionText
-        val clipIcon = KeyboardIconsSet.instance.getIconDrawable(ToolbarKey.PASTE.name.lowercase())
-        clipIcon?.setBounds(0, 0, textView.lineHeight, textView.lineHeight) // scale the icon to the text
-        textView.setCompoundDrawablesRelative(clipIcon, null, null, null)
-
-        val closeButton = binding.clipboardSuggestionClose
-        closeButton.setImageDrawable(KeyboardIconsSet.instance.getIconDrawable(ToolbarKey.CLOSE_HISTORY.name.lowercase()))
-        closeButton.layoutParams.width = textView.lineHeight // scale the icon to the text
-        closeButton.layoutParams.height = textView.lineHeight
-        closeButton.setOnClickListener { removeClipboardSuggestion() }
+        setPasteIcon(textView)
+        setupCloseButton(binding.clipboardSuggestionClose, textView)
 
         val colors = latinIME.mSettings.current.mColors
         textView.setTextColor(colors.get(ColorType.KEY_TEXT))
-        clipIcon?.let { colors.setColor(it, ColorType.CLIPBOARD_SUGGESTION_ICON) }
-        colors.setColor(closeButton, ColorType.REMOVE_SUGGESTION_ICON)
         colors.setBackground(binding.root, ColorType.CLIPBOARD_SUGGESTION_BACKGROUND)
 
         clipboardSuggestionView = binding.root
         return binding.root
+    }
+
+    private fun setPasteIcon(textView: TextView) {
+        val clipIcon = KeyboardIconsSet.instance.getIconDrawable(ToolbarKey.PASTE.name.lowercase()) ?: return
+        clipIcon.setBounds(0, 0, textView.lineHeight, textView.lineHeight) // scale the icon to the text
+        textView.setCompoundDrawablesRelative(clipIcon, null, null, null)
+        latinIME.mSettings.current.mColors.setColor(clipIcon, ColorType.CLIPBOARD_SUGGESTION_ICON)
+    }
+
+    private fun setupCloseButton(closeButton: ImageView, textView: TextView) {
+        closeButton.setImageDrawable(KeyboardIconsSet.instance.getIconDrawable(ToolbarKey.CLOSE_HISTORY.name.lowercase()))
+        closeButton.layoutParams.width = textView.lineHeight // scale the icon to the text
+        closeButton.layoutParams.height = textView.lineHeight
+        closeButton.setOnClickListener { removeClipboardSuggestion() }
+        latinIME.mSettings.current.mColors.setColor(closeButton, ColorType.REMOVE_SUGGESTION_ICON)
     }
 
     private fun removeClipboardSuggestion() {
@@ -317,6 +364,7 @@ class ClipboardHistoryManager(
 
     companion object {
         private val TAG = "ClipboardHistoryManager"
+        private const val WHOLE_TEXT_WIDTH_DP = 120
 
         // avoid showing the current suggestion because it has been dismissed or pasted
         private var dontShowCurrentSuggestion: Boolean = false

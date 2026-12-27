@@ -4,6 +4,14 @@
 
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.3.0] - 2026-12-27
+
+### Added
+- **Links and numbers from a copied text.** Copy a long message, and the link, phone, card number or IBAN in it can be pasted separately, above the keys or in the clipboard history. Numbers are pasted without spaces.
+
+### Changed
+- On the Ukrainian layout a long press on **є** types the apostrophe. The letter with a stress mark is next to it.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

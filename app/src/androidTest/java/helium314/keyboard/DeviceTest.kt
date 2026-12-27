@@ -3,6 +3,9 @@ package helium314.keyboard
 
 import android.Manifest
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -16,6 +19,8 @@ import android.os.SystemClock
 import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.content.edit
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -209,6 +214,55 @@ class DeviceTest {
             inject(MotionEvent.ACTION_UP, x, y, start)
             expected += letter
             waitFor("text $expected") { activity.field.text.toString().equals(expected, true) }
+        }
+    }
+
+    /** Long press on є types the apostrophe, which is much more frequent than the stressed letter. */
+    @Test fun ukrainianApostrophe() {
+        val activity = openField("uk")
+        val (x, y) = keyCenter('є'.code)
+        val start = SystemClock.uptimeMillis()
+        inject(MotionEvent.ACTION_DOWN, x, y, start)
+        SystemClock.sleep(900)
+        screenshot("ukrainian-apostrophe")
+        inject(MotionEvent.ACTION_UP, x, y, start)
+        activity.waitForText("'")
+    }
+
+    private fun findText(view: View?, text: String): View? {
+        if (view is TextView && view.isShown && view.text.toString() == text) return view
+        if (view is ViewGroup) for (i in 0 until view.childCount) findText(view.getChildAt(i), text)?.let { return it }
+        return null
+    }
+
+    private fun tapText(text: String) {
+        waitFor("the part $text") { findText(switcher.mainKeyboardView?.rootView, text) != null }
+        SystemClock.sleep(500)
+        val (x, y) = findText(switcher.mainKeyboardView!!.rootView, text)!!.center()
+        tap(x, y)
+    }
+
+    @Test fun partsOfCopiedText() {
+        try {
+            val activity = openField("uk")
+            val copied = "Оплата на картку 4149 4993 1234 5678, деталі: https://example.com/pay?id=5. Телефон 067 123 45 67"
+            instrumentation.runOnMainSync {
+                (activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
+                    .setPrimaryClip(ClipData.newPlainText("", copied))
+                LatinImeHolder.find(switcher).setNeutralSuggestionStrip()
+            }
+            waitFor("the suggested parts") { findText(switcher.mainKeyboardView?.rootView, "4149499312345678") != null }
+            screenshot("clipboard-parts-suggestion")
+            tapText("4149499312345678")
+            activity.waitForText("4149499312345678")
+            instrumentation.runOnMainSync { activity.field.setText("") }
+            pressCode(KeyCode.CLIPBOARD)
+            waitFor("the parts in the history") { findText(switcher.mainKeyboardView?.rootView, "0671234567") != null }
+            screenshot("clipboard-parts-history")
+            tapText("example.com/pay?id=5")
+            activity.waitForText("https://example.com/pay?id=5")
+        } finally {
+            instrumentation.runOnMainSync { ClipboardDao.getInstance(context)!!.clearNonPinned() }
         }
     }
 

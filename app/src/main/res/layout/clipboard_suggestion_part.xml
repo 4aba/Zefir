@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/clipboard_suggestion_background"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:drawablePadding="3dp"
+    android:paddingHorizontal="14dp"
+    android:maxWidth="200dp"
+    android:hapticFeedbackEnabled="false"
+    android:soundEffectsEnabled="false"
+    android:singleLine="true"
+    android:gravity="center"
+    android:ellipsize="end"
+    android:textStyle="bold"
+    style="?android:attr/textAppearanceSmall" />

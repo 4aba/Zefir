@@ -4,14 +4,17 @@ package helium314.keyboard.keyboard.clipboard
 
 import android.annotation.SuppressLint
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import helium314.keyboard.latin.ClipParts
 import helium314.keyboard.latin.ClipboardHistoryEntry
 import helium314.keyboard.latin.ClipboardHistoryManager
 import helium314.keyboard.latin.R
@@ -52,6 +55,7 @@ class ClipboardAdapter(
         private val pinnedIconView: ImageView
         private val contentTextView: TextView
         private val contentImageView: ImageView
+        private val partsView: LinearLayout
 
         init {
             view.apply {
@@ -72,6 +76,7 @@ class ClipboardAdapter(
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, itemTextSize)
             }
             contentImageView = view.findViewById(R.id.clipboard_entry_image_content)
+            partsView = view.findViewById(R.id.clipboard_entry_parts)
             clipboardLayoutParams.setItemProperties(view)
             val colors = Settings.getValues().mColors
             colors.setColor(pinnedIconView, ColorType.CLIPBOARD_PIN)
@@ -88,6 +93,27 @@ class ClipboardAdapter(
             pinnedIconView.visibility = if (historyEntry.isPinned) View.VISIBLE else View.GONE
             contentImageView.visibility = if (historyEntry.filename != null) View.VISIBLE else View.GONE
             contentTextView.visibility = if (contentTextView.text.isNullOrEmpty()) View.GONE else View.VISIBLE
+            setParts(historyEntry)
+        }
+
+        /** links and numbers of the text can be typed without the rest */
+        private fun setParts(historyEntry: ClipboardHistoryEntry) {
+            partsView.removeAllViews()
+            if (historyEntry.filename != null) return
+            val colors = Settings.getValues().mColors
+            historyEntry.text?.let { ClipParts.find(it) }?.take(MAX_PARTS)?.forEach { part ->
+                val partView = LayoutInflater.from(partsView.context)
+                    .inflate(R.layout.clipboard_entry_part, partsView, false) as TextView
+                partView.typeface = itemTypeFace
+                partView.text = part.label
+                partView.setTextColor(colors.get(ColorType.FUNCTIONAL_KEY_TEXT))
+                partView.background = GradientDrawable().apply {
+                    cornerRadius = 18 * partsView.resources.displayMetrics.density
+                    setColor(colors.get(ColorType.FUNCTIONAL_KEY_BACKGROUND))
+                }
+                partView.setOnClickListener { keyEventListener.onPartClicked(part.text) }
+                partsView.addView(partView)
+            }
         }
 
         @SuppressLint("ClickableViewAccessibility")
@@ -106,5 +132,9 @@ class ClipboardAdapter(
             clipboardHistoryManager?.toggleClipPinned(view.tag as Long)
             return true
         }
+    }
+
+    private companion object {
+        const val MAX_PARTS = 3
     }
 }

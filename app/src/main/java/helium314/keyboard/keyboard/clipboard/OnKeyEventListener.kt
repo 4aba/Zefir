@@ -8,4 +8,7 @@ interface OnKeyEventListener {
 
     fun onKeyUp(clipId: Long)
 
+    /** a link or a number that was found in the clip */
+    fun onPartClicked(text: String)
+
 }
