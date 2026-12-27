@@ -8,6 +8,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -265,6 +266,7 @@ class DeviceTest {
             screenshot("clipboard-parts-history")
             tapText("example.com/pay?id=5")
             activity.waitForText("https://example.com/pay?id=5")
+            pressCode(KeyCode.ALPHA)
         } finally {
             context.prefs().edit(true) { remove(Settings.PREF_CLIPBOARD_SCREENSHOTS_OFFERED) }
             instrumentation.runOnMainSync { ClipboardDao.getInstance(context)!!.clearNonPinned() }
@@ -279,13 +281,20 @@ class DeviceTest {
     }
 
     @Test fun microphoneKey() {
-        shell("cmd locale set-app-locales ${context.packageName} --locales ru")
-        SystemClock.sleep(1000)
         try {
             dictate("ru", 'а', "voice")
         } finally {
-            shell("cmd locale set-app-locales ${context.packageName} --locales ")
+            instrumentation.runOnMainSync { setMessagesLanguage("en-US") }
         }
+    }
+
+    /** The running keyboard gets the language of the phone only when it starts, so change it directly. */
+    @Suppress("DEPRECATION")
+    private fun setMessagesLanguage(language: String) {
+        val resources = LatinImeHolder.find(switcher).resources
+        val configuration = Configuration(resources.configuration)
+        configuration.setLocale(Locale.forLanguageTag(language))
+        resources.updateConfiguration(configuration, resources.displayMetrics)
     }
 
     private fun dictate(language: String, letter: Char, picture: String) {
@@ -299,6 +308,7 @@ class DeviceTest {
         assertNotNull("no microphone key", key)
         assertTrue(key!!.isShown)
         val (x, y) = key.center()
+        instrumentation.runOnMainSync { setMessagesLanguage(language) }
         tap(x, y)
         waitFor("listening") { LatinImeHolder.isListening(switcher) }
         SystemClock.sleep(5000) // loading the model
@@ -312,7 +322,7 @@ class DeviceTest {
     /** The same pictures as in Russian, for the English README. */
     @Test fun englishPictures() {
         val field = openField("en-US")
-        val (x, y) = keyCenter('e'.code)
+        val (x, y) = keyCenter('a'.code)
         val start = SystemClock.uptimeMillis()
         inject(MotionEvent.ACTION_DOWN, x, y, start)
         SystemClock.sleep(900)
