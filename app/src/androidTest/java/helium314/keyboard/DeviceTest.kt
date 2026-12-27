@@ -258,6 +258,7 @@ class DeviceTest {
             tapText("4149499312345678")
             activity.waitForText("4149499312345678")
             instrumentation.runOnMainSync { activity.field.setText("") }
+            SystemClock.sleep(1500) // the changed field brings the letters back
             pressCode(KeyCode.CLIPBOARD)
             waitFor("the parts in the history") { findText(switcher.mainKeyboardView?.rootView, "0671234567") != null }
             screenshot("clipboard-parts-history")
